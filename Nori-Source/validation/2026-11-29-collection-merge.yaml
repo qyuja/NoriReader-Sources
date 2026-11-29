@@ -1,6 +1,8 @@
 format: nori-source-validation
 schemaVersion: 1
 date: '2026-11-29'
+status: superseded
+supersededBy: 2026-11-29-collection-separation.yaml
 scope: 将本次小说站点按域名去重后加入主合集小说组，并交付作者项目和公开协议工具。
 collection:
   path: nori-sources.nori.json

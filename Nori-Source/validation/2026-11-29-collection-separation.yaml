@@ -1,0 +1,46 @@
+format: nori-source-validation
+schemaVersion: 1
+date: '2026-11-29'
+scope: 按用户要求，将本次新增的小说多站成员从主合集移出，保留独立包与作者项目。
+collection:
+  path: nori-sources.nori.json
+  id: org.norireader.ziyong123
+  previousVersion: 1.2.0
+  version: 1.2.1
+  members: 64
+  sites: 64
+  groups:
+    小说: 52
+    漫画: 7
+    NSFW: 5
+removal:
+  sourceID: org.norireader.source.sonovel
+  members: 1
+  sites: 21
+standalone:
+  path: dist/随阅.nori.json
+  version: 1.0.12
+  sites: 23
+  sha256: 4bd5a578929063744d9b1b439994e87d663e7c6104eb0a029d436922867be881
+preservation:
+  original64MemberDefinitions: unchanged
+  originalNativeFingerprints: unchanged; all 64 compared with the original native import
+  collectionIDNameGroupsAndOrder: unchanged
+  standalonePackageBytes: unchanged
+  authorInputsAndModules: unchanged
+verification:
+  repositoryChecks: passed; 113 documentation links, 5 examples, 4 author projects and 64 collection members
+  nativeImport:
+    status: passed
+    tool: SourceProbe --inspect-source
+    members: 64
+    sites: 64
+    skipped: 0
+  offlineInitPackValidate: passed
+  diffCheck: passed
+  liveReadingRetest: not-run
+  accountLogin: not-run
+  appGUIUpdateAndAccountMigration: not-run
+delivery:
+  update: 对原主合集执行从URL更新或从文件更新；独立小说合集按需单独导入。
+  appRepositoryIncluded: false

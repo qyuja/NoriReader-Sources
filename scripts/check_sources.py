@@ -9,7 +9,7 @@ from urllib.parse import unquote, urlsplit
 
 from source_protocol.authoring import SourceInputs
 from source_protocol.nori_validation import validate_package
-from merge_source_collection import merge, validate as validate_collection
+from merge_source_collection import validate as validate_collection
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -70,16 +70,16 @@ def main():
         if not published.exists() or SourceInputs(authored, authoring=True).load() != SourceInputs(published, authoring=False).load():
             failures.append("dist/随阅.nori.json: author inputs and published JSON differ")
         else:
-            collection = json.loads(collection_path.read_text(encoding="utf-8"))
-            source = SourceInputs(published, authoring=False).load()
-            try:
-                validate_collection(collection)
-                collection_members = len(collection["sources"])
-                expected, _ = merge(collection, source, "小说", collection["version"])
-                if expected != collection:
-                    failures.append("nori-sources.nori.json: novel member differs from the deduplicated published source; rerun merge_source_collection.py")
-            except ValueError as error:
-                failures.append(f"nori-sources.nori.json: {error}")
+            validation = validate_package(SourceInputs(published, authoring=False).load())
+            if not validation.valid:
+                failures.append(f"dist/随阅.nori.json: {validation.diagnostics}")
+
+    collection = json.loads(collection_path.read_text(encoding="utf-8"))
+    try:
+        validate_collection(collection)
+        collection_members = len(collection["sources"])
+    except ValueError as error:
+        failures.append(f"nori-sources.nori.json: {error}")
 
     if failures:
         print("\n".join(failures), file=sys.stderr)
