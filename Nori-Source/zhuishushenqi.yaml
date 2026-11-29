@@ -1,0 +1,103 @@
+# yaml-language-server: $schema=../docs/nori-source/authoring.schema.json
+format: nori-source
+schemaVersion: 2
+id: org.norireader.source.zhuishushenqi
+name: 追书神器
+version: 1.1.0
+description: 追书神器官网分类、搜索、目录与公开章节，支持可选官网手机号验证码登录及原生账号检查。需要支持auth-cookie-v1的App。目录从电脑阅读页HTML分段读取，电脑页可能落后于手机接口；付费及锁定章节仍不可读。
+requires: [ core-v2 ]
+modules:
+  zhuishushenqi.js: { file: zhuishushenqi.js }
+  zhuishushenqi-auth.js: { file: zhuishushenqi-auth.js }
+  zhuishushenqi-doc-stream.js:
+    file: zhuishushenqi-doc-stream.js
+sites:
+  - id: zhuishushenqi
+    name: 追书神器
+    homepage: https://www.zhuishushenqi.com/
+    kinds:
+      - novel
+    requires:
+      - script-v2
+      - http-v1
+      - html-v1
+      - css-v1
+      - json-v1
+      - url-v1
+      - content-v1
+      - http-extended-v1
+      - binary-v1
+      - codec-v1
+      - auth-web-v1
+      - auth-request-v1
+      - auth-cookie-v1
+    network:
+      endpoints:
+        web:
+          baseURL: https://www.zhuishushenqi.com/
+          allowedHosts:
+            - www.zhuishushenqi.com
+            - api.zhuishushenqi.com
+          headers:
+            Referer: https://www.zhuishushenqi.com/
+            User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36
+              (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+        mobile:
+          baseURL: https://m.zhuishushenqi.com/
+          allowedHosts:
+            - m.zhuishushenqi.com
+          headers:
+            Referer: https://www.zhuishushenqi.com/
+            User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36
+              (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+        images:
+          baseURL: https://statics.zhuishushenqi.com/
+          allowedHosts:
+            - statics.zhuishushenqi.com
+          headers:
+            Referer: https://www.zhuishushenqi.com/
+            User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36
+              (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+      policy:
+        minIntervalMs: 300
+        maxConcurrency: 1
+        timeoutMs: 30000
+        maxRequests: 12
+        maxResponseBytes: 4194304
+        scriptTimeMs: 10000
+        maxMemoryBytes: 33554432
+    presentation:
+      group: 小说
+      labels:
+        session.member: 手机号验证码登录
+    sessions:
+      member:
+        kind: web
+        endpoint: web
+        loginURL: https://www.zhuishushenqi.com/?login=true
+        check: { script: { module: zhuishushenqi-auth.js, export: checkSession } }
+    operations:
+      search:
+        script:
+          module: zhuishushenqi.js
+          export: search
+      catalog:
+        script:
+          module: zhuishushenqi.js
+          export: catalog
+      filters:
+        script:
+          module: zhuishushenqi.js
+          export: filters
+      detail:
+        script:
+          module: zhuishushenqi.js
+          export: detail
+      chapters:
+        script:
+          module: zhuishushenqi.js
+          export: chapters
+      content:
+        script:
+          module: zhuishushenqi.js
+          export: content

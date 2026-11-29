@@ -1,0 +1,98 @@
+# yaml-language-server: $schema=../docs/nori-source/authoring.schema.json
+# 公开访问：网站验证或 HTTP 403 不等于账号登录。
+# 版本 1.0.1；需重新打包后更新 App 内已有书源。
+# 打包与逐站验证记录见 validation/2026-11-27.yaml。
+format: nori-source
+schemaVersion: 2
+id: org.norireader.source.sonovel.mcxs
+name: 梦书中文
+version: 1.0.1
+author: so-novel 规则迁移
+description:
+  公开访问源；无需账号登录。2026-11-27 原生首页、真实分类、详情、1165 项目录和首/中/最新正文样本通过；关键词搜索重复超时，curl 返回
+  502，未标为可用。末尾通知页“阳了！”返回源站占位内容而非正文。原请求 POST /search.html 的 name 字段保持与 Java 一致；没有账号登录要求。
+requires:
+  - core-v2
+modules:
+  mcxs.js:
+    file: mcxs.js
+  common.js:
+    file: common.js
+sites:
+  - id: mcxs
+    name: 梦书中文
+    kinds:
+      - novel
+    homepage: http://www.mcxs.la/
+    requires:
+      - script-v2
+      - http-v1
+      - html-v1
+      - css-v1
+      - url-v1
+      - content-v1
+      - state-v1
+      - task-v1
+      - codec-v1
+      - http-insecure-v1
+    network:
+      endpoints:
+        web:
+          baseURL: http://www.mcxs.la/
+          allowedHosts:
+            - www.mcxs.la
+            - mcxs.la
+          headers:
+            Referer: http://www.mcxs.la/
+            User-Agent:
+              Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)
+              Chrome/131.0.0.0 Safari/537.36
+            Accept-Language: zh-CN,zh;q=0.9,en;q=0.8
+            Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8
+        images:
+          baseURL: http://www.mcxs.la/
+          allowedHosts:
+            - www.mcxs.la
+            - mcxs.la
+          headers:
+            Referer: http://www.mcxs.la/
+            User-Agent:
+              Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)
+              Chrome/131.0.0.0 Safari/537.36
+            Accept-Language: zh-CN,zh;q=0.9,en;q=0.8
+            Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8
+      policy:
+        maxConcurrency: 1
+        minIntervalMs: 1000
+        timeoutMs: 30000
+        maxRequests: 12
+        maxResponseBytes: 4194304
+        scriptTimeMs: 10000
+        maxMemoryBytes: 33554432
+    presentation:
+      group: 小说
+    operations:
+      search:
+        script:
+          module: mcxs.js
+          export: search
+      catalog:
+        script:
+          module: mcxs.js
+          export: catalog
+      filters:
+        script:
+          module: mcxs.js
+          export: filters
+      detail:
+        script:
+          module: mcxs.js
+          export: detail
+      chapters:
+        script:
+          module: mcxs.js
+          export: chapters
+      content:
+        script:
+          module: mcxs.js
+          export: content

@@ -1,0 +1,99 @@
+# yaml-language-server: $schema=../docs/nori-source/authoring.schema.json
+# 公开访问：网站验证或 HTTP 403 不等于账号登录。
+# 版本 1.0.1；需重新打包后更新 App 内已有书源。
+# 打包与逐站验证记录见 validation/2026-11-27.yaml。
+format: nori-source
+schemaVersion: 2
+id: org.norireader.source.sonovel.ttkan
+name: 天天看小说
+version: 1.0.1
+author: so-novel 规则迁移
+description:
+  公开访问源；无需账号登录。2026-11-27 完整 Chrome UA 的 curl 首页返回403 challenge_required，NoriSourceTool
+  真实 catalog 报 access_denied；浏览器自动执行 gatekeeper 后可读首页、万相之王详情及首章正文，观察到1838章首组目录和 static.ttkan.co
+  封面。实际 GET /novel/search?q= 表单分别提交万相之王和不存在词，两次仍返回首页推荐，不能当作有效搜索，保留详情网址查书。首页按真实 hot_cell
+  列表保留作者等字段；目录只读第一组，避免第二组 www 链接重复。网页验证不是账号登录，已移除伪会话；原生 catalog 本次失败，原生详情/目录/正文和封面解码尚未执行。
+requires:
+  - core-v2
+modules:
+  ttkan.js:
+    file: ttkan.js
+  common.js:
+    file: common.js
+sites:
+  - id: ttkan
+    name: 天天看小说
+    kinds:
+      - novel
+    homepage: https://cn.ttkan.co/
+    requires:
+      - script-v2
+      - http-v1
+      - html-v1
+      - css-v1
+      - url-v1
+      - content-v1
+      - state-v1
+      - task-v1
+      - codec-v1
+    network:
+      endpoints:
+        web:
+          baseURL: https://cn.ttkan.co/
+          allowedHosts:
+            - cn.ttkan.co
+            - static.ttkan.co
+          headers:
+            Referer: https://cn.ttkan.co/
+            User-Agent:
+              Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)
+              Chrome/131.0.0.0 Safari/537.36
+            Accept-Language: zh-CN,zh;q=0.9,en;q=0.8
+            Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8
+        images:
+          baseURL: https://cn.ttkan.co/
+          allowedHosts:
+            - cn.ttkan.co
+            - static.ttkan.co
+          headers:
+            Referer: https://cn.ttkan.co/
+            User-Agent:
+              Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)
+              Chrome/131.0.0.0 Safari/537.36
+            Accept-Language: zh-CN,zh;q=0.9,en;q=0.8
+            Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8
+      policy:
+        maxConcurrency: 1
+        minIntervalMs: 1000
+        timeoutMs: 30000
+        maxRequests: 12
+        maxResponseBytes: 4194304
+        scriptTimeMs: 10000
+        maxMemoryBytes: 33554432
+    presentation:
+      group: 小说
+    operations:
+      search:
+        script:
+          module: ttkan.js
+          export: search
+      catalog:
+        script:
+          module: ttkan.js
+          export: catalog
+      filters:
+        script:
+          module: ttkan.js
+          export: filters
+      detail:
+        script:
+          module: ttkan.js
+          export: detail
+      chapters:
+        script:
+          module: ttkan.js
+          export: chapters
+      content:
+        script:
+          module: ttkan.js
+          export: content

@@ -1,6 +1,6 @@
 # Nori 宿主 SDK
 
-Nori JSON 源的接口由 [sdk.d.ts](sdk.d.ts) 定义，App 与作者工具共用[宿主能力清单](host.json)。本页列出的接口有原生实现。
+Nori JSON 源的接口由 [sdk.d.ts](sdk.d.ts) 定义，App 与作者工具共用[宿主能力清单](host.json)。当前 SDK 契约版本为 2.2.0；使用新增能力前，App 必须支持相应能力。
 
 操作函数接收 `(input, nori)`。`nori` 是调用上下文参数，旧示例中的参数名 `ctx` 具有相同含义。没有全局 `java`、`source`、Node 或文件系统。代码在 App 内的 QuickJS 执行，不依赖 Java 环境。
 
@@ -19,6 +19,7 @@ Nori JSON 源的接口由 [sdk.d.ts](sdk.d.ts) 定义，App 与作者工具共�
 | `crypto` | crypto-v1 + binary-v1 | 摘要、HMAC、AES、签名验证与安全随机字节 |
 | `crypto` 的 DES | crypto-des-v1 + crypto-v1 + binary-v1 | 对接既有服务的 DES-CBC / DES-ECB / PKCS#7 |
 | `http.request.credentialBindings`、资源查询凭据 | auth-request-v1 | 按端点从命名会话原生注入 query / form / JSON；资源只支持 query |
+| 凭据 binding 的 `cookie` | auth-cookie-v1 + auth-request-v1 | 原生读取命名会话的 Cookie，可提取 URL 编码 JSON 的顶层字符串字段 |
 | `state` | state-v1 | 非敏感持久状态，成功后提交 |
 | `cache` | cache-v1 | 非敏感临时 JSON，必需 TTL，过期返回 undefined |
 | `zip` | zip-v1 + binary-v1 | open、entries、read、close，仅在内存中读取 ZIP |
@@ -54,7 +55,23 @@ const response = await nori.http.request({
 });
 ```
 
-绑定的 session 必须属于请求端点并声明凭据槽；每个目标字段只能绑定一次，不得和已有字段重名。最多 16 项，编码为 plain（默认）或 base64。宿主读取令牌并在网络边界注入，源脚本没有读回 API。缺少令牌报 auth_required；form / json 绑定要求相应请求体已经存在。源可见的 response.url 移除注入的 query 字段；HTTP 响应正文仍由源站决定，SDK 不承诺过滤服务端回显。
+绑定的 session 必须属于请求端点；省略 cookie 时继续使用 session.token，不改变原有令牌绑定行为，且会话须声明凭据槽。每个目标字段只能绑定一次，不得和已有字段重名。最多 16 项，编码为 plain（默认）或 base64。宿主读取令牌并在网络边界注入，源脚本没有读回 API。缺少令牌报 auth_required；form / json 绑定要求相应请求体已经存在。源可见的 response.url 移除注入的 query 字段；HTTP 响应正文仍由源站决定，SDK 不承诺过滤服务端回显。
+
+SDK 2.2.0 为每个 binding 增加可选的 `cookie: {url, name, jsonField?}`，用于网页登录后由 Cookie 提供凭据的服务。源须同时声明 `auth-cookie-v1` 和 `auth-request-v1`；旧 App 会按缺少能力识别并拒绝此源。以下为虚构接口的声明示例，不包含凭据值：
+
+```js
+const response = await nori.http.request({
+  endpoint: 'api', method: 'GET', path: '/account/books',
+  credentialBindings: [{
+    session: 'member', target: 'query', key: 'token',
+    cookie: {url: 'https://accounts.example.com/', name: '_account', jsonField: 'token'}
+  }]
+});
+```
+
+`cookie.url` 明确指定读取 Cookie 的 HTTP(S) origin / path，其主机必须精确列入该 binding 的 session 所绑定端点的 allowedHosts；会话与请求或资源必须属于同一端点，不能从其他端点或未允许的域读取 Cookie。HTTP 地址仍需 `http-insecure-v1`。`name` 是非空 Cookie 名；省略 jsonField 时使用 Cookie 原值，不做 URL 解码。有 jsonField 时先对 Cookie 值做 URL 解码，再解析 JSON，按该非空顶层字段名取得字符串值；它不是 JSONPath 或嵌套字段路径。读取或提取失败时请求失败，不回退到 session.token。提取后再应用 plain / base64 编码。
+
+Cookie 读取、解码、字段提取与请求注入全部由原生完成，不要求令牌凭据槽，也不向普通 JS 暴露 Cookie 或提取值。响应 URL 继续移除注入的 query 字段，资源模型仍只保存绑定声明。
 
 `Asset.source` 和 `ResolvedResource` 可声明相同结构的 `credentialBindings`，但 target 只能为 query。资源模型只保存绑定声明；原生加载时临时编码令牌，查询编码保留 `+`、`/`、`=` 的原值。跨主机重定向移除这些字段，仍须满足端点允许域。该能力没有把秘密写入 locator、state 或缓存的权限。
 

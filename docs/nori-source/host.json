@@ -2,7 +2,7 @@
   "format": "nori-source-host",
   "schemaVersion": 1,
   "protocolVersion": 2,
-  "sdkVersion": "2.1.0",
+  "sdkVersion": "2.2.0",
   "capabilities": [
     "core-v2",
     "plan-v1",
@@ -31,7 +31,8 @@
     "task-v1",
     "diagnostics-v1",
     "crypto-des-v1",
-    "auth-request-v1"
+    "auth-request-v1",
+    "auth-cookie-v1"
   ],
   "limits": {
     "timeoutMs": 30000,

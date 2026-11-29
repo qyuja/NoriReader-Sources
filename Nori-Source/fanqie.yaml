@@ -1,0 +1,76 @@
+# yaml-language-server: $schema=../docs/nori-source/authoring.schema.json
+format: nori-source
+schemaVersion: 2
+id: org.norireader.source.fanqie
+name: 番茄小说
+version: 1.1.2
+description: 搜索、详情、目录及免费网文正文使用官方App接口；在本机注册匿名设备、生成签名并解密正文，不需要网页SVIP。书库分类沿用官网公开接口。付费内容仍受网站权限限制；真实账号、付费阅读和App界面未验收。
+requires: [core-v2]
+modules:
+  fanqie.js: {file: fanqie.js}
+  fanqie-fonts.js: {file: fanqie-fonts.js}
+  fanqie-auth.js: {file: fanqie-auth.js}
+  fanqie-search.js: {file: fanqie-search.js}
+  fanqie-app.js: {file: fanqie-app.js}
+  fanqie-app-crypto.js: {file: fanqie-app-crypto.js}
+  fanqie-app-compression.js: {file: fanqie-app-compression.js}
+  fanqie-app-metadata.js: {file: fanqie-app-metadata.js}
+sites:
+  - id: fanqie
+    name: 番茄小说
+    homepage: https://fanqienovel.com/
+    kinds: [novel]
+    requires: [script-v2, http-v1, html-v1, css-v1, url-v1, content-v1, codec-v1, json-v1, binary-v1, http-extended-v1, http-insecure-v1, auth-web-v1, state-v1, crypto-v1, zip-v1]
+    network:
+      endpoints:
+        web:
+          baseURL: https://fanqienovel.com/
+          allowedHosts: [fanqienovel.com, lf6-awef.bytetos.com, lf3-awef.bytetos.com]
+          headers:
+            User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+            Accept-Language: zh-CN,zh;q=0.9,en;q=0.8
+            Referer: https://fanqienovel.com/
+            Accept: text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8
+        app:
+          baseURL: https://reading.snssdk.com/
+          allowedHosts: [reading.snssdk.com]
+        register:
+          baseURL: https://log5-applog.fqnovel.com/
+          allowedHosts: [log5-applog.fqnovel.com]
+        search:
+          baseURL: https://novel.snssdk.com/
+          allowedHosts: [novel.snssdk.com]
+          headers:
+            User-Agent: com.ss.android.article.news/7.0.3 (Linux; U; Android 12; zh_CN; Pixel 6)
+            Accept: application/json
+        images:
+          baseURL: https://fanqienovel.com/
+          allowedHosts: [fanqienovel.com, p3-novel-sign.byteimg.com, p6-novel-sign.byteimg.com, p9-novel-sign.byteimg.com, p3-novel.byteimg.com, p3-reading-sign.fqnovelpic.com, p9-reading-sign.fqnovelpic.com, p6-novel.byteimg.com]
+          headers:
+            User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+            Referer: https://fanqienovel.com/
+      policy:
+        maxConcurrency: 1
+        minIntervalMs: 800
+        timeoutMs: 30000
+        maxRequests: 12
+        maxResponseBytes: 4194304
+        scriptTimeMs: 10000
+        maxMemoryBytes: 33554432
+    sessions:
+      member:
+        kind: web
+        endpoint: web
+        loginURL: https://fanqienovel.com/main/writer/login?_login_data=%7B%22needRedirect%22%3Atrue%2C%22redirectURLs%22%3A%7B%22login%22%3A%22https%3A%2F%2Ffanqienovel.com%2F%22%7D%7D
+        check: {script: {module: fanqie-auth.js, export: check}}
+    presentation:
+      group: 小说
+      labels:
+        session.member: 番茄阅读账号
+    operations:
+      search: {script: {module: fanqie.js, export: search}}
+      catalog: {script: {module: fanqie.js, export: catalog}}
+      filters: {script: {module: fanqie.js, export: filters}}
+      detail: {script: {module: fanqie.js, export: detail}}
+      chapters: {script: {module: fanqie.js, export: chapters}}
+      content: {script: {module: fanqie.js, export: content}}

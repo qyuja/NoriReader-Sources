@@ -1,0 +1,370 @@
+# 本次增量验证记录；打包入口为 ../source.yaml。
+format: nori-source-validation
+schemaVersion: 1
+date: 2026-11-28
+packageID: org.norireader.source.sonovel
+version: 1.0.2
+scope: 保留用户编辑后的19个旧站，清理无引用模块，新增番茄和七猫；新增站只对下列公开样本验证。不代表21站全部重测或整站全书可读。
+cleanup:
+  authoritativeInput: 用户编辑后的 dist/随阅.nori.json
+  originalSites:
+    - 96dushu
+    - 99wx
+    - biquge365
+    - bqginfo
+    - d8zw
+    - dongtanxs
+    - fsshu
+    - hetushu
+    - ibiqugu
+    - linovelib
+    - mcxs
+    - quanben5
+    - shuhaige
+    - snxsw
+    - suduguu
+    - ujxsw
+    - xbiqugeinfo
+    - xbiquwk
+    - yeudusk
+  originalSiteCount: 19
+  addedSites:
+    - fanqie
+    - qimao
+  finalSites: 21
+  retainedSiteOrderAndConfigurations: passed
+  retainedModuleBytes: passed
+  staticImportClosure: passed
+  removedModuleCount: 12
+  removedModules:
+    - 0xs.js
+    - 101kks.js
+    - 52bqg.js
+    - 69shuba.js
+    - dxmwx.js
+    - ttkan.js
+    - wxsy.js
+    - xbiqugecc.js
+    - xhytd.js
+    - xiaoshuohu.js
+    - xszj.js
+    - xtxxs9.js
+  finalModules: 24
+  unreferencedModules: 0
+  authorYAMLMatchesPackage: passed
+  note: source.yaml 与用户删选后的 JSON 同步；其他独立分站 YAML/JS 不自动纳入合集，旧站未进行本轮网络复测。
+artifact:
+  path: dist/随阅.nori.json
+  bytes: 195621
+  sha256: f1f3d0cdf9045879a50422c485fe472d9b3a2477ed0d76d62328552123efebe3
+  report: dist/随阅.nori.report.json
+validation:
+  pack: passed
+  validate: passed
+  staticChecks:
+    authoring: passed
+    behavior: not-run
+    hostSupport: passed
+    javascript: passed
+    references: passed
+    schema: passed
+    selectors: not-run
+  errors: 0
+  nativeImport:
+    status: passed
+    tool: SourceProbe --inspect-source
+    sites: 21
+    skipped: 0
+    note: 原生包解析与站点数量检查，不等于 App 界面导入。
+  offlineInitPackValidate:
+    status: passed
+    date: 2026-11-27
+    note: 两站制作时分别执行离线项目 init、pack、validate。
+  repositoryChecks: passed
+  diffCheck: passed
+  appUI: not-run
+  physicalDevice: not-run
+  accounts: not-run
+  note: 静态 selectors/behavior 为 not-run；实际网络执行单独记录在 integratedNativeChecks。
+sites:
+  - id: fanqie
+    homepage: https://fanqienovel.com/
+    declaredAccountSessions: 0
+    search:
+      keyword: blocked
+      diagnostic: verification_required
+      reason: 官网浏览器搜索请求带动态 msToken/a_bogus；普通请求返回 HTTP 200 空响应。相同参数、斜杠、完整浏览器请求头、游客与搜索页预热仍不能取得数据；搜索页 SSR
+        没有结果。
+      bookURL: passed
+      fallback: 从书库选书，或在搜索框粘贴 https://fanqienovel.com/page/<作品编号>
+    catalog:
+      status: passed
+      pages:
+        - 18
+        - 18
+      uniqueIDs: 36
+      method: 在同一个 NoriSourceTool 进程使用 --pages 2 消费真实宿主游标；两个独立进程的 raw cursor 结果不计入验证。
+    filters:
+      status: passed
+      fieldCount: 5
+      selectedValues:
+        gender: "1"
+        category: "258"
+        status: "0"
+        words: "4"
+        sort: "0"
+      selectionMethod: 筛选验证用临时 manifest 初始化官网动态 filters 定义，再发送真实分类请求；正式包保留动态 filters 操作。
+    detail: passed
+    chapters: passed
+    content:
+      publicSamples:
+        - sample: first
+          chapterID: "6883749008234250760"
+          paragraphs: 100
+          characters: 3160
+          orderedParagraphEquality: true
+          textSHA256: cc531f38f532250cb0f06a75bcce77538a6ef2fc8ec7fdf4d5dd26ca5d0c2bac
+        - sample: middle
+          chapterID: "6883754939718304264"
+          paragraphs: 158
+          characters: 3431
+          orderedParagraphEquality: true
+          textSHA256: 75bd0934b9629f69d814a8ef955749006a96b85aaabd0e87b7394cbdc1e05770
+        - sample: latest-public
+          chapterID: "6884188242569069069"
+          paragraphs: 147
+          characters: 3293
+          orderedParagraphEquality: true
+          textSHA256: d88eece107398607e6fd39a5bfebfd3e0821883fc05ddfe915d53a42664dfcda
+      comparisonDate: 2026-11-27
+      method: 官网 SSR 当前章数据与独立解码的段落逐段逐字比较；首章也观察了浏览器渲染。
+      font: 每次读取响应声明的公开 OTF cmap，校验 CFF 字形程序摘要后解码。字形改变时明确停止，避免输出乱码。
+      locked: access_denied
+      lockReason: 网页只返回截断试读，不能作为完整正文。
+    covers:
+      status: passed
+      method: 下载详情封面、书库封面和首章插图，使用 macOS ImageIO 解码并绘制像素；不是 App 资源加载验收。
+    fontCharacterLabels:
+      source: https://github.com/gs1147/fanqie-booksource/blob/main/charset.json
+      license: MIT
+      usage: 仅参考字符标签；署名保留在 fanqie-fonts.js。未使用其第三方搜索服务。
+  - id: qimao
+    homepage: https://www.qimao.com/
+    declaredAccountSessions: 0
+    search:
+      positive: passed
+      noResults: passed
+      pages:
+        - 15
+        - 15
+      uniqueIDs: 30
+      note: 无结果只返回 search_list，不把推荐书当成搜索结果。
+    catalog:
+      status: passed
+      pages:
+        - 15
+        - 15
+      uniqueIDs: 30
+      pagination: 使用接口真实 count/page/page_size，不以条数猜测末页。
+    filters:
+      status: passed
+      fieldCount: 6
+      selectedValues:
+        channel: "0"
+        category: 203-219
+        words: "5"
+        update_time: "3"
+        is_over: "0"
+        order: update_time
+      upstreamIDEquality: passed
+      selectionMethod: 临时 manifest 初始化官网动态 filters 定义，真实过滤请求结果与官网接口 ID 相等；正式包保留动态 filters 操作。
+    detail: passed
+    chapters: passed
+    content:
+      publicSamples:
+        - sample: first
+          chapterID: "499610"
+          paragraphs: 80
+          characters: 2098
+          orderedParagraphEquality: true
+          textSHA256: 2a3edd85c1a25ae42a00c4f5200a1c1abde922c1fb5490188362ced8962c7fcc
+        - sample: middle
+          chapterID: "543595"
+          paragraphs: 71
+          characters: 2044
+          orderedParagraphEquality: true
+          textSHA256: 6ef79864d2b5376ffd9babe8e4f1f6ee727e7266df613ce8e16b8bbd3990d22c
+        - sample: last-public
+          chapterID: "591585"
+          paragraphs: 67
+          characters: 2043
+          orderedParagraphEquality: true
+          textSHA256: 25ad39fa426b0b645ac78cc3ffcdb28f89ad52a31663ffe865a323c64e6cb068
+      comparisonDate: 2026-11-27
+      method: 当前章 SSR chapterData 字符串仅作 JSON 数据解析，公开首/中/最后章与官网逐段逐字相等；不执行网页脚本，不混入推荐书。
+      locked: access_denied
+      lockWithoutTOCHint: passed
+      lockReason: 官网 VIP 章节要求 App 会员权限，普通网页登录不能解锁。
+    publicHTTPErrorBoundary:
+      status: passed
+      method: 离线注入 auth_required，验证转换为 access_denied；network/cancelled/verification_required 原样保留。不是实际
+        HTTP401 测试。
+    covers:
+      status: passed
+      note: HTTP下载与本机图片解码；不代表 App 资源加载。
+integratedNativeChecks:
+  date: 2026-11-28
+  tool: NoriSourceTool
+  artifact: dist/随阅.nori.json
+  results:
+    - site: fanqie
+      operation: filters
+      scope: catalog
+      status: passed
+      fields: 5
+    - site: fanqie
+      operation: filters
+      scope: search
+      status: passed
+      fields: 1
+    - site: fanqie
+      operation: catalog
+      status: passed
+      pageSizes:
+        - 18
+        - 18
+      distinctIDs: 36
+      nextPages:
+        - kind: token
+          value:
+            pageIndex: 1
+        - kind: token
+          value:
+            pageIndex: 2
+    - site: fanqie
+      operation: search
+      case: keywordPositive
+      status: blocked
+      diagnostic:
+        code: verification_required
+        path: /api/author/search/search_book/v1
+    - site: fanqie
+      operation: search
+      case: keywordNoResults
+      status: blocked
+      diagnostic:
+        code: verification_required
+        path: /api/author/search/search_book/v1
+    - site: fanqie
+      operation: search
+      case: bookURL
+      status: passed
+      id: "6883748331202284558"
+    - site: fanqie
+      operation: detail
+      status: passed
+      id: "6883748331202284558"
+    - site: fanqie
+      operation: chapters
+      status: passed
+      chapters: 4445
+      distinctIDs: 4445
+      available: 10
+      locked: 4435
+      firstID: "6883749008234250760"
+      lastID: "7712950013583704600"
+      next: null
+    - site: fanqie
+      operation: content
+      case: firstPublic
+      status: passed
+      id: "6883749008234250760"
+      paragraphs: 100
+      characters: 3160
+    - site: fanqie
+      operation: content
+      case: locked
+      status: expectedRejection
+      diagnostic:
+        code: access_denied
+        path: /content
+    - site: qimao
+      operation: filters
+      scope: catalog
+      status: passed
+      fields: 6
+    - site: qimao
+      operation: filters
+      scope: search
+      status: passed
+      fields: 0
+    - site: qimao
+      operation: catalog
+      status: passed
+      pageSizes:
+        - 15
+        - 15
+      distinctIDs: 30
+      nextPages:
+        - kind: token
+          value:
+            count: 9990
+            page: 2
+        - kind: token
+          value:
+            count: 9990
+            page: 3
+    - site: qimao
+      operation: search
+      case: keywordPositive
+      status: passed
+      pageSizes:
+        - 15
+        - 15
+      distinctIDs: 30
+    - site: qimao
+      operation: search
+      case: noResults
+      status: passed
+      items: 0
+      next: null
+    - site: qimao
+      operation: detail
+      status: passed
+      id: "195958"
+    - site: qimao
+      operation: chapters
+      status: passed
+      chapters: 4600
+      distinctIDs: 4600
+      available: 59
+      locked: 4541
+      firstID: "499610"
+      lastID: "1792938948"
+      next: null
+    - site: qimao
+      operation: content
+      case: firstPublic
+      status: passed
+      id: "499610"
+      paragraphs: 80
+      characters: 2098
+    - site: qimao
+      operation: content
+      case: locked
+      status: expectedRejection
+      diagnostic:
+        code: access_denied
+        path: /chapter/access
+sourceHashes:
+  Nori-Source/fanqie.js: fb02809f2c8fed215b3682fd208578ba38a10c49f621fe95fbda335fbbe092ac
+  Nori-Source/fanqie-fonts.js: 0554eedd463c8e646c18a4162549d0fda30640f191beb61cbc591880ddf53df5
+  Nori-Source/fanqie.yaml: ddd5a75a40a692283d4318e33fff12a4e669276448b87e1101fb73dbcba53dff
+  Nori-Source/qimao.js: 9e2af11e910589054005c62984f3df48bf8028f97a189d0abca682129f066bbc
+  Nori-Source/qimao.yaml: aaf2d8243e2ef57a6e76c3b9778bf3aafd4a11915438c949a82d53bb1a1accc6
+limitations:
+  - 番茄关键词搜索受阻；作品链接查询、书库和公开阅读可用，不应标成完整关键词搜索源。
+  - 只支持两站官网公开完整章节；锁定或截断试读返回 access_denied，不新增账号登录。
+  - 章节数量会随官网更新。11月27日的全文比较样本与11月28日的最终包复验分开记录。
+  - App 界面、实体设备、账号及旧19站本轮实读均未执行。
+  - validation/2026-11-27.yaml 是31站历史记录，不代表当前包的成员数量和验证状态。

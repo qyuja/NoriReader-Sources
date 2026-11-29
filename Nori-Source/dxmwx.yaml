@@ -1,0 +1,99 @@
+# yaml-language-server: $schema=../docs/nori-source/authoring.schema.json
+# 公开访问：网站验证或 HTTP 403 不等于账号登录。
+# 版本 1.0.1；需重新打包后更新 App 内已有书源。
+# 打包与逐站验证记录见 validation/2026-11-27.yaml。
+format: nori-source
+schemaVersion: 2
+id: org.norireader.source.sonovel.dxmwx
+name: 大熊猫文学
+version: 1.0.1
+author: so-novel 规则迁移
+description:
+  '公开访问源；无需账号登录。2026-11-27 使用完整 Chrome UA、中文 Accept-Language 重新请求：www/裸域首页及原 GET
+  /list/topall_斗罗.html 在 TLS 阶段失败；浏览器报 ERR_CONNECTION_CLOSED，NoriSourceTool 真实 catalog/search 均报
+  source_error（NSURLError）。保留上游明确支持的 /list/topall_<关键词>.html 和 ListContents 选择器，不把连接失败当搜索关闭。目录仍为
+  /chapter/<书号>.html、正文 #Lab_Contents；真实分类链接、搜索结果、详情、目录与正文未验证。'
+requires:
+  - core-v2
+modules:
+  dxmwx.js:
+    file: dxmwx.js
+  common.js:
+    file: common.js
+sites:
+  - id: dxmwx
+    name: 大熊猫文学
+    kinds:
+      - novel
+    homepage: https://www.dxmwx.org/
+    requires:
+      - script-v2
+      - http-v1
+      - html-v1
+      - css-v1
+      - url-v1
+      - content-v1
+      - state-v1
+      - task-v1
+      - codec-v1
+    network:
+      endpoints:
+        web:
+          baseURL: https://www.dxmwx.org/
+          allowedHosts:
+            - www.dxmwx.org
+            - dxmwx.org
+          headers:
+            Referer: https://www.dxmwx.org/
+            User-Agent:
+              Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)
+              Chrome/131.0.0.0 Safari/537.36
+            Accept-Language: zh-CN,zh;q=0.9,en;q=0.8
+            Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8
+        images:
+          baseURL: https://www.dxmwx.org/
+          allowedHosts:
+            - www.dxmwx.org
+            - dxmwx.org
+          headers:
+            Referer: https://www.dxmwx.org/
+            User-Agent:
+              Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)
+              Chrome/131.0.0.0 Safari/537.36
+            Accept-Language: zh-CN,zh;q=0.9,en;q=0.8
+            Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8
+      policy:
+        maxConcurrency: 1
+        minIntervalMs: 1000
+        timeoutMs: 30000
+        maxRequests: 12
+        maxResponseBytes: 4194304
+        scriptTimeMs: 10000
+        maxMemoryBytes: 33554432
+    presentation:
+      group: 小说
+    operations:
+      search:
+        script:
+          module: dxmwx.js
+          export: search
+      catalog:
+        script:
+          module: dxmwx.js
+          export: catalog
+      filters:
+        script:
+          module: dxmwx.js
+          export: filters
+      detail:
+        script:
+          module: dxmwx.js
+          export: detail
+      chapters:
+        script:
+          module: dxmwx.js
+          export: chapters
+      content:
+        script:
+          module: dxmwx.js
+          export: content

@@ -1,0 +1,611 @@
+# 本轮增量验证；作者入口 ../source.yaml，安装入口 ../../dist/随阅.nori.json。
+format: nori-source-validation
+schemaVersion: 1
+date: 2026-11-28
+packageID: org.norireader.source.sonovel
+version: 1.0.3
+scope: 本轮只新增微信读书、追书神器，保留原有21站的身份、顺序、配置和代码。下列通过仅对应公开样本，不代表所有书籍、全部章节、账号或 App 界面已验收。
+preservation:
+  originalSites:
+    - 96dushu
+    - 99wx
+    - biquge365
+    - bqginfo
+    - d8zw
+    - dongtanxs
+    - fsshu
+    - hetushu
+    - ibiqugu
+    - linovelib
+    - mcxs
+    - quanben5
+    - shuhaige
+    - snxsw
+    - suduguu
+    - ujxsw
+    - xbiqugeinfo
+    - xbiquwk
+    - yeudusk
+    - fanqie
+    - qimao
+  originalSiteCount: 21
+  addedSites:
+    - weread
+    - zhuishushenqi
+  finalSites: 23
+  retainedSiteOrderAndConfigurations: passed
+  retainedModuleBytes: passed
+  authorYAMLMatchesPackage: passed
+  staticImportClosure: passed
+  modules: 27
+  unusedModules: 0
+  deletedSitesRestored: 0
+  oldSitesLiveRevalidation: not-run
+  stableCollectionChanged: false
+  appCodeChanged: false
+artifact:
+  path: dist/随阅.nori.json
+  bytes: 232803
+  sha256: edb498a3bd12c3c97ca1096d6604ffeeb0bc679d6131ea0e85ce7168c8527b33
+  report: dist/随阅.nori.report.json
+validation:
+  pack: passed
+  validate: passed
+  staticChecks:
+    authoring: passed
+    behavior: not-run
+    hostSupport: passed
+    javascript: passed
+    references: passed
+    schema: passed
+    selectors: not-run
+  errors: 0
+  nativeImport:
+    status: passed
+    tool: SourceProbe --inspect-source
+    sites: 23
+    skipped: 0
+    note: 原生包解析与成员数量验证；不等于 App 界面导入。
+  offlineInitPackValidate: passed
+  repositoryChecks: passed
+  diffCheck: passed
+  appGUI: not-run
+  physicalDevice: not-run
+  account: not-run
+sites:
+  - id: weread
+    homepage: https://weread.qq.com/
+    declaredAccountSessions: 0
+    search:
+      positive: passed
+      noResults: passed
+      pages:
+        - 40
+        - 40
+      uniqueIDs: 80
+      next: 官网 hasMore + 返回项最大 searchIdx
+    catalog:
+      status: passed
+      pages:
+        - 20
+        - 20
+      uniqueIDs: 40
+      next: 官网 hasMore + 返回项最大 searchIdx
+    filters:
+      status: passed
+      fields:
+        - category
+      scope: 实际官网榜单、出版物主分类及子类、男生和女生分类；未加入有声或漫画分类。
+      selectedCategory: "100004"
+      selectedResultIDEquality: passed
+      method: 临时 manifest 初始化原生 filters 返回的控件，真实分类请求结果与官网 API 的20个ID完全一致；正式包保留动态 filters。
+    detail: passed
+    chapters:
+      status: passed
+      sampleBookID: "139417"
+      sampleTitle: 三国演义
+      count: 121
+      completePublic: 13
+      locked: 108
+      next: null
+      method: 采用当前官网 reader SSR 展示的有序目录，含官网版权章处理；publisher chapterSize 包含不展示的封面，和该阅读目录数量不同。
+    content:
+      status: passed
+      formats:
+        - epub
+        - txt
+      method: 从实际浏览器请求确认参数；实现最小公开ID编码、参数校验和分片文字解码。每个分片校验MD5，全部收齐才返回Document，不执行网页或整个SDK。
+      endpoints:
+        web:
+          host: weread.qq.com
+          paths:
+            - /web/reader/{encodedBookId}
+            - /web/book/chapter/e_0
+            - /web/book/chapter/e_1
+            - /web/book/chapter/e_2
+            - /web/book/chapter/e_3
+            - /web/book/chapter/t_0
+            - /web/book/chapter/t_1
+        images:
+          hosts:
+            - res.weread.qq.com
+          path: /wrepub/web/{bookId}/{image}
+      comparisons:
+        - sample: first_substantive_complete_public_chapter
+          bookID: "139417"
+          chapterID: "3"
+          format: epub
+          status: passed
+          comparison: passed
+          paragraphs: 23
+          paragraphCharacters: 4697
+          orderedParagraphsSHA256: f87fd37fb59a73106c81dcb97f3275f7eed647fec02391e43eadc9ce36afd60f
+          paragraphSequenceExact: true
+          allTextBlocksExact: true
+          missingParagraphs: 0
+          extraParagraphs: 0
+          images: 0
+        - sample: middle_complete_public_chapter
+          bookID: "139417"
+          chapterID: "8"
+          format: epub
+          status: passed
+          comparison: passed
+          paragraphs: 13
+          paragraphCharacters: 4120
+          orderedParagraphsSHA256: cce493a3516eee0a20d4b41e830834ddfae31ec7beda9e6c534e015889d7bd85
+          paragraphSequenceExact: true
+          allTextBlocksExact: true
+          missingParagraphs: 0
+          extraParagraphs: 0
+          images: 0
+        - sample: last_complete_public_chapter
+          bookID: "139417"
+          chapterID: "14"
+          format: epub
+          status: passed
+          comparison: passed
+          paragraphs: 15
+          paragraphCharacters: 4517
+          orderedParagraphsSHA256: 1a9d35c406aa470076c67667b24df72db5a97cc29eef9b24880f07752b3ec3c3
+          paragraphSequenceExact: true
+          allTextBlocksExact: true
+          missingParagraphs: 0
+          extraParagraphs: 0
+          images: 0
+        - sample: txt_first_substantive_public_chapter
+          bookID: "22261199"
+          chapterID: "1"
+          format: txt
+          status: passed
+          comparison: passed
+          paragraphs: 48
+          paragraphCharacters: 2887
+          orderedParagraphsSHA256: 5d4da9aeb2789e4ee3f0deddbb10e4a61e40855c77ad663add8e1b24e3385966
+          paragraphSequenceExact: true
+          allTextBlocksExact: true
+          missingParagraphs: 0
+          extraParagraphs: 0
+          images: 0
+      reference: 匿名官网浏览器正文传输响应，由官方utils模块抽取的两个无网络纯函数独立解码，逐段及全部文字块与原生返回精确比较。
+      partialTrial:
+        bookId: "139417"
+        chapterUid: "15"
+        chapterIdx: 15
+        ratio: 24
+        nativeResult: access_denied
+        helperRequests: 0
+        documentReturned: false
+      bodyImages: 本轮四个正文样本都不含图片；未宣称验证了带插图正文。
+      errorCases:
+        status: passed
+        method: 隔离错误注入测试，不是线上制造HTTP401、过期账号或验证码。
+        cases:
+          - name: official_business_-2010
+            status: passed
+            expectedCode: source_error
+            actualCode: source_error
+            requests: 1
+          - name: official_business_-2012
+            status: passed
+            expectedCode: source_error
+            actualCode: source_error
+            requests: 1
+          - name: official_business_-2013
+            status: passed
+            expectedCode: source_error
+            actualCode: source_error
+            requests: 1
+          - name: official_business_-2041
+            status: passed
+            expectedCode: verification_required
+            actualCode: verification_required
+            requests: 1
+          - name: http_401_without_session_error_is_not_login_proof
+            status: passed
+            expectedCode: access_denied
+            actualCode: access_denied
+            requests: 1
+          - name: returned_http_401
+            status: passed
+            expectedCode: access_denied
+            actualCode: access_denied
+            requests: 1
+          - name: returned_http_403
+            status: passed
+            expectedCode: access_denied
+            actualCode: access_denied
+            requests: 1
+          - name: returned_http_429
+            status: passed
+            expectedCode: rate_limited
+            actualCode: rate_limited
+            requests: 1
+          - name: http_200_empty_object_is_not_login_proof
+            status: passed
+            expectedCode: source_error
+            actualCode: source_error
+            requests: 1
+          - name: corrupted_part_rejects_whole_chapter
+            status: passed
+            expectedCode: source_error
+            actualCode: source_error
+            requests: 1
+          - name: missing_last_part_rejects_whole_chapter
+            status: passed
+            expectedCode: source_error
+            actualCode: source_error
+            requests: 4
+          - name: partial_trial_chapter_15
+            status: passed
+            expectedCode: access_denied
+            actualCode: access_denied
+            requests: 0
+          - name: paid_chapter_16
+            status: passed
+            expectedCode: access_denied
+            actualCode: access_denied
+            requests: 0
+    cover:
+      bytes: 69012
+      height: 360
+      httpStatus: 200
+      method: URLSession public GET, ImageIO decode, CGContext draw
+      status: passed
+      url: https://cdn.weread.qq.com/weread/cover/11/YueWen_139417/t6_YueWen_139417.jpg
+      width: 250
+    notes:
+      - 公开搜索、列表、目录和完整试读章均无需账号；没有添加账号登录入口。
+      - 购买、会员和末章截断试读不返回成功正文；样本第15条试读比例24%，原生返回access_denied。
+      - 阅读页上下文过期提示重新打开章节，不把空对象、HTTP401/403或匿名上下文失效误判成账号登录。
+      - 只实现 EPUB 和 TXT 公开正文；其他格式返回 unsupported_feature。
+  - id: zhuishushenqi
+    homepage: https://www.zhuishushenqi.com/
+    declaredAccountSessions: 0
+    search:
+      twoPages:
+        status: passed
+        counts:
+          - 20
+          - 20
+        uniqueIDs: 40
+      toEnd:
+        status: passed
+        pages: 9
+        counts:
+          - 20
+          - 20
+          - 20
+          - 20
+          - 20
+          - 20
+          - 20
+          - 20
+          - 15
+        uniqueIDs: 175
+        lastNext: false
+      noResults:
+        status: passed
+        count: 0
+        next: null
+      pagination: 跟随官网真实 a.next href，不以固定条数猜末页。
+    catalog:
+      status: passed
+      counts:
+        - 20
+        - 20
+      uniqueIDs: 40
+    filters:
+      status: passed
+      fieldIDs:
+        - category
+        - minor
+        - type
+      genreCount: 22
+      verifiedChannels:
+        - 男生
+        - 女生
+        - 出版物
+      subtypeAndCompleted:
+        status: passed
+        selection:
+          category: /category?gender=male&type=hot&major=%E7%8E%84%E5%B9%BB&alias=ns_xuanhuan
+          minor: 东方玄幻
+          type: over
+        counts:
+          - 20
+          - 20
+      method: 临时 manifest 初始化真实动态控件，执行实际频道、子类型和完结过滤请求；正式包不写入测试选择。
+    detail:
+      status: passed
+      bookID: 592eb7c8a727e8af33a2b244
+      title: 我们的盗墓传奇
+    chapters:
+      status: passed
+      count: 59
+      uniqueIDs: 59
+      public: 54
+      locked: 5
+      allAccessStatesMatch: true
+      nativeSHA256: 9b534708af534c33fe299c6aec469c7820bef771ea43fdb732e8c210ecb43870
+      httpSHA256: 9b534708af534c33fe299c6aec469c7820bef771ea43fdb732e8c210ecb43870
+      next: null
+      method: Ordered ID, string order, title and access state comparison against independently downloaded
+        official TOC
+    content:
+      status: passed
+      comparisons:
+        - sample: first
+          status: passed
+          chapterID: 5ac34b692f1e737b9d65d9b3
+          order: "1"
+          paragraphs: 1
+          characters: 15
+          desktopParagraphs: 1
+          mobileParagraphs: 1
+          nativeSHA256: cbb6374f47225faffa1da06bbe92ccb354883e2a8d5ac0fbc2412f42c5f0291b
+          desktopSHA256: cbb6374f47225faffa1da06bbe92ccb354883e2a8d5ac0fbc2412f42c5f0291b
+          mobileSHA256: cbb6374f47225faffa1da06bbe92ccb354883e2a8d5ac0fbc2412f42c5f0291b
+          desktopURL: https://www.zhuishushenqi.com/book/592eb7c8a727e8af33a2b244/1.html
+          mobileURL: https://m.zhuishushenqi.com/book/592eb7c8a727e8af33a2b244/1?from=pc
+          chapterIDMatches: true
+        - sample: first-story
+          status: passed
+          chapterID: 5ac34b692f1e737b9d65d9b7
+          order: "5"
+          paragraphs: 53
+          characters: 3183
+          desktopParagraphs: 53
+          mobileParagraphs: 53
+          nativeSHA256: e32e7b9d44f684e0c3b63581826132f212a8ae8da825da8a05298711895f8784
+          desktopSHA256: e32e7b9d44f684e0c3b63581826132f212a8ae8da825da8a05298711895f8784
+          mobileSHA256: e32e7b9d44f684e0c3b63581826132f212a8ae8da825da8a05298711895f8784
+          desktopURL: https://www.zhuishushenqi.com/book/592eb7c8a727e8af33a2b244/5.html
+          mobileURL: https://m.zhuishushenqi.com/book/592eb7c8a727e8af33a2b244/5?from=pc
+          chapterIDMatches: true
+        - sample: middle
+          status: passed
+          chapterID: 5ac34b692f1e737b9d65d9ce
+          order: "28"
+          paragraphs: 32
+          characters: 2275
+          desktopParagraphs: 32
+          mobileParagraphs: 32
+          nativeSHA256: ccb131e8a4e0ef7c94547c1bf0932d6227d1bcb59aef052d69da417ef6942ef2
+          desktopSHA256: ccb131e8a4e0ef7c94547c1bf0932d6227d1bcb59aef052d69da417ef6942ef2
+          mobileSHA256: ccb131e8a4e0ef7c94547c1bf0932d6227d1bcb59aef052d69da417ef6942ef2
+          desktopURL: https://www.zhuishushenqi.com/book/592eb7c8a727e8af33a2b244/28.html
+          mobileURL: https://m.zhuishushenqi.com/book/592eb7c8a727e8af33a2b244/28?from=pc
+          chapterIDMatches: true
+        - sample: last-public
+          status: passed
+          chapterID: 5ac34b692f1e737b9d65d9e8
+          order: "54"
+          paragraphs: 34
+          characters: 2005
+          desktopParagraphs: 34
+          mobileParagraphs: 34
+          nativeSHA256: 349bb3948e26efbf79576c5c75119adb9b2d07e9cc244c70f3ac19a2e0ab2a39
+          desktopSHA256: 349bb3948e26efbf79576c5c75119adb9b2d07e9cc244c70f3ac19a2e0ab2a39
+          mobileSHA256: 349bb3948e26efbf79576c5c75119adb9b2d07e9cc244c70f3ac19a2e0ab2a39
+          desktopURL: https://www.zhuishushenqi.com/book/592eb7c8a727e8af33a2b244/54.html
+          mobileURL: https://m.zhuishushenqi.com/book/592eb7c8a727e8af33a2b244/54?from=pc
+          chapterIDMatches: true
+      note: Official orders 1-4 are acknowledgements. Order 1 is retained as first-entry evidence; order
+        5, the first substantive narrative chapter, is additionally compared using native and
+        independent desktop/mobile HTTP results.
+      method: 官网 mobile SSR 当前章 cpContent；核对作品ID、章节ID和order；独立PC/手机HTTP和原生段落逐段精确比较。
+    cover:
+      bytes: 19709
+      height: 272
+      httpStatus: 200
+      method: URLSession GET + ImageIO decode + CGContext draw
+      mimeType: image/jpeg
+      status: passed
+      url: https://statics.zhuishushenqi.com/agent/http%3A%2F%2Fimg.1391.com%2Fapi%2Fv1%2Fbookcenter%2Fcover%2F1%2F2263467%2F2263467_092236e3ca4b4fdbb3c019946767d035.jpg%2F
+      width: 189
+    lockedChapterRejection:
+      status: passed
+      actualDiagnostic:
+        code: access_denied
+        path: /chapter/access
+      method: Native content called with a real locked Chapter object; refused before content HTTP
+    httpErrorMapping:
+      status: passed
+      method: Isolated JS tests against final author module; no live website 401 induced
+      results:
+        - scenario: host-auth-required
+          status: passed
+        - scenario: returned-401
+          status: passed
+        - scenario: returned-403
+          status: passed
+        - scenario: other-error
+          status: passed
+    largeDirectory:
+      status: blocked
+      bookID: 56fdfeba93abbf1f4738fcd4
+      title: 女总裁的全能兵王
+      officialResponseBytes: 5673847
+      chapterCount: 7105
+      hostMaxResponseBytes: 4194304
+      nativeDiagnostic:
+        code: source_error
+        type: CatalogError
+      reason: 官网一次返回的目录超过宿主4MiB硬上限；未确认真实分页或轻量目录接口。保持明确失败，不截断目录，不修改App。
+    notes:
+      - 公开搜索、分类、详情和阅读无需账号。
+      - 目录接口 ok:false 仍包含官网实际使用的 data.toc，按官网逻辑验证payload和作品身份，不能据此误判登录。
+      - 付费、锁定或官网不可读标记保持锁定；样本59章中54章公开、5章锁定。
+integratedNativeChecks:
+  date: 2026-11-28
+  tool: NoriSourceTool
+  artifact: dist/随阅.nori.json
+  flow: 搜索实际返回Book -> detail -> Edition -> 完整有序目录 -> 对应公开正文；另测无结果、列表续页和真实锁定章。
+  results:
+    - site: weread
+      op: filters
+      scope: catalog
+      status: passed
+      fields: 1
+    - site: weread
+      op: filters
+      scope: search
+      status: passed
+      fields: 0
+    - site: weread
+      op: catalog
+      status: passed
+      pageSizes:
+        - 20
+        - 20
+      uniqueIDs: 40
+      next:
+        - kind: token
+          value:
+            maxIndex: 20
+        - kind: token
+          value:
+            maxIndex: 40
+    - site: weread
+      op: search
+      status: passed
+      pageSizes:
+        - 40
+        - 40
+      uniqueIDs: 80
+      next:
+        - kind: token
+          value:
+            maxIndex: 40
+        - kind: token
+          value:
+            maxIndex: 80
+    - site: weread
+      op: noResults
+      status: passed
+      count: 0
+      next: null
+    - site: weread
+      op: detail
+      status: passed
+      id: "139417"
+    - site: weread
+      op: chapters
+      status: passed
+      count: 121
+      distinctIDs: 121
+      available: 13
+      locked: 108
+      next: null
+    - site: weread
+      op: content
+      case: publicChapter
+      status: passed
+      chapterID: "3"
+      paragraphs: 23
+      characters: 4697
+    - site: weread
+      op: content
+      case: locked
+      status: expectedRejection
+      diagnostic:
+        code: access_denied
+        path: /chapter/access
+    - site: zhuishushenqi
+      op: filters
+      scope: catalog
+      status: passed
+      fields: 3
+    - site: zhuishushenqi
+      op: filters
+      scope: search
+      status: passed
+      fields: 0
+    - site: zhuishushenqi
+      op: catalog
+      status: passed
+      pageSizes:
+        - 20
+        - 20
+      uniqueIDs: 40
+      next:
+        - kind: url
+          url: https://www.zhuishushenqi.com/category?gender=male&type=hot&major=%E7%8E%84%E5%B9%BB&minor=&page=2
+        - kind: url
+          url: https://www.zhuishushenqi.com/category?gender=male&type=hot&major=%E7%8E%84%E5%B9%BB&minor=&page=3
+    - site: zhuishushenqi
+      op: search
+      status: passed
+      pageSizes:
+        - 20
+        - 20
+      uniqueIDs: 40
+      next:
+        - kind: url
+          url: https://www.zhuishushenqi.com/search?val=%E7%9B%97%E5%A2%93&page=2
+        - kind: url
+          url: https://www.zhuishushenqi.com/search?val=%E7%9B%97%E5%A2%93&page=3
+    - site: zhuishushenqi
+      op: noResults
+      status: passed
+      count: 0
+      next: null
+    - site: zhuishushenqi
+      op: detail
+      status: passed
+      id: 592eb7c8a727e8af33a2b244
+    - site: zhuishushenqi
+      op: chapters
+      status: passed
+      count: 59
+      distinctIDs: 59
+      available: 54
+      locked: 5
+      next: null
+    - site: zhuishushenqi
+      op: content
+      case: publicChapter
+      status: passed
+      chapterID: 5ac34b692f1e737b9d65d9b7
+      paragraphs: 53
+      characters: 3183
+    - site: zhuishushenqi
+      op: content
+      case: locked
+      status: expectedRejection
+      diagnostic:
+        code: access_denied
+        path: /chapter/access
+sourceHashes:
+  Nori-Source/weread.js: 629e00dcdb43dc6e1d76d2c31f3f319b9009be8b3e242e3d1aa5a2ac1583f9f3
+  Nori-Source/weread-content.js: 52a3b6ef4d28966a72fdf1f17dfee326376b20bf83521fc1117823034e82c376
+  Nori-Source/weread.yaml: c75840a812531a2b636e5414a634d73b574fe501ba68ca12aa3f25e2dfaf8464
+  Nori-Source/zhuishushenqi.js: c05e7ae20b77da6fa77a05a086b114636b6d0e1b814220d4e4354713ab636844
+  Nori-Source/zhuishushenqi.yaml: f3940313351ca4a81c49fb1f29b02aa85c2549f0080880ecfd8ff2e433499b11
+limitations:
+  - 只验证所列公开样本，不提供购买、会员或已购账号内容，不宣称全书可读。
+  - 追书神器超过4MiB的超长目录受宿主限制，保留明确失败。
+  - 微信读书正文样本无插图，封面单独下载并解码；带插图正文和App原生资源加载器未执行。
+  - App界面导入、实体设备、账号登录/失效和原有21站本轮实读均未执行。
+  - 之前番茄关键词搜索的动态签名限制保持；旧验证文件为历史记录，不代表本轮验收范围。

@@ -1,0 +1,97 @@
+# yaml-language-server: $schema=../docs/nori-source/authoring.schema.json
+# 公开访问：网站验证或 HTTP 403 不等于账号登录。
+# 版本 1.0.1；需重新打包后更新 App 内已有书源。
+# 打包与逐站验证记录见 validation/2026-11-27.yaml。
+format: nori-source
+schemaVersion: 2
+id: org.norireader.source.sonovel.quanben5
+name: 全本小说网
+version: 1.0.1
+author: so-novel 规则迁移
+description: 公开访问源；无需账号登录。2026-11-27实时/search.html仍使用原b位移算法；按当前页面附时间戳和Referer，JSONP仅JSON.parse。原生莽荒纪阳性搜索5本、无结果搜索0本、首页58本、真实/category/1.html两页各18本、详情及444章目录通过；首/中/目录末章原生正文与独立curl逐字一致。网站仅列444章且无续页，不代表原小说完整。分类保留作者、封面和简介。搜索有限流，App界面及设备未验证。
+requires:
+  - core-v2
+modules:
+  quanben5.js:
+    file: quanben5.js
+  common.js:
+    file: common.js
+sites:
+  - id: quanben5
+    name: 全本小说网
+    kinds:
+      - novel
+    homepage: https://quanben5.com/
+    requires:
+      - script-v2
+      - http-v1
+      - html-v1
+      - css-v1
+      - url-v1
+      - content-v1
+      - state-v1
+      - task-v1
+      - codec-v1
+    network:
+      endpoints:
+        web:
+          baseURL: https://quanben5.com/
+          allowedHosts:
+            - quanben5.com
+            - www.quanben5.com
+            - img.c0m.io
+          headers:
+            Referer: https://quanben5.com/
+            User-Agent:
+              Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)
+              Chrome/131.0.0.0 Safari/537.36
+            Accept-Language: zh-CN,zh;q=0.9,en;q=0.8
+            Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8
+        images:
+          baseURL: https://quanben5.com/
+          allowedHosts:
+            - quanben5.com
+            - www.quanben5.com
+            - img.c0m.io
+          headers:
+            Referer: https://quanben5.com/
+            User-Agent:
+              Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)
+              Chrome/131.0.0.0 Safari/537.36
+            Accept-Language: zh-CN,zh;q=0.9,en;q=0.8
+            Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8
+      policy:
+        maxConcurrency: 1
+        minIntervalMs: 600
+        timeoutMs: 30000
+        maxRequests: 12
+        maxResponseBytes: 4194304
+        scriptTimeMs: 10000
+        maxMemoryBytes: 33554432
+    presentation:
+      group: 小说
+    operations:
+      search:
+        script:
+          module: quanben5.js
+          export: search
+      catalog:
+        script:
+          module: quanben5.js
+          export: catalog
+      filters:
+        script:
+          module: quanben5.js
+          export: filters
+      detail:
+        script:
+          module: quanben5.js
+          export: detail
+      chapters:
+        script:
+          module: quanben5.js
+          export: chapters
+      content:
+        script:
+          module: quanben5.js
+          export: content

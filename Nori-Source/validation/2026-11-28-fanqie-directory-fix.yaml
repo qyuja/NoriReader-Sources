@@ -1,0 +1,167 @@
+format: nori-source-validation
+schemaVersion: 1
+date: '2026-11-28'
+packageID: org.norireader.source.sonovel
+version: 1.0.9
+scope: 按用户截图修复番茄指定作品的详情和阅读入口加载失败；保留上一版本微信读书修复。
+sample:
+  bookID: '7678746037451770905'
+  title: 穿成强取豪夺哑巴男主的作精女友
+  author: 叶不鸿
+  website: https://fanqienovel.com/page/7678746037451770905
+reproduction:
+  status: reproduced
+  packageVersionBefore: 1.0.8
+  detail: passed
+  chapters:
+    status: failed
+    code: value_invalid
+    path: /chapters
+  officialResponse:
+    itemDataListCount: 133
+    serialCount: '133'
+    catalogData: null
+  cause: 旧代码强制要求辅助catalog_data数组与item_data_list同时存在；该书辅助索引为null，但章节列表已完整，因此误报目录缺失。
+  relatedToWebsiteLogin: false
+  offlineRegressionBeforeFix: failed with value_invalid at /chapters
+fix:
+  standaloneFanqieVersion: 1.1.1
+  changedModule: fanqie-app-metadata.js
+  behavior: 允许辅助catalog_data为空，以item_data_list和serial_count确认完整目录；索引存在时保留原有长度、ID和标题核对。
+  retainedChecks:
+  - 作品身份
+  - 目录总数
+  - 章节ID与标题
+  - 重复章节
+  - 辅助索引存在时的编号、标题和顺序
+  - 正文服务端付费标记
+  appCodeChangedThisFollowUp: false
+  accountOrCookieRead: false
+  speculativeFallbackAdded: false
+verification:
+  staticPack: passed
+  validate: passed
+  errors: 0
+  warnings: 0
+  offlineNativeFixtures:
+    status: passed
+    count: 18
+    cases:
+    - detail-anonymous
+    - detail-synthetic-authenticated
+    - directory-null-index-anonymous
+    - directory-null-index-authenticated
+    - directory-missing-index
+    - directory-matching-index
+    - directory-incomplete-count
+    - directory-duplicate-chapter
+    - directory-wrong-book
+    - directory-index-mismatch
+    - directory-index-incomplete
+    - directory-index-invalid-type
+    - known-paid-before-network
+    - server-paid
+    - cross-book-chapter
+    - empty-response
+    - anonymous-401
+    - rate-limit-preserved
+    realQuickJSAndCrypto: true
+    network: disabled
+  directory:
+    status: passed
+    chapters: 133
+    websiteOrderedIDsAndTitlesEqual: true
+    orderedSHA256: 3cbaf909692154471c48a0daffc0f9742ed7fbd0de3f4033a8c616f2b148509d
+    chapterIdentityOrOrderChanged: false
+    sectionHeadingsRetained: true
+  firstChapterAndReopen:
+    status: passed
+    modes:
+    - mode: anonymous
+      status: passed
+      bookID: '7678746037451770905'
+      chapters: 133
+      chapterID: '7679369537585676825'
+      paragraphs: 90
+      characters: 2179
+      officialWordCountMatched: true
+      installationReusedAcrossProcesses: true
+      reopenDocumentEqual: true
+    - mode: synthetic-authenticated
+      status: passed
+      bookID: '7678746037451770905'
+      chapters: 133
+      chapterID: '7679369537585676825'
+      paragraphs: 90
+      characters: 2179
+      officialWordCountMatched: true
+      installationReusedAcrossProcesses: true
+      reopenDocumentEqual: true
+    anonymousAndSyntheticParagraphsEqual: true
+    realWebsiteLogin: false
+  middleAndLatestChapters:
+    status: passed
+    samples:
+    - position: middle
+      chapterID: '7696169784819335742'
+      title: 第67章 他失控了！
+      paragraphs: 120
+      characters: 2024
+      officialWordCountMatched: true
+      reusedInstallation: true
+    - position: latest
+      chapterID: '7709890841975718424'
+      title: 番外6：灵魂互换（下）
+      paragraphs: 139
+      characters: 3004
+      officialWordCountMatched: true
+      reusedInstallation: true
+    textReview: 逐样本检查章节标题、开头及结尾，人物与内容匹配，未见乱码替换字符。
+    allChaptersRead: false
+  readingGateway:
+    status: passed
+    scope: 最终1.0.9完整包，经搜索→详情及完整目录→首章→新Gateway复用同一书库重开。
+    searchItems: 10
+    chapters: 133
+    paragraphs: 90
+    freshGatewayParagraphs: 90
+    images: 0
+  nativeImport:
+    status: passed
+    sites: 23
+    skipped: 0
+    tool: SourceProbe --inspect-source
+    appGUI: not-run
+  repositoryChecks: passed
+  offlineInitPackValidate: passed
+  diffCheck: passed
+  realAccount: not-run
+  physicalDevice: not-run
+  appGUIReading: not-run
+  otherSitesLiveRevalidation: not-run
+artifact:
+  path: dist/随阅.nori.json
+  report: dist/随阅.nori.report.json
+  bytes: 281294
+  sha256: 89347cfc0b4475c531b53b2695b6752178962117d5366f64715c609e7a524fce
+preservation:
+  sourceAndSiteIDs: unchanged
+  siteOrder: unchanged
+  sites: 23
+  allSiteConfigurationsRetained: true
+  changedModules:
+  - fanqie-app-metadata.js
+  unchangedModules: 33
+  moduleCount: 34
+  wechatLoginFixRetained: true
+  stablePublishedCollectionChanged: false
+  pushed: false
+delivery:
+  update: 在App内对已有书源使用从文件更新，再重新加载这本书；普通添加可能保留原有程序。
+  accountIdentity: unchanged
+  newAppBuildRequiredForThisFanqieFix: false
+  realAccountReading: 未执行；合成已登录用于验证源处理分支，不代替真实账号验收。
+limitations:
+- 仅验证本书完整目录和首章、中间章、末章；未宣称133章正文逐章验收。
+- 模拟已登录状态与真实账号、实体设备、App界面验证分别记录。
+- 当前产物为本地交付，未push或发布。

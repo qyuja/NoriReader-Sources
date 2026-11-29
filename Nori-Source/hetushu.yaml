@@ -1,0 +1,97 @@
+# yaml-language-server: $schema=../docs/nori-source/authoring.schema.json
+# 公开访问：网站验证或 HTTP 403 不等于账号登录。
+# 版本 1.0.1；需重新打包后更新 App 内已有书源。
+# 打包与逐站验证记录见 validation/2026-11-27.yaml。
+format: nori-source
+schemaVersion: 2
+id: org.norireader.source.sonovel.hetushu
+name: 和图书
+version: 1.0.1
+author: so-novel 规则迁移
+description:
+  公开访问源；无需账号登录。上游依赖站外HTML服务；此模块只直连真实HTTPS站点，不含代理地址或伪账号登录。2026-11-27完整浏览器UA的www/裸域首页及/search/?keyword=三体均为403
+  Cloudflare挑战；原生首页、筛选、搜索返回access_denied，不是auth_required。无法从该请求取得实际分类或作品链接，详情、目录、正文顺序和完整性未验证。dl#dir及正文混淆标签规则仅按上游保留，App未验证。
+requires:
+  - core-v2
+modules:
+  hetushu.js:
+    file: hetushu.js
+  common.js:
+    file: common.js
+sites:
+  - id: hetushu
+    name: 和图书
+    kinds:
+      - novel
+    homepage: https://www.hetushu.com/
+    requires:
+      - script-v2
+      - http-v1
+      - html-v1
+      - css-v1
+      - url-v1
+      - content-v1
+      - state-v1
+      - task-v1
+      - codec-v1
+    network:
+      endpoints:
+        web:
+          baseURL: https://www.hetushu.com/
+          allowedHosts:
+            - www.hetushu.com
+            - hetushu.com
+          headers:
+            Referer: https://www.hetushu.com/
+            User-Agent:
+              Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)
+              Chrome/131.0.0.0 Safari/537.36
+            Accept-Language: zh-CN,zh;q=0.9,en;q=0.8
+            Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8
+        images:
+          baseURL: https://www.hetushu.com/
+          allowedHosts:
+            - www.hetushu.com
+            - hetushu.com
+          headers:
+            Referer: https://www.hetushu.com/
+            User-Agent:
+              Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)
+              Chrome/131.0.0.0 Safari/537.36
+            Accept-Language: zh-CN,zh;q=0.9,en;q=0.8
+            Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8
+      policy:
+        maxConcurrency: 1
+        minIntervalMs: 200
+        timeoutMs: 30000
+        maxRequests: 12
+        maxResponseBytes: 4194304
+        scriptTimeMs: 10000
+        maxMemoryBytes: 33554432
+    presentation:
+      group: 小说
+    operations:
+      search:
+        script:
+          module: hetushu.js
+          export: search
+      catalog:
+        script:
+          module: hetushu.js
+          export: catalog
+      filters:
+        script:
+          module: hetushu.js
+          export: filters
+      detail:
+        script:
+          module: hetushu.js
+          export: detail
+      chapters:
+        script:
+          module: hetushu.js
+          export: chapters
+      content:
+        script:
+          module: hetushu.js
+          export: content

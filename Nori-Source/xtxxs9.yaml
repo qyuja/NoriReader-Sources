@@ -1,0 +1,100 @@
+# yaml-language-server: $schema=../docs/nori-source/authoring.schema.json
+# 公开访问：网站验证或 HTTP 403 不等于账号登录。
+# 版本 1.0.1；需重新打包后更新 App 内已有书源。
+# 打包与逐站验证记录见 validation/2026-11-27.yaml。
+format: nori-source
+schemaVersion: 2
+id: org.norireader.source.sonovel.xtxxs9
+name: 新天禧小说
+version: 1.0.1
+author: so-novel 规则迁移
+description:
+  '公开访问源；无需账号登录。2026-11-27 本轮完整 Chrome UA 请求：www/裸域首页、历史实站导航的 /fenlei/1/1/
+  和书号94641799详情均转身份验证页；目录与首章随后出现 HTTP/2/TLS 失败。NoriSourceTool 真实 catalog 报
+  verification_required，detail 报 source_error（NSURLError）；未证明账号登录。关键词入口本轮无法读取，保留网址查书；此前 sososhu
+  验证页仅作历史证据。列表改用已抓取结构 #hotcontent .item 保留作者、简介、字数、更新时间和封面；旧分类/目录/正文抓取只用于离线回归，不算本轮原生通过。'
+requires:
+  - core-v2
+modules:
+  xtxxs9.js:
+    file: xtxxs9.js
+  common.js:
+    file: common.js
+sites:
+  - id: xtxxs9
+    name: 新天禧小说
+    kinds:
+      - novel
+    homepage: https://www.xtxxs9.com/
+    requires:
+      - script-v2
+      - http-v1
+      - html-v1
+      - css-v1
+      - url-v1
+      - content-v1
+      - state-v1
+      - task-v1
+      - codec-v1
+      - http-insecure-v1
+    network:
+      endpoints:
+        web:
+          baseURL: https://www.xtxxs9.com/
+          allowedHosts:
+            - www.xtxxs9.com
+            - xtxxs9.com
+          headers:
+            Referer: https://www.xtxxs9.com/
+            User-Agent:
+              Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)
+              Chrome/131.0.0.0 Safari/537.36
+            Accept-Language: zh-CN,zh;q=0.9,en;q=0.8
+            Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8
+        images:
+          baseURL: https://www.xtxxs9.com/
+          allowedHosts:
+            - www.xtxxs9.com
+            - xtxxs9.com
+          headers:
+            Referer: https://www.xtxxs9.com/
+            User-Agent:
+              Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)
+              Chrome/131.0.0.0 Safari/537.36
+            Accept-Language: zh-CN,zh;q=0.9,en;q=0.8
+            Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8
+      policy:
+        maxConcurrency: 1
+        minIntervalMs: 1000
+        timeoutMs: 30000
+        maxRequests: 12
+        maxResponseBytes: 4194304
+        scriptTimeMs: 10000
+        maxMemoryBytes: 33554432
+    presentation:
+      group: 小说
+    operations:
+      search:
+        script:
+          module: xtxxs9.js
+          export: search
+      catalog:
+        script:
+          module: xtxxs9.js
+          export: catalog
+      filters:
+        script:
+          module: xtxxs9.js
+          export: filters
+      detail:
+        script:
+          module: xtxxs9.js
+          export: detail
+      chapters:
+        script:
+          module: xtxxs9.js
+          export: chapters
+      content:
+        script:
+          module: xtxxs9.js
+          export: content

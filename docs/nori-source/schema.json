@@ -644,6 +644,44 @@
         "charset": {
           "type": "string",
           "minLength": 1
+        },
+        "credentialBindings": {
+          "type": "array",
+          "maxItems": 16,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "session",
+              "target",
+              "key"
+            ],
+            "properties": {
+              "session": {
+                "$ref": "#/$defs/Identifier"
+              },
+              "target": {
+                "enum": [
+                  "query",
+                  "form",
+                  "json"
+                ]
+              },
+              "key": {
+                "type": "string",
+                "minLength": 1
+              },
+              "encoding": {
+                "enum": [
+                  "plain",
+                  "base64"
+                ]
+              },
+              "cookie": {
+                "$ref": "#/$defs/CookieCredential"
+              }
+            }
+          }
         }
       },
       "oneOf": [
@@ -2405,7 +2443,29 @@
               "plain",
               "base64"
             ]
+          },
+          "cookie": {
+            "$ref": "#/$defs/CookieCredential"
           }
+        }
+      }
+    },
+    "CookieCredential": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "url",
+        "name"
+      ],
+      "properties": {
+        "url": {
+          "$ref": "#/$defs/WEB_URL"
+        },
+        "name": {
+          "$ref": "#/$defs/NonemptyString"
+        },
+        "jsonField": {
+          "$ref": "#/$defs/NonemptyString"
         }
       }
     }

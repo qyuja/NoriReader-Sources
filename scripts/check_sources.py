@@ -2,12 +2,14 @@
 """Check Nori documentation links, example packages and authoring inputs offline."""
 
 from pathlib import Path
+import json
 import re
 import sys
 from urllib.parse import unquote, urlsplit
 
 from source_protocol.authoring import SourceInputs
 from source_protocol.nori_validation import validate_package
+from merge_source_collection import merge, validate as validate_collection
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -60,10 +62,30 @@ def main():
         if SourceInputs(EXAMPLES / author, authoring=True).load() != SourceInputs(EXAMPLES / published, authoring=False).load():
             failures.append(f"{published}: author inputs and published JSON differ; repack the example")
 
+    authored = ROOT / "Nori-Source/source.yaml"
+    published = ROOT / "dist/随阅.nori.json"
+    collection_path = ROOT / "nori-sources.nori.json"
+    collection_members = 0
+    if authored.exists():
+        if not published.exists() or SourceInputs(authored, authoring=True).load() != SourceInputs(published, authoring=False).load():
+            failures.append("dist/随阅.nori.json: author inputs and published JSON differ")
+        else:
+            collection = json.loads(collection_path.read_text(encoding="utf-8"))
+            source = SourceInputs(published, authoring=False).load()
+            try:
+                validate_collection(collection)
+                collection_members = len(collection["sources"])
+                expected, _ = merge(collection, source, "小说", collection["version"])
+                if expected != collection:
+                    failures.append("nori-sources.nori.json: novel member differs from the deduplicated published source; rerun merge_source_collection.py")
+            except ValueError as error:
+                failures.append(f"nori-sources.nori.json: {error}")
+
     if failures:
         print("\n".join(failures), file=sys.stderr)
         return 1
-    print(f"Checked {links} local documentation links, {len(packages)} Nori JSON examples and {len(projects)} author projects")
+    print(f"Checked {links} local documentation links, {len(packages)} Nori JSON examples, "
+          f"{len(projects) + int(authored.exists())} author projects and {collection_members} collection members")
     return 0
 
 

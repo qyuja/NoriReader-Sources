@@ -1,0 +1,1860 @@
+# yaml-language-server: $schema=../docs/nori-source/authoring.schema.json
+# 保留23站身份与顺序；微信读书直接打开官方授权二维码。
+# modules 为实际依赖，不恢复先前删除的站点。
+author: so-novel 规则迁移
+description: 23站小说合集。追书神器支持可选手机号验证码登录，需要支持auth-cookie-v1的App。修正部分番茄作品缺少辅助目录索引时的加载失败。微信读书直接显示官方授权二维码，不使用快捷登录展示。番茄免费网文使用官方 App 接口及本地签名解密；追书神器目录从电脑阅读页 HTML 分段读取，保留原章节
+  ID，电脑页更新可能晚于手机接口。付费内容以服务端权限为准。本轮验证见 validation/2026-11-29-weread-qr-entry.yaml。
+format: nori-source
+id: org.norireader.source.sonovel
+modules:
+  96dushu.js:
+    file: 96dushu.js
+  99wx.js:
+    file: 99wx.js
+  biquge365.js:
+    file: biquge365.js
+  bqginfo.js:
+    file: bqginfo.js
+  common.js:
+    file: common.js
+  d8zw.js:
+    file: d8zw.js
+  dongtanxs.js:
+    file: dongtanxs.js
+  fsshu.js:
+    file: fsshu.js
+  hetushu.js:
+    file: hetushu.js
+  ibiqugu.js:
+    file: ibiqugu.js
+  linovelib.js:
+    file: linovelib.js
+  mcxs.js:
+    file: mcxs.js
+  onclick.js:
+    file: onclick.js
+  quanben5.js:
+    file: quanben5.js
+  shuhaige.js:
+    file: shuhaige.js
+  snxsw.js:
+    file: snxsw.js
+  suduguu.js:
+    file: suduguu.js
+  ujxsw.js:
+    file: ujxsw.js
+  xbiqugeinfo.js:
+    file: xbiqugeinfo.js
+  xbiquwk.js:
+    file: xbiquwk.js
+  yeudusk.js:
+    file: yeudusk.js
+  fanqie.js:
+    file: fanqie.js
+  fanqie-fonts.js:
+    file: fanqie-fonts.js
+  qimao.js:
+    file: qimao.js
+  weread.js:
+    file: weread.js
+  weread-content.js:
+    file: weread-content.js
+  zhuishushenqi.js:
+    file: zhuishushenqi.js
+  zhuishushenqi-auth.js:
+    file: zhuishushenqi-auth.js
+  fanqie-auth.js:
+    file: fanqie-auth.js
+  fanqie-search.js:
+    file: fanqie-search.js
+  fanqie-app.js:
+    file: fanqie-app.js
+  fanqie-app-crypto.js:
+    file: fanqie-app-crypto.js
+  fanqie-app-compression.js:
+    file: fanqie-app-compression.js
+  fanqie-app-metadata.js:
+    file: fanqie-app-metadata.js
+  zhuishushenqi-doc-stream.js:
+    file: zhuishushenqi-doc-stream.js
+name: So Novel 小说站合集
+requires:
+  - core-v2
+schemaVersion: 2
+sites:
+  - homepage: https://www.96dushu.com/
+    id: 96dushu
+    kinds:
+      - novel
+    name: 96读书
+    network:
+      endpoints:
+        images:
+          allowedHosts:
+            - www.96dushu.com
+            - 96dushu.com
+            - cdn.96dushu.com
+          baseURL: https://www.96dushu.com/
+          headers:
+            Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8
+            Accept-Language: zh-CN,zh;q=0.9,en;q=0.8
+            Referer: https://www.96dushu.com/
+            User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
+              like Gecko) Chrome/131.0.0.0 Safari/537.36
+        web:
+          allowedHosts:
+            - www.96dushu.com
+            - 96dushu.com
+            - cdn.96dushu.com
+          baseURL: https://www.96dushu.com/
+          headers:
+            Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8
+            Accept-Language: zh-CN,zh;q=0.9,en;q=0.8
+            Referer: https://www.96dushu.com/
+            User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
+              like Gecko) Chrome/131.0.0.0 Safari/537.36
+      policy:
+        maxConcurrency: 1
+        maxMemoryBytes: 33554432
+        maxRequests: 12
+        maxResponseBytes: 4194304
+        minIntervalMs: 1000
+        scriptTimeMs: 10000
+        timeoutMs: 30000
+    operations:
+      catalog:
+        script:
+          export: catalog
+          module: 96dushu.js
+      chapters:
+        script:
+          export: chapters
+          module: 96dushu.js
+      content:
+        script:
+          export: content
+          module: 96dushu.js
+      detail:
+        script:
+          export: detail
+          module: 96dushu.js
+      filters:
+        script:
+          export: filters
+          module: 96dushu.js
+      search:
+        script:
+          export: search
+          module: 96dushu.js
+    presentation:
+      group: 小说
+    requires:
+      - script-v2
+      - http-v1
+      - html-v1
+      - css-v1
+      - url-v1
+      - content-v1
+      - state-v1
+      - task-v1
+      - codec-v1
+  - homepage: http://www.99wx.info/
+    id: 99wx
+    kinds:
+      - novel
+    name: 鸟书网
+    network:
+      endpoints:
+        images:
+          allowedHosts:
+            - www.99wx.info
+            - 99wx.info
+          baseURL: http://www.99wx.info/
+          headers:
+            Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8
+            Accept-Language: zh-CN,zh;q=0.9,en;q=0.8
+            Referer: http://www.99wx.info/
+            User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
+              like Gecko) Chrome/131.0.0.0 Safari/537.36
+        web:
+          allowedHosts:
+            - www.99wx.info
+            - 99wx.info
+          baseURL: http://www.99wx.info/
+          headers:
+            Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8
+            Accept-Language: zh-CN,zh;q=0.9,en;q=0.8
+            Referer: http://www.99wx.info/
+            User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
+              like Gecko) Chrome/131.0.0.0 Safari/537.36
+      policy:
+        maxConcurrency: 1
+        maxMemoryBytes: 33554432
+        maxRequests: 12
+        maxResponseBytes: 4194304
+        minIntervalMs: 1000
+        scriptTimeMs: 10000
+        timeoutMs: 30000
+    operations:
+      catalog:
+        script:
+          export: catalog
+          module: 99wx.js
+      chapters:
+        script:
+          export: chapters
+          module: 99wx.js
+      content:
+        script:
+          export: content
+          module: 99wx.js
+      detail:
+        script:
+          export: detail
+          module: 99wx.js
+      filters:
+        script:
+          export: filters
+          module: 99wx.js
+      search:
+        script:
+          export: search
+          module: 99wx.js
+    presentation:
+      group: 小说
+    requires:
+      - script-v2
+      - http-v1
+      - html-v1
+      - css-v1
+      - url-v1
+      - content-v1
+      - state-v1
+      - task-v1
+      - codec-v1
+      - http-insecure-v1
+  - homepage: https://www.biquge365.net/
+    id: biquge365
+    kinds:
+      - novel
+    name: 笔趣阁365
+    network:
+      endpoints:
+        images:
+          allowedHosts:
+            - www.biquge365.net
+            - biquge365.net
+          baseURL: https://www.biquge365.net/
+          headers:
+            Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8
+            Accept-Language: zh-CN,zh;q=0.9,en;q=0.8
+            Referer: https://www.biquge365.net/
+            User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
+              like Gecko) Chrome/131.0.0.0 Safari/537.36
+        web:
+          allowedHosts:
+            - www.biquge365.net
+            - biquge365.net
+          baseURL: https://www.biquge365.net/
+          headers:
+            Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8
+            Accept-Language: zh-CN,zh;q=0.9,en;q=0.8
+            Referer: https://www.biquge365.net/
+            User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
+              like Gecko) Chrome/131.0.0.0 Safari/537.36
+      policy:
+        maxConcurrency: 1
+        maxMemoryBytes: 33554432
+        maxRequests: 12
+        maxResponseBytes: 4194304
+        minIntervalMs: 500
+        scriptTimeMs: 10000
+        timeoutMs: 30000
+    operations:
+      catalog:
+        script:
+          export: catalog
+          module: biquge365.js
+      chapters:
+        script:
+          export: chapters
+          module: biquge365.js
+      content:
+        script:
+          export: content
+          module: biquge365.js
+      detail:
+        script:
+          export: detail
+          module: biquge365.js
+      filters:
+        script:
+          export: filters
+          module: biquge365.js
+      search:
+        script:
+          export: search
+          module: biquge365.js
+    presentation:
+      group: 小说
+    requires:
+      - script-v2
+      - http-v1
+      - html-v1
+      - css-v1
+      - url-v1
+      - content-v1
+      - state-v1
+      - task-v1
+      - codec-v1
+  - homepage: https://www.bqg.info/
+    id: bqginfo
+    kinds:
+      - novel
+    name: 笔趣阁info
+    network:
+      endpoints:
+        images:
+          allowedHosts:
+            - www.bqg.info
+            - bqg.info
+          baseURL: https://www.bqg.info/
+          headers:
+            Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8
+            Accept-Language: zh-CN,zh;q=0.9,en;q=0.8
+            Referer: https://www.bqg.info/
+            User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
+              like Gecko) Chrome/131.0.0.0 Safari/537.36
+        web:
+          allowedHosts:
+            - www.bqg.info
+            - bqg.info
+          baseURL: https://www.bqg.info/
+          headers:
+            Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8
+            Accept-Language: zh-CN,zh;q=0.9,en;q=0.8
+            Referer: https://www.bqg.info/
+            User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
+              like Gecko) Chrome/131.0.0.0 Safari/537.36
+      policy:
+        maxConcurrency: 1
+        maxMemoryBytes: 33554432
+        maxRequests: 12
+        maxResponseBytes: 4194304
+        minIntervalMs: 600
+        scriptTimeMs: 10000
+        timeoutMs: 30000
+    operations:
+      catalog:
+        script:
+          export: catalog
+          module: bqginfo.js
+      chapters:
+        script:
+          export: chapters
+          module: bqginfo.js
+      content:
+        script:
+          export: content
+          module: bqginfo.js
+      detail:
+        script:
+          export: detail
+          module: bqginfo.js
+      filters:
+        script:
+          export: filters
+          module: bqginfo.js
+      search:
+        script:
+          export: search
+          module: bqginfo.js
+    presentation:
+      group: 小说
+    requires:
+      - script-v2
+      - http-v1
+      - html-v1
+      - css-v1
+      - url-v1
+      - content-v1
+      - state-v1
+      - task-v1
+      - codec-v1
+  - homepage: https://www.d8zw.com/
+    id: d8zw
+    kinds:
+      - novel
+    name: 第八中文网
+    network:
+      endpoints:
+        images:
+          allowedHosts:
+            - www.d8zw.com
+            - d8zw.com
+          baseURL: https://www.d8zw.com/
+          headers:
+            Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8
+            Accept-Language: zh-CN,zh;q=0.9,en;q=0.8
+            Referer: https://www.d8zw.com/
+            User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
+              like Gecko) Chrome/131.0.0.0 Safari/537.36
+        web:
+          allowedHosts:
+            - www.d8zw.com
+            - d8zw.com
+          baseURL: https://www.d8zw.com/
+          headers:
+            Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8
+            Accept-Language: zh-CN,zh;q=0.9,en;q=0.8
+            Referer: https://www.d8zw.com/
+            User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
+              like Gecko) Chrome/131.0.0.0 Safari/537.36
+      policy:
+        maxConcurrency: 1
+        maxMemoryBytes: 33554432
+        maxRequests: 12
+        maxResponseBytes: 4194304
+        minIntervalMs: 500
+        scriptTimeMs: 10000
+        timeoutMs: 30000
+    operations:
+      catalog:
+        script:
+          export: catalog
+          module: d8zw.js
+      chapters:
+        script:
+          export: chapters
+          module: d8zw.js
+      content:
+        script:
+          export: content
+          module: d8zw.js
+      detail:
+        script:
+          export: detail
+          module: d8zw.js
+      filters:
+        script:
+          export: filters
+          module: d8zw.js
+      search:
+        script:
+          export: search
+          module: d8zw.js
+    presentation:
+      group: 小说
+    requires:
+      - script-v2
+      - http-v1
+      - html-v1
+      - css-v1
+      - url-v1
+      - content-v1
+      - state-v1
+      - task-v1
+      - codec-v1
+  - homepage: http://www.dongtanxs.com/
+    id: dongtanxs
+    kinds:
+      - novel
+    name: 东滩小说
+    network:
+      endpoints:
+        images:
+          allowedHosts:
+            - www.dongtanxs.com
+            - dongtanxs.com
+          baseURL: http://www.dongtanxs.com/
+          headers:
+            Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8
+            Accept-Language: zh-CN,zh;q=0.9,en;q=0.8
+            Referer: http://www.dongtanxs.com/
+            User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
+              like Gecko) Chrome/131.0.0.0 Safari/537.36
+        web:
+          allowedHosts:
+            - www.dongtanxs.com
+            - dongtanxs.com
+          baseURL: http://www.dongtanxs.com/
+          headers:
+            Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8
+            Accept-Language: zh-CN,zh;q=0.9,en;q=0.8
+            Referer: http://www.dongtanxs.com/
+            User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
+              like Gecko) Chrome/131.0.0.0 Safari/537.36
+      policy:
+        maxConcurrency: 1
+        maxMemoryBytes: 33554432
+        maxRequests: 12
+        maxResponseBytes: 4194304
+        minIntervalMs: 1000
+        scriptTimeMs: 10000
+        timeoutMs: 30000
+    operations:
+      catalog:
+        script:
+          export: catalog
+          module: dongtanxs.js
+      chapters:
+        script:
+          export: chapters
+          module: dongtanxs.js
+      content:
+        script:
+          export: content
+          module: dongtanxs.js
+      detail:
+        script:
+          export: detail
+          module: dongtanxs.js
+      filters:
+        script:
+          export: filters
+          module: dongtanxs.js
+      search:
+        script:
+          export: search
+          module: dongtanxs.js
+    presentation:
+      group: 小说
+    requires:
+      - script-v2
+      - http-v1
+      - html-v1
+      - css-v1
+      - url-v1
+      - content-v1
+      - state-v1
+      - task-v1
+      - codec-v1
+      - http-insecure-v1
+  - homepage: https://www.fsshu.com/
+    id: fsshu
+    kinds:
+      - novel
+    name: 笔趣屋
+    network:
+      endpoints:
+        images:
+          allowedHosts:
+            - www.fsshu.com
+            - fsshu.com
+          baseURL: https://www.fsshu.com/
+          headers:
+            Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8
+            Accept-Language: zh-CN,zh;q=0.9,en;q=0.8
+            Referer: https://www.fsshu.com/
+            User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
+              like Gecko) Chrome/131.0.0.0 Safari/537.36
+        web:
+          allowedHosts:
+            - www.fsshu.com
+            - fsshu.com
+          baseURL: https://www.fsshu.com/
+          headers:
+            Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8
+            Accept-Language: zh-CN,zh;q=0.9,en;q=0.8
+            Referer: https://www.fsshu.com/
+            User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
+              like Gecko) Chrome/131.0.0.0 Safari/537.36
+      policy:
+        maxConcurrency: 1
+        maxMemoryBytes: 33554432
+        maxRequests: 12
+        maxResponseBytes: 4194304
+        minIntervalMs: 400
+        scriptTimeMs: 10000
+        timeoutMs: 30000
+    operations:
+      catalog:
+        script:
+          export: catalog
+          module: fsshu.js
+      chapters:
+        script:
+          export: chapters
+          module: fsshu.js
+      content:
+        script:
+          export: content
+          module: fsshu.js
+      detail:
+        script:
+          export: detail
+          module: fsshu.js
+      filters:
+        script:
+          export: filters
+          module: fsshu.js
+      search:
+        script:
+          export: search
+          module: fsshu.js
+    presentation:
+      group: 小说
+    requires:
+      - script-v2
+      - http-v1
+      - html-v1
+      - css-v1
+      - url-v1
+      - content-v1
+      - state-v1
+      - task-v1
+      - codec-v1
+  - homepage: https://www.hetushu.com/
+    id: hetushu
+    kinds:
+      - novel
+    name: 和图书
+    network:
+      endpoints:
+        images:
+          allowedHosts:
+            - www.hetushu.com
+            - hetushu.com
+          baseURL: https://www.hetushu.com/
+          headers:
+            Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8
+            Accept-Language: zh-CN,zh;q=0.9,en;q=0.8
+            Referer: https://www.hetushu.com/
+            User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
+              like Gecko) Chrome/131.0.0.0 Safari/537.36
+        web:
+          allowedHosts:
+            - www.hetushu.com
+            - hetushu.com
+          baseURL: https://www.hetushu.com/
+          headers:
+            Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8
+            Accept-Language: zh-CN,zh;q=0.9,en;q=0.8
+            Referer: https://www.hetushu.com/
+            User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
+              like Gecko) Chrome/131.0.0.0 Safari/537.36
+      policy:
+        maxConcurrency: 1
+        maxMemoryBytes: 33554432
+        maxRequests: 12
+        maxResponseBytes: 4194304
+        minIntervalMs: 200
+        scriptTimeMs: 10000
+        timeoutMs: 30000
+    operations:
+      catalog:
+        script:
+          export: catalog
+          module: hetushu.js
+      chapters:
+        script:
+          export: chapters
+          module: hetushu.js
+      content:
+        script:
+          export: content
+          module: hetushu.js
+      detail:
+        script:
+          export: detail
+          module: hetushu.js
+      filters:
+        script:
+          export: filters
+          module: hetushu.js
+      search:
+        script:
+          export: search
+          module: hetushu.js
+    presentation:
+      group: 小说
+    requires:
+      - script-v2
+      - http-v1
+      - html-v1
+      - css-v1
+      - url-v1
+      - content-v1
+      - state-v1
+      - task-v1
+      - codec-v1
+  - homepage: http://www.ibiqugu.net/
+    id: ibiqugu
+    kinds:
+      - novel
+    name: 香书小说
+    network:
+      endpoints:
+        images:
+          allowedHosts:
+            - www.ibiqugu.net
+            - ibiqugu.net
+          baseURL: http://www.ibiqugu.net/
+          headers:
+            Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8
+            Accept-Language: zh-CN,zh;q=0.9,en;q=0.8
+            Referer: http://www.ibiqugu.net/
+            User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
+              like Gecko) Chrome/131.0.0.0 Safari/537.36
+        web:
+          allowedHosts:
+            - www.ibiqugu.net
+            - ibiqugu.net
+          baseURL: http://www.ibiqugu.net/
+          headers:
+            Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8
+            Accept-Language: zh-CN,zh;q=0.9,en;q=0.8
+            Referer: http://www.ibiqugu.net/
+            User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
+              like Gecko) Chrome/131.0.0.0 Safari/537.36
+      policy:
+        maxConcurrency: 1
+        maxMemoryBytes: 33554432
+        maxRequests: 12
+        maxResponseBytes: 4194304
+        minIntervalMs: 500
+        scriptTimeMs: 10000
+        timeoutMs: 30000
+    operations:
+      catalog:
+        script:
+          export: catalog
+          module: ibiqugu.js
+      chapters:
+        script:
+          export: chapters
+          module: ibiqugu.js
+      content:
+        script:
+          export: content
+          module: ibiqugu.js
+      detail:
+        script:
+          export: detail
+          module: ibiqugu.js
+      filters:
+        script:
+          export: filters
+          module: ibiqugu.js
+      search:
+        script:
+          export: search
+          module: ibiqugu.js
+    presentation:
+      group: 小说
+    requires:
+      - script-v2
+      - http-v1
+      - html-v1
+      - css-v1
+      - url-v1
+      - content-v1
+      - state-v1
+      - task-v1
+      - codec-v1
+      - http-insecure-v1
+  - homepage: https://www.linovelib.com/
+    id: linovelib
+    kinds:
+      - novel
+    name: 哔哩轻小说
+    network:
+      endpoints:
+        images:
+          allowedHosts:
+            - www.linovelib.com
+            - linovelib.com
+            - img3.readpai.com
+          baseURL: https://www.linovelib.com/
+          headers:
+            Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8
+            Accept-Language: zh-CN,zh;q=0.9,en;q=0.8
+            Referer: https://www.linovelib.com/
+            User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
+              like Gecko) Chrome/131.0.0.0 Safari/537.36
+        web:
+          allowedHosts:
+            - www.linovelib.com
+            - linovelib.com
+            - img3.readpai.com
+          baseURL: https://www.linovelib.com/
+          headers:
+            Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8
+            Accept-Language: zh-CN,zh;q=0.9,en;q=0.8
+            Referer: https://www.linovelib.com/
+            User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
+              like Gecko) Chrome/131.0.0.0 Safari/537.36
+      policy:
+        maxConcurrency: 1
+        maxMemoryBytes: 33554432
+        maxRequests: 12
+        maxResponseBytes: 4194304
+        minIntervalMs: 400
+        scriptTimeMs: 10000
+        timeoutMs: 30000
+    operations:
+      catalog:
+        script:
+          export: catalog
+          module: linovelib.js
+      chapters:
+        script:
+          export: chapters
+          module: linovelib.js
+      content:
+        script:
+          export: content
+          module: linovelib.js
+      detail:
+        script:
+          export: detail
+          module: linovelib.js
+      filters:
+        script:
+          export: filters
+          module: linovelib.js
+      search:
+        script:
+          export: search
+          module: linovelib.js
+    presentation:
+      group: 小说
+    requires:
+      - script-v2
+      - http-v1
+      - html-v1
+      - css-v1
+      - url-v1
+      - content-v1
+      - state-v1
+      - task-v1
+      - codec-v1
+  - homepage: http://www.mcxs.la/
+    id: mcxs
+    kinds:
+      - novel
+    name: 梦书中文
+    network:
+      endpoints:
+        images:
+          allowedHosts:
+            - www.mcxs.la
+            - mcxs.la
+          baseURL: http://www.mcxs.la/
+          headers:
+            Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8
+            Accept-Language: zh-CN,zh;q=0.9,en;q=0.8
+            Referer: http://www.mcxs.la/
+            User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
+              like Gecko) Chrome/131.0.0.0 Safari/537.36
+        web:
+          allowedHosts:
+            - www.mcxs.la
+            - mcxs.la
+          baseURL: http://www.mcxs.la/
+          headers:
+            Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8
+            Accept-Language: zh-CN,zh;q=0.9,en;q=0.8
+            Referer: http://www.mcxs.la/
+            User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
+              like Gecko) Chrome/131.0.0.0 Safari/537.36
+      policy:
+        maxConcurrency: 1
+        maxMemoryBytes: 33554432
+        maxRequests: 12
+        maxResponseBytes: 4194304
+        minIntervalMs: 1000
+        scriptTimeMs: 10000
+        timeoutMs: 30000
+    operations:
+      catalog:
+        script:
+          export: catalog
+          module: mcxs.js
+      chapters:
+        script:
+          export: chapters
+          module: mcxs.js
+      content:
+        script:
+          export: content
+          module: mcxs.js
+      detail:
+        script:
+          export: detail
+          module: mcxs.js
+      filters:
+        script:
+          export: filters
+          module: mcxs.js
+      search:
+        script:
+          export: search
+          module: mcxs.js
+    presentation:
+      group: 小说
+    requires:
+      - script-v2
+      - http-v1
+      - html-v1
+      - css-v1
+      - url-v1
+      - content-v1
+      - state-v1
+      - task-v1
+      - codec-v1
+      - http-insecure-v1
+  - homepage: https://quanben5.com/
+    id: quanben5
+    kinds:
+      - novel
+    name: 全本小说网
+    network:
+      endpoints:
+        images:
+          allowedHosts:
+            - quanben5.com
+            - www.quanben5.com
+            - img.c0m.io
+          baseURL: https://quanben5.com/
+          headers:
+            Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8
+            Accept-Language: zh-CN,zh;q=0.9,en;q=0.8
+            Referer: https://quanben5.com/
+            User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
+              like Gecko) Chrome/131.0.0.0 Safari/537.36
+        web:
+          allowedHosts:
+            - quanben5.com
+            - www.quanben5.com
+            - img.c0m.io
+          baseURL: https://quanben5.com/
+          headers:
+            Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8
+            Accept-Language: zh-CN,zh;q=0.9,en;q=0.8
+            Referer: https://quanben5.com/
+            User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
+              like Gecko) Chrome/131.0.0.0 Safari/537.36
+      policy:
+        maxConcurrency: 1
+        maxMemoryBytes: 33554432
+        maxRequests: 12
+        maxResponseBytes: 4194304
+        minIntervalMs: 600
+        scriptTimeMs: 10000
+        timeoutMs: 30000
+    operations:
+      catalog:
+        script:
+          export: catalog
+          module: quanben5.js
+      chapters:
+        script:
+          export: chapters
+          module: quanben5.js
+      content:
+        script:
+          export: content
+          module: quanben5.js
+      detail:
+        script:
+          export: detail
+          module: quanben5.js
+      filters:
+        script:
+          export: filters
+          module: quanben5.js
+      search:
+        script:
+          export: search
+          module: quanben5.js
+    presentation:
+      group: 小说
+    requires:
+      - script-v2
+      - http-v1
+      - html-v1
+      - css-v1
+      - url-v1
+      - content-v1
+      - state-v1
+      - task-v1
+      - codec-v1
+  - homepage: https://www.shuhaige.net/
+    id: shuhaige
+    kinds:
+      - novel
+    name: 书海阁小说网
+    network:
+      endpoints:
+        images:
+          allowedHosts:
+            - www.shuhaige.net
+            - shuhaige.net
+            - img.shuhaige.net
+          baseURL: https://www.shuhaige.net/
+          headers:
+            Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8
+            Accept-Language: zh-CN,zh;q=0.9,en;q=0.8
+            Referer: https://www.shuhaige.net/
+            User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
+              like Gecko) Chrome/131.0.0.0 Safari/537.36
+        web:
+          allowedHosts:
+            - www.shuhaige.net
+            - shuhaige.net
+            - img.shuhaige.net
+          baseURL: https://www.shuhaige.net/
+          headers:
+            Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8
+            Accept-Language: zh-CN,zh;q=0.9,en;q=0.8
+            Referer: https://www.shuhaige.net/
+            User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
+              like Gecko) Chrome/131.0.0.0 Safari/537.36
+      policy:
+        maxConcurrency: 1
+        maxMemoryBytes: 33554432
+        maxRequests: 12
+        maxResponseBytes: 4194304
+        minIntervalMs: 800
+        scriptTimeMs: 10000
+        timeoutMs: 30000
+    operations:
+      catalog:
+        script:
+          export: catalog
+          module: shuhaige.js
+      chapters:
+        script:
+          export: chapters
+          module: shuhaige.js
+      content:
+        script:
+          export: content
+          module: shuhaige.js
+      detail:
+        script:
+          export: detail
+          module: shuhaige.js
+      filters:
+        script:
+          export: filters
+          module: shuhaige.js
+      search:
+        script:
+          export: search
+          module: shuhaige.js
+    presentation:
+      group: 小说
+    requires:
+      - script-v2
+      - http-v1
+      - html-v1
+      - css-v1
+      - url-v1
+      - content-v1
+      - state-v1
+      - task-v1
+      - codec-v1
+  - homepage: https://www.snxsw.com/
+    id: snxsw
+    kinds:
+      - novel
+    name: 少年小说网
+    network:
+      endpoints:
+        images:
+          allowedHosts:
+            - www.snxsw.com
+            - snxsw.com
+          baseURL: https://www.snxsw.com/
+          headers:
+            Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8
+            Accept-Language: zh-CN,zh;q=0.9,en;q=0.8
+            Referer: https://www.snxsw.com/
+            User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
+              like Gecko) Chrome/131.0.0.0 Safari/537.36
+        web:
+          allowedHosts:
+            - www.snxsw.com
+            - snxsw.com
+          baseURL: https://www.snxsw.com/
+          headers:
+            Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8
+            Accept-Language: zh-CN,zh;q=0.9,en;q=0.8
+            Referer: https://www.snxsw.com/
+            User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
+              like Gecko) Chrome/131.0.0.0 Safari/537.36
+      policy:
+        maxConcurrency: 1
+        maxMemoryBytes: 33554432
+        maxRequests: 12
+        maxResponseBytes: 4194304
+        minIntervalMs: 400
+        scriptTimeMs: 10000
+        timeoutMs: 30000
+    operations:
+      catalog:
+        script:
+          export: catalog
+          module: snxsw.js
+      chapters:
+        script:
+          export: chapters
+          module: snxsw.js
+      content:
+        script:
+          export: content
+          module: snxsw.js
+      detail:
+        script:
+          export: detail
+          module: snxsw.js
+      filters:
+        script:
+          export: filters
+          module: snxsw.js
+      search:
+        script:
+          export: search
+          module: snxsw.js
+    presentation:
+      group: 小说
+    requires:
+      - script-v2
+      - http-v1
+      - html-v1
+      - css-v1
+      - url-v1
+      - content-v1
+      - state-v1
+      - task-v1
+      - codec-v1
+  - homepage: https://www.suduguu.com/
+    id: suduguu
+    kinds:
+      - novel
+    name: 速读谷
+    network:
+      endpoints:
+        images:
+          allowedHosts:
+            - www.suduguu.com
+            - suduguu.com
+          baseURL: https://www.suduguu.com/
+          headers:
+            Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8
+            Accept-Language: zh-CN,zh;q=0.9,en;q=0.8
+            Referer: https://www.suduguu.com/
+            User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
+              like Gecko) Chrome/131.0.0.0 Safari/537.36
+        web:
+          allowedHosts:
+            - www.suduguu.com
+            - suduguu.com
+          baseURL: https://www.suduguu.com/
+          headers:
+            Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8
+            Accept-Language: zh-CN,zh;q=0.9,en;q=0.8
+            Referer: https://www.suduguu.com/
+            User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
+              like Gecko) Chrome/131.0.0.0 Safari/537.36
+      policy:
+        maxConcurrency: 1
+        maxMemoryBytes: 33554432
+        maxRequests: 12
+        maxResponseBytes: 4194304
+        minIntervalMs: 1000
+        scriptTimeMs: 10000
+        timeoutMs: 30000
+    operations:
+      catalog:
+        script:
+          export: catalog
+          module: suduguu.js
+      chapters:
+        script:
+          export: chapters
+          module: suduguu.js
+      content:
+        script:
+          export: content
+          module: suduguu.js
+      detail:
+        script:
+          export: detail
+          module: suduguu.js
+      filters:
+        script:
+          export: filters
+          module: suduguu.js
+      search:
+        script:
+          export: search
+          module: suduguu.js
+    presentation:
+      group: 小说
+    requires:
+      - script-v2
+      - http-v1
+      - html-v1
+      - css-v1
+      - url-v1
+      - content-v1
+      - state-v1
+      - task-v1
+      - codec-v1
+  - homepage: http://www.ujxsw.org/
+    id: ujxsw
+    kinds:
+      - novel
+    name: 悠久小说网
+    network:
+      endpoints:
+        images:
+          allowedHosts:
+            - www.ujxsw.org
+            - ujxsw.org
+          baseURL: http://www.ujxsw.org/
+          headers:
+            Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8
+            Accept-Language: zh-CN,zh;q=0.9,en;q=0.8
+            Referer: http://www.ujxsw.org/
+            User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
+              like Gecko) Chrome/131.0.0.0 Safari/537.36
+        web:
+          allowedHosts:
+            - www.ujxsw.org
+            - ujxsw.org
+          baseURL: http://www.ujxsw.org/
+          headers:
+            Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8
+            Accept-Language: zh-CN,zh;q=0.9,en;q=0.8
+            Referer: http://www.ujxsw.org/
+            User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
+              like Gecko) Chrome/131.0.0.0 Safari/537.36
+      policy:
+        maxConcurrency: 1
+        maxMemoryBytes: 33554432
+        maxRequests: 12
+        maxResponseBytes: 4194304
+        minIntervalMs: 500
+        scriptTimeMs: 10000
+        timeoutMs: 30000
+    operations:
+      catalog:
+        script:
+          export: catalog
+          module: ujxsw.js
+      chapters:
+        script:
+          export: chapters
+          module: ujxsw.js
+      content:
+        script:
+          export: content
+          module: ujxsw.js
+      detail:
+        script:
+          export: detail
+          module: ujxsw.js
+      filters:
+        script:
+          export: filters
+          module: ujxsw.js
+      search:
+        script:
+          export: search
+          module: ujxsw.js
+    presentation:
+      group: 小说
+    requires:
+      - script-v2
+      - http-v1
+      - html-v1
+      - css-v1
+      - url-v1
+      - content-v1
+      - state-v1
+      - task-v1
+      - codec-v1
+      - http-insecure-v1
+  - homepage: https://www.xbiquge.info/
+    id: xbiqugeinfo
+    kinds:
+      - novel
+    name: 新笔趣阁小说网
+    network:
+      endpoints:
+        images:
+          allowedHosts:
+            - www.xbiquge.info
+            - xbiquge.info
+          baseURL: https://www.xbiquge.info/
+          headers:
+            Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8
+            Accept-Language: zh-CN,zh;q=0.9,en;q=0.8
+            Referer: https://www.xbiquge.info/
+            User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
+              like Gecko) Chrome/131.0.0.0 Safari/537.36
+        web:
+          allowedHosts:
+            - www.xbiquge.info
+            - xbiquge.info
+          baseURL: https://www.xbiquge.info/
+          headers:
+            Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8
+            Accept-Language: zh-CN,zh;q=0.9,en;q=0.8
+            Referer: https://www.xbiquge.info/
+            User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
+              like Gecko) Chrome/131.0.0.0 Safari/537.36
+      policy:
+        maxConcurrency: 1
+        maxMemoryBytes: 33554432
+        maxRequests: 12
+        maxResponseBytes: 4194304
+        minIntervalMs: 400
+        scriptTimeMs: 10000
+        timeoutMs: 30000
+    operations:
+      catalog:
+        script:
+          export: catalog
+          module: xbiqugeinfo.js
+      chapters:
+        script:
+          export: chapters
+          module: xbiqugeinfo.js
+      content:
+        script:
+          export: content
+          module: xbiqugeinfo.js
+      detail:
+        script:
+          export: detail
+          module: xbiqugeinfo.js
+      filters:
+        script:
+          export: filters
+          module: xbiqugeinfo.js
+      search:
+        script:
+          export: search
+          module: xbiqugeinfo.js
+    presentation:
+      group: 小说
+    requires:
+      - script-v2
+      - http-v1
+      - html-v1
+      - css-v1
+      - url-v1
+      - content-v1
+      - state-v1
+      - task-v1
+      - codec-v1
+  - homepage: http://www.xbiquwk.com/
+    id: xbiquwk
+    kinds:
+      - novel
+    name: 笔尖中文
+    network:
+      endpoints:
+        images:
+          allowedHosts:
+            - www.xbiquwk.com
+            - xbiquwk.com
+          baseURL: http://www.xbiquwk.com/
+          headers:
+            Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8
+            Accept-Language: zh-CN,zh;q=0.9,en;q=0.8
+            Referer: http://www.xbiquwk.com/
+            User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
+              like Gecko) Chrome/131.0.0.0 Safari/537.36
+        web:
+          allowedHosts:
+            - www.xbiquwk.com
+            - xbiquwk.com
+          baseURL: http://www.xbiquwk.com/
+          headers:
+            Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8
+            Accept-Language: zh-CN,zh;q=0.9,en;q=0.8
+            Referer: http://www.xbiquwk.com/
+            User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
+              like Gecko) Chrome/131.0.0.0 Safari/537.36
+      policy:
+        maxConcurrency: 1
+        maxMemoryBytes: 33554432
+        maxRequests: 12
+        maxResponseBytes: 4194304
+        minIntervalMs: 500
+        scriptTimeMs: 10000
+        timeoutMs: 30000
+    operations:
+      catalog:
+        script:
+          export: catalog
+          module: xbiquwk.js
+      chapters:
+        script:
+          export: chapters
+          module: xbiquwk.js
+      content:
+        script:
+          export: content
+          module: xbiquwk.js
+      detail:
+        script:
+          export: detail
+          module: xbiquwk.js
+      filters:
+        script:
+          export: filters
+          module: xbiquwk.js
+      search:
+        script:
+          export: search
+          module: xbiquwk.js
+    presentation:
+      group: 小说
+    requires:
+      - script-v2
+      - http-v1
+      - html-v1
+      - css-v1
+      - url-v1
+      - content-v1
+      - state-v1
+      - task-v1
+      - codec-v1
+      - http-insecure-v1
+  - homepage: http://www.yeudusk.com/
+    id: yeudusk
+    kinds:
+      - novel
+    name: 阅读库
+    network:
+      endpoints:
+        images:
+          allowedHosts:
+            - www.yeudusk.com
+            - yeudusk.com
+          baseURL: http://www.yeudusk.com/
+          headers:
+            Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8
+            Accept-Language: zh-CN,zh;q=0.9,en;q=0.8
+            Referer: http://www.yeudusk.com/
+            User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
+              like Gecko) Chrome/131.0.0.0 Safari/537.36
+        web:
+          allowedHosts:
+            - www.yeudusk.com
+            - yeudusk.com
+          baseURL: http://www.yeudusk.com/
+          headers:
+            Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8
+            Accept-Language: zh-CN,zh;q=0.9,en;q=0.8
+            Referer: http://www.yeudusk.com/
+            User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
+              like Gecko) Chrome/131.0.0.0 Safari/537.36
+      policy:
+        maxConcurrency: 1
+        maxMemoryBytes: 33554432
+        maxRequests: 12
+        maxResponseBytes: 4194304
+        minIntervalMs: 500
+        scriptTimeMs: 10000
+        timeoutMs: 30000
+    operations:
+      catalog:
+        script:
+          export: catalog
+          module: yeudusk.js
+      chapters:
+        script:
+          export: chapters
+          module: yeudusk.js
+      content:
+        script:
+          export: content
+          module: yeudusk.js
+      detail:
+        script:
+          export: detail
+          module: yeudusk.js
+      filters:
+        script:
+          export: filters
+          module: yeudusk.js
+      search:
+        script:
+          export: search
+          module: yeudusk.js
+    presentation:
+      group: 小说
+    requires:
+      - script-v2
+      - http-v1
+      - html-v1
+      - css-v1
+      - url-v1
+      - content-v1
+      - state-v1
+      - task-v1
+      - codec-v1
+      - http-insecure-v1
+  - id: fanqie
+    name: 番茄小说
+    homepage: https://fanqienovel.com/
+    kinds:
+      - novel
+    requires:
+      - script-v2
+      - http-v1
+      - html-v1
+      - css-v1
+      - url-v1
+      - content-v1
+      - codec-v1
+      - json-v1
+      - binary-v1
+      - http-extended-v1
+      - http-insecure-v1
+      - auth-web-v1
+      - state-v1
+      - crypto-v1
+      - zip-v1
+    network:
+      endpoints:
+        web:
+          baseURL: https://fanqienovel.com/
+          allowedHosts:
+            - fanqienovel.com
+            - lf6-awef.bytetos.com
+            - lf3-awef.bytetos.com
+          headers:
+            User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36
+              (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+            Accept-Language: zh-CN,zh;q=0.9,en;q=0.8
+            Referer: https://fanqienovel.com/
+            Accept: text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8
+        app:
+          baseURL: https://reading.snssdk.com/
+          allowedHosts:
+            - reading.snssdk.com
+        register:
+          baseURL: https://log5-applog.fqnovel.com/
+          allowedHosts:
+            - log5-applog.fqnovel.com
+        search:
+          baseURL: https://novel.snssdk.com/
+          allowedHosts:
+            - novel.snssdk.com
+          headers:
+            User-Agent: com.ss.android.article.news/7.0.3 (Linux; U; Android 12; zh_CN;
+              Pixel 6)
+            Accept: application/json
+        images:
+          baseURL: https://fanqienovel.com/
+          allowedHosts:
+            - fanqienovel.com
+            - p3-novel-sign.byteimg.com
+            - p6-novel-sign.byteimg.com
+            - p9-novel-sign.byteimg.com
+            - p3-novel.byteimg.com
+            - p3-reading-sign.fqnovelpic.com
+            - p9-reading-sign.fqnovelpic.com
+            - p6-novel.byteimg.com
+          headers:
+            User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36
+              (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+            Referer: https://fanqienovel.com/
+      policy:
+        maxConcurrency: 1
+        minIntervalMs: 800
+        timeoutMs: 30000
+        maxRequests: 12
+        maxResponseBytes: 4194304
+        scriptTimeMs: 10000
+        maxMemoryBytes: 33554432
+    sessions:
+      member:
+        kind: web
+        endpoint: web
+        loginURL: https://fanqienovel.com/main/writer/login?_login_data=%7B%22needRedirect%22%3Atrue%2C%22redirectURLs%22%3A%7B%22login%22%3A%22https%3A%2F%2Ffanqienovel.com%2F%22%7D%7D
+        check:
+          script:
+            module: fanqie-auth.js
+            export: check
+    presentation:
+      group: 小说
+      labels:
+        session.member: 番茄阅读账号
+    operations:
+      search:
+        script:
+          module: fanqie.js
+          export: search
+      catalog:
+        script:
+          module: fanqie.js
+          export: catalog
+      filters:
+        script:
+          module: fanqie.js
+          export: filters
+      detail:
+        script:
+          module: fanqie.js
+          export: detail
+      chapters:
+        script:
+          module: fanqie.js
+          export: chapters
+      content:
+        script:
+          module: fanqie.js
+          export: content
+  - id: qimao
+    name: 七猫小说
+    kinds:
+      - novel
+    homepage: https://www.qimao.com/
+    requires:
+      - script-v2
+      - http-v1
+      - html-v1
+      - css-v1
+      - url-v1
+      - json-v1
+    network:
+      endpoints:
+        web:
+          baseURL: https://www.qimao.com/
+          allowedHosts:
+            - www.qimao.com
+          headers:
+            Referer: https://www.qimao.com/
+            User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36
+              (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+            Accept-Language: zh-CN,zh;q=0.9,en;q=0.8
+            Accept: text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8
+        images:
+          baseURL: https://cdn.wtzw.com/
+          allowedHosts:
+            - cdn.wtzw.com
+            - cdn.qimao.com
+          headers:
+            Referer: https://www.qimao.com/
+            User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36
+              (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+      policy:
+        minIntervalMs: 400
+        maxConcurrency: 1
+        timeoutMs: 30000
+        maxRequests: 12
+        maxResponseBytes: 4194304
+        scriptTimeMs: 10000
+        maxMemoryBytes: 33554432
+    presentation:
+      group: 小说
+    operations:
+      search:
+        script:
+          module: qimao.js
+          export: search
+      catalog:
+        script:
+          module: qimao.js
+          export: catalog
+      filters:
+        script:
+          module: qimao.js
+          export: filters
+      detail:
+        script:
+          module: qimao.js
+          export: detail
+      chapters:
+        script:
+          module: qimao.js
+          export: chapters
+      content:
+        script:
+          module: qimao.js
+          export: content
+  - id: weread
+    name: 微信读书
+    homepage: https://weread.qq.com/
+    kinds:
+      - novel
+    requires:
+      - script-v2
+      - http-v1
+      - url-v1
+      - json-v1
+      - content-v1
+      - codec-v1
+      - html-v1
+      - auth-web-v1
+    network:
+      endpoints:
+        web:
+          baseURL: https://weread.qq.com/
+          allowedHosts:
+            - weread.qq.com
+            - open.weixin.qq.com
+          headers:
+            User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36
+              (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+            Accept-Language: zh-CN,zh;q=0.9,en;q=0.8
+            Referer: https://weread.qq.com/
+            Accept: text/html,application/json;q=0.9,*/*;q=0.8
+        images:
+          baseURL: https://cdn.weread.qq.com/
+          allowedHosts:
+            - cdn.weread.qq.com
+            - res.weread.qq.com
+            - wfqqreader-1252317822.image.myqcloud.com
+            - weread-1258476243.file.myqcloud.com
+          headers:
+            User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36
+              (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+            Referer: https://weread.qq.com/
+      policy:
+        maxConcurrency: 1
+        minIntervalMs: 500
+        timeoutMs: 30000
+        maxRequests: 12
+        maxResponseBytes: 4194304
+        scriptTimeMs: 10000
+        maxMemoryBytes: 33554432
+    presentation:
+      group: 小说
+      labels:
+        session.member: 微信扫码登录（可选）
+    sessions:
+      member:
+        kind: web
+        endpoint: web
+        # 沿用官网公开授权参数和官网回调；fast_login=0 固定显示二维码。
+        loginURL: https://open.weixin.qq.com/connect/qrconnect?appid=wxd80042f4d6cfc9a6&scope=snsapi_login&redirect_uri=https%3A%2F%2Fweread.qq.com%2Fweb%2Fshelf%23login&state=&login_type=jssdk&self_redirect=false&fast_login=0
+        check:
+          script:
+            module: weread.js
+            export: checkSession
+    operations:
+      search:
+        script:
+          module: weread.js
+          export: search
+      catalog:
+        script:
+          module: weread.js
+          export: catalog
+      filters:
+        script:
+          module: weread.js
+          export: filters
+      detail:
+        script:
+          module: weread.js
+          export: detail
+      chapters:
+        script:
+          module: weread.js
+          export: chapters
+      content:
+        script:
+          module: weread.js
+          export: content
+  - id: zhuishushenqi
+    name: 追书神器
+    homepage: https://www.zhuishushenqi.com/
+    kinds:
+      - novel
+    requires:
+      - script-v2
+      - http-v1
+      - html-v1
+      - css-v1
+      - json-v1
+      - url-v1
+      - content-v1
+      - http-extended-v1
+      - binary-v1
+      - codec-v1
+      - auth-web-v1
+      - auth-request-v1
+      - auth-cookie-v1
+    network:
+      endpoints:
+        web:
+          baseURL: https://www.zhuishushenqi.com/
+          allowedHosts:
+            - www.zhuishushenqi.com
+            - api.zhuishushenqi.com
+          headers:
+            Referer: https://www.zhuishushenqi.com/
+            User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36
+              (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+        mobile:
+          baseURL: https://m.zhuishushenqi.com/
+          allowedHosts:
+            - m.zhuishushenqi.com
+          headers:
+            Referer: https://www.zhuishushenqi.com/
+            User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36
+              (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+        images:
+          baseURL: https://statics.zhuishushenqi.com/
+          allowedHosts:
+            - statics.zhuishushenqi.com
+          headers:
+            Referer: https://www.zhuishushenqi.com/
+            User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36
+              (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+      policy:
+        minIntervalMs: 300
+        maxConcurrency: 1
+        timeoutMs: 30000
+        maxRequests: 12
+        maxResponseBytes: 4194304
+        scriptTimeMs: 10000
+        maxMemoryBytes: 33554432
+    presentation:
+      group: 小说
+      labels:
+        session.member: 手机号验证码登录
+    sessions:
+      member:
+        kind: web
+        endpoint: web
+        loginURL: https://www.zhuishushenqi.com/?login=true
+        check: {script: {module: zhuishushenqi-auth.js, export: checkSession}}
+    operations:
+      search:
+        script:
+          module: zhuishushenqi.js
+          export: search
+      catalog:
+        script:
+          module: zhuishushenqi.js
+          export: catalog
+      filters:
+        script:
+          module: zhuishushenqi.js
+          export: filters
+      detail:
+        script:
+          module: zhuishushenqi.js
+          export: detail
+      chapters:
+        script:
+          module: zhuishushenqi.js
+          export: chapters
+      content:
+        script:
+          module: zhuishushenqi.js
+          export: content
+version: 1.0.12

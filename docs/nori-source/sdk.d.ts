@@ -1,4 +1,4 @@
-/** Nori JSON source host SDK. All interfaces here have a native implementation; see sdk.md. */
+/** Nori JSON source host SDK 2.2.0. All interfaces here have a native implementation; see sdk.md. */
 declare namespace Nori {
   type Scalar = string | number | boolean | null;
   type JsonValue = Scalar | JsonObject | readonly JsonValue[];
@@ -91,7 +91,9 @@ declare namespace Nori {
     readonly size?: number;
     readonly alt?: string;
   }
-  interface ResourceCredentialBinding { readonly session: string; readonly target: 'query'; readonly key: string; readonly encoding?: 'plain' | 'base64'; }
+  /** Native Cookie lookup; jsonField selects a top-level string after URL decoding and JSON parsing. */
+  interface CookieCredential { readonly url: string; readonly name: string; readonly jsonField?: string; }
+  interface ResourceCredentialBinding { readonly session: string; readonly target: 'query'; readonly key: string; readonly encoding?: 'plain' | 'base64'; readonly cookie?: CookieCredential; }
   interface ResolvedResource { readonly url: string; readonly endpoint: string; readonly session?: string; readonly expiresAt?: string; readonly credentialBindings?: readonly ResourceCredentialBinding[]; }
   interface TextMark { readonly kind: 'emphasis' | 'strong' | 'code'; readonly start: number; readonly length: number; }
   interface CommentMetadata { readonly commentCount?: number; readonly comments?: Asset; }
@@ -158,7 +160,7 @@ declare namespace Nori {
     readonly session?: string;
     readonly charset?: string;
     /** Native injection; credentials never enter source-visible query/JSON/form values. */
-    readonly credentialBindings?: readonly { readonly session: string; readonly target: 'query' | 'form' | 'json'; readonly key: string; readonly encoding?: 'plain' | 'base64' }[];
+    readonly credentialBindings?: readonly { readonly session: string; readonly target: 'query' | 'form' | 'json'; readonly key: string; readonly encoding?: 'plain' | 'base64'; readonly cookie?: CookieCredential }[];
   }
   type RequestTarget = { readonly path: string; readonly url?: never }
     | { readonly url: string; readonly path?: never };

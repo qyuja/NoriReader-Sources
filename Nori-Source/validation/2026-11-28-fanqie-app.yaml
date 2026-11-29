@@ -1,0 +1,284 @@
+# 番茄App阅读通道验证；不包含账号、Cookie、真实匿名安装值、解密密钥或本机日志。
+format: nori-source-validation
+schemaVersion: 1
+date: 2026-11-28
+packageID: org.norireader.source.sonovel
+version: 1.0.6
+scope: 番茄搜索、详情、完整目录与免费网文正文走官方App通道；书库分类筛选仍用官网公开接口。
+artifact:
+  path: dist/随阅.nori.json
+  bytes: 270127
+  sha256: e806a1d876c57244d7b55315edbb406c1bc28de4ff7b939a698d8e6678d129c4
+  report: dist/随阅.nori.report.json
+  identicalToNativeTestedCandidate: true
+preservation:
+  sites: 23
+  siteOrderAndIdentities: passed
+  changedSites:
+    - fanqie
+  unchangedSites: 22
+  unchangedSiteConfigurationsAndModules: passed
+  modules: 33
+  unusedModules: 0
+  sourceAndSiteIDs: unchanged
+  editionID: online
+  appChanged: false
+  stablePublishedCollectionChanged: false
+officialAPI:
+  search: https://novel.snssdk.com/api/novel/channel/homepage/search/search/v1/
+  anonymousRegistration: https://log5-applog.fqnovel.com/service/2/device_register/
+  details: https://reading.snssdk.com/reading/bookapi/detail/v
+  directory: https://reading.snssdk.com/reading/bookapi/directory/all_items/v
+  chapterMetadata: https://novel.snssdk.com/api/novel/book/directory/detail/v1/
+  keyRegistration: https://reading.snssdk.com/reading/crypt/registerkey
+  content: https://reading.snssdk.com/reading/reader/batch_full/v
+  thirdPartyAPI: false
+  requestSigning: 本机动态生成x-argus、x-ladon、x-khronos及请求体摘要；不使用外部代签。
+  protocolVersion: 7.0.1.32 兼容请求参数；不宣称是官方App最新版本。
+  attribution:
+    source: https://github.com/Jees996/fanqie-novel-downloader/blob/main/core/appapi.py
+    license: MIT
+    notice: 完整MIT许可及原版权声明保留在fanqie-app-crypto.js中。
+identityAndRights:
+  accountRequiredForTestedFreeNovels: false
+  webSVIPRequiredForTestedFreeNovels: false
+  anonymousInstallation: 每个源/账号/版本作用域在本机生成并注册新的匿名安装；不复用他人设备身份。
+  persistedReferences:
+    - device_id
+    - install_id
+    - device_type
+    - device_brand
+  notPersisted:
+    - device_token
+    - 正文解密密钥
+    - 用户Cookie
+    - 签名请求头
+  contentKeyLifetime: 单次正文操作内申请和使用，finally清零；不进入state/cache/locator。
+  namedWebSession: 保留可选member网页登录；App请求不绑定该会话，也不把它当作App购买权限。
+  paymentCheck: 每次正文先查官方章节metadata，核对item_id/book_id并要求need_pay为0，再申请密钥与正文；未确认免费则拒绝。已知requiresPayment或pay_tag试读标记也拒绝。
+  directoryAccess: all_items未提供逐章支付字段，因此access为unknown，实际阅读时再实时判断。
+  purchaseOrPrivilegeActivation: false
+metadataValidation:
+  book: 惊鸿
+  bookID: "6883748331202284558"
+  chapterCount: 4445
+  directoryIDsTitlesAndOrderExactToPriorWebsite: true
+  serverCountField: book_info.serial_count
+  unusedStaleCountField: chapter_number
+  pagination: all_items在一次响应中给出完整item_data_list和catalog_data，校验长度、ID、标题、顺序及去重；next=null。
+  cover: 使用响应中实际存在且已声明主机的封面地址，不合成CDN地址。
+verification:
+  pack: passed
+  validate: passed
+  nativeImport:
+    status: passed
+    sites: 23
+    skipped: 0
+    tool: SourceProbe --inspect-source
+  offlineInitPackValidate: passed
+  repositoryChecks: passed
+  diffCheck: passed
+  staticBehavior: not-run
+  nativeHTTP:
+    status: passed
+    artifact: dist/随阅.nori.json
+    results:
+      - name: search
+        status: passed
+        pageSizes:
+          - 9
+          - 10
+        uniqueIDs: 19
+      - name: detail
+        status: passed
+        bookID: "6883748331202284558"
+        chapterCount: 4445
+        hasLatestChapter: true
+        editionID: online
+        coverHost: p3-reading-sign.fqnovelpic.com
+      - name: chapters
+        status: passed
+        count: 4445
+        previousIDsTitlesOrderExact: true
+        unknownAccess: 4445
+        hasNext: false
+      - name: body-first
+        status: passed
+        chapterID: "6883749008234250760"
+        title: 第1章 天资妖孽李子夜
+        paragraphs: 100
+        characters: 3160
+        officialWordCount: 3160
+        wordCountExact: true
+      - name: body-former-web-trial
+        status: passed
+        chapterID: "6884571489757037069"
+        title: 第11章 开脉
+        paragraphs: 123
+        characters: 3012
+        officialWordCount: 3012
+        wordCountExact: true
+      - name: body-next-chapter
+        status: passed
+        chapterID: "6884571687283917320"
+        title: 第12章 一头猪
+        paragraphs: 108
+        characters: 3035
+        officialWordCount: 3035
+        wordCountExact: true
+      - name: body-middle
+        status: passed
+        chapterID: "7302250149554684426"
+        title: 第2223章 凶神
+        paragraphs: 81
+        characters: 2011
+        officialWordCount: 2011
+        wordCountExact: true
+      - name: body-latest
+        status: passed
+        chapterID: "7712950013583704600"
+        title: 第4445章 他好怕啊
+        paragraphs: 62
+        characters: 2055
+        officialWordCount: 2055
+        wordCountExact: true
+      - name: reopen
+        status: passed
+        chapterID: "6884571489757037069"
+        paragraphsExact: true
+      - name: anonymous-device-reuse
+        status: passed
+        sameIdentityAcrossDetailsDirectoryAndContent: true
+        persistedFields:
+          - device_id
+          - install_id
+          - device_type
+          - device_brand
+        persistedContentKey: false
+        persistedAccountOrCookie: false
+      - name: payment-guard-fixture
+        status: expectedRejection
+        code: access_denied
+        realPaidChapter: false
+      - name: catalog
+        status: passed
+        pageSizes:
+          - 18
+          - 18
+      - name: catalog-filters
+        status: passed
+        fields: 5
+      - name: url-lookup
+        status: passed
+        bookID: "6883748331202284558"
+  chapterCompleteness:
+    method: 将原生解析后的全部正文字符数与独立官方章节元数据chapter_word_number逐项核对；首章段落另与此前逐字核对的公开官网正文相同。
+    samples:
+      - name: body-first
+        status: passed
+        chapterID: "6883749008234250760"
+        title: 第1章 天资妖孽李子夜
+        paragraphs: 100
+        characters: 3160
+        officialWordCount: 3160
+        wordCountExact: true
+      - name: body-former-web-trial
+        status: passed
+        chapterID: "6884571489757037069"
+        title: 第11章 开脉
+        paragraphs: 123
+        characters: 3012
+        officialWordCount: 3012
+        wordCountExact: true
+      - name: body-next-chapter
+        status: passed
+        chapterID: "6884571687283917320"
+        title: 第12章 一头猪
+        paragraphs: 108
+        characters: 3035
+        officialWordCount: 3035
+        wordCountExact: true
+      - name: body-middle
+        status: passed
+        chapterID: "7302250149554684426"
+        title: 第2223章 凶神
+        paragraphs: 81
+        characters: 2011
+        officialWordCount: 2011
+        wordCountExact: true
+      - name: body-latest
+        status: passed
+        chapterID: "7712950013583704600"
+        title: 第4445章 他好怕啊
+        paragraphs: 62
+        characters: 2055
+        officialWordCount: 2055
+        wordCountExact: true
+    entireBookDownloaded: false
+  permissionsIsolation:
+    status: passed
+    count: 9
+    networkAccess: false
+    nativeRuntime: true
+    checks:
+      - 已知付费locator在网络前拒绝
+      - 服务端need_pay=1拒绝
+      - 未知免费状态拒绝
+      - 跨作品章节拒绝
+      - 空metadata返回verification_required
+      - 匿名401不要求账号登录
+      - 原生限流错误保持rate_limited
+      - 加密正文含pay_tag仍拒绝
+      - Invalid密文响应拒绝
+    realPaidChapter: false
+  compression:
+    nodeChecks: 7
+    nativeChecksPassed: 34
+    nativeSuites:
+      - name: standard
+        count: 33
+        handlesClosed: true
+      - name: boundary
+        count: 1
+        handlesClosed: true
+      - name: overflow
+        count: 1
+        handlesClosed: true
+    handles: 包括失败路径在内均关闭
+    exact4MiBDecoded:
+      status: host-limited
+      reason: 宿主ZIP.read的Base64正则解码触发out of memory in regexp execution；正常关闭句柄，未修改宿主。
+      notAdvertisedAsPassed: true
+  cover:
+    status: passed
+    method: URLSession下载、ImageIO解码、CGContext绘制
+    results:
+      - bookID: "6883748331202284558"
+        bytes: 73141
+        finalHost: p3-reading-sign.fqnovelpic.com
+        height: 800
+        httpStatus: 200
+        initialHost: p3-reading-sign.fqnovelpic.com
+        status: passed
+        width: 600
+  appImportGUI: not-run
+  realAccountLogin: not-run
+  realPaidReading: not-run
+  realDevices: not-run
+investigation:
+  httpOnlyPrototype: 早期Node手工HTTP流程曾拿到第1/11章完整正文，随后同设备多次请求出现空体；未确定根因，也未把该结果当作稳定性通过。
+  nativeSDKOutcome: 最终发布字节与候选包一致；真实随阅SDK连续完成详情、目录、5章全文、重开及安装复用，分别记录为通过。
+  originalWebSignature: 网页a_bogus生成未移植；当前App通道不依赖网页签名。
+sourceHashes:
+  Nori-Source/fanqie.js: bf8f399ba0b36442c9aed562392cd995df91139a5b37fc0797a55ca75df3616a
+  Nori-Source/fanqie.yaml: 8a42a00d907a034b2a8efc4215747ee7151290f4c24711a187777d6289e6f72a
+  Nori-Source/fanqie-app.js: eba73920eb65cba4f6805f3d1c29fb0871064fe57503ea73d72e0284db152976
+  Nori-Source/fanqie-app-crypto.js: ab89eef6dba12bc700202e868926611d782fca07942da3a710a4b086623d05d1
+  Nori-Source/fanqie-app-compression.js: 5701e4716f5dd53471c5dfebfba792dd0efb29b61bb77ffab42e1758708d0bb3
+  Nori-Source/fanqie-app-metadata.js: df9cbc96e4c5c585645b81386d9b6dd95e5b041057e35c508d1c9398bb616dd1
+  Nori-Source/source.yaml: 201825096c10304ffdecb2234bae7963ae83f807f09f9f721078e07bdb76aee7
+limitations:
+  - 只验证列出的免费网文样本，不宣称所有作品或付费出版内容可读。
+  - 书库及其筛选保留官网公开接口；没有为了全换App而移除已有筛选能力。
+  - 未验证App导入界面、真实账号、付费章节或实体设备。
+  - 压缩辅助代码的精确4MiB边界受到现有宿主内存限制；未据此宣称支持所有极长压缩章节。

@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=../docs/nori-source/authoring.schema.json
+format: nori-source
+schemaVersion: 2
+id: org.norireader.source.weread
+name: 微信读书
+version: 1.1.2
+description: 官网公开搜索、分类和完整公开章节；可选微信扫码登录，按个人已购与会员授权阅读。登录不代表拥有所有书籍阅读权，截断试读仍受限。
+requires: [core-v2]
+modules:
+  weread.js: {file: weread.js}
+  weread-content.js: {file: weread-content.js}
+sites:
+  - id: weread
+    name: 微信读书
+    homepage: https://weread.qq.com/
+    kinds: [novel]
+    requires: [script-v2, http-v1, url-v1, json-v1, content-v1, codec-v1, html-v1, auth-web-v1]
+    network:
+      endpoints:
+        web:
+          baseURL: https://weread.qq.com/
+          allowedHosts: [weread.qq.com, open.weixin.qq.com]
+          headers:
+            User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+            Accept-Language: zh-CN,zh;q=0.9,en;q=0.8
+            Referer: https://weread.qq.com/
+            Accept: text/html,application/json;q=0.9,*/*;q=0.8
+        images:
+          baseURL: https://cdn.weread.qq.com/
+          allowedHosts: [cdn.weread.qq.com, res.weread.qq.com, wfqqreader-1252317822.image.myqcloud.com, weread-1258476243.file.myqcloud.com]
+          headers:
+            User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+            Referer: https://weread.qq.com/
+      policy:
+        maxConcurrency: 1
+        minIntervalMs: 500
+        timeoutMs: 30000
+        maxRequests: 12
+        maxResponseBytes: 4194304
+        scriptTimeMs: 10000
+        maxMemoryBytes: 33554432
+    presentation:
+      group: 小说
+      labels:
+        session.member: 微信扫码登录（可选）
+    sessions:
+      member:
+        kind: web
+        endpoint: web
+        # 沿用官网公开授权参数和官网回调；fast_login=0 固定显示二维码。
+        loginURL: https://open.weixin.qq.com/connect/qrconnect?appid=wxd80042f4d6cfc9a6&scope=snsapi_login&redirect_uri=https%3A%2F%2Fweread.qq.com%2Fweb%2Fshelf%23login&state=&login_type=jssdk&self_redirect=false&fast_login=0
+        check: {script: {module: weread.js, export: checkSession}}
+    operations:
+      search: {script: {module: weread.js, export: search}}
+      catalog: {script: {module: weread.js, export: catalog}}
+      filters: {script: {module: weread.js, export: filters}}
+      detail: {script: {module: weread.js, export: detail}}
+      chapters: {script: {module: weread.js, export: chapters}}
+      content: {script: {module: weread.js, export: content}}

@@ -1,0 +1,223 @@
+# 追书神器 Doc HTML 目录验证；公开样本，不包含账号、Cookie、正文或本机日志。
+format: nori-source-validation
+schemaVersion: 1
+date: 2026-11-28
+packageID: org.norireader.source.sonovel
+version: 1.0.7
+scope: 追书神器目录改为官网电脑阅读页 HTML 的真实 HTTP Range 分段解析；搜索、分类、详情和正文规则保持原行为。
+artifact:
+  path: dist/随阅.nori.json
+  bytes: 280912
+  sha256: a7167cf640bc275ced45d957da38a55e52a0b666426a1ce2825cccb17b6ea787
+  report: dist/随阅.nori.report.json
+  identicalToNativeTestedCandidate: true
+preservation:
+  sites: 23
+  siteOrderAndIdentities: passed
+  changedSites:
+    - zhuishushenqi
+  unchangedSites: 22
+  unchangedSiteConfigurationsAndModules: passed
+  modules: 34
+  unusedModules: 0
+  newModules:
+    - zhuishushenqi-doc-stream.js
+  sourceAndSiteIDs: unchanged
+  editionID: online
+  chapterIDs: 使用 HTML 中真实 _id/id，不生成按序号命名的 ID；电脑与手机端已有的 ID 差异见下文。
+  appChanged: false
+  stablePublishedCollectionChanged: false
+implementation:
+  request: GET 电脑阅读页 /book/{bookID}/1.html；Doc 是浏览器对此 HTML 请求的分类，不是另一套专用协议。
+  data: 隐藏 input#J_chapterList 的 HTML 转义 JSON 数组；不是只有章节链接的书详情页。
+  rangeBytes: 524288
+  rangesPerChapterPage: 3
+  encoding: "Accept-Encoding: identity；按实际字节处理 UTF-8 跨段字符，最多保留 3 个未完成字节。"
+  pagination: 校验 HTTP 206、Content-Range、单段字节数和快照总长；真正下载连续字节范围，续页保留 URL 与解析状态。小文档允许完整 HTTP 200。
+  completion: 只有 JSON 数组、value 属性及 input 标签全部闭合，且非空时，才返回 next=null；EOF、错书、范围不一致和解析异常明确失败。
+  memory: 逐章解码并丢弃 link/voiceTones 等无关字段，不保留全量 HTML/JSON；输入及续页状态遵守宿主只读约定。
+  requires:
+    - http-extended-v1
+    - binary-v1
+    - codec-v1
+  hostMaxResponseBytes: 4194304
+  hostMaxMemoryBytes: 33554432
+  apiEndpointRemoved: true
+websiteEvidence:
+  status: passed
+  bookID: 56fdfeba93abbf1f4738fcd4
+  title: 女总裁的全能兵王
+  bookDetail:
+    url: https://www.zhuishushenqi.com/book/56fdfeba93abbf1f4738fcd4
+    freshBytes: 656697
+    chapterLinks: 7103
+    privateChapterIDs: false
+  readerDoc:
+    url: https://www.zhuishushenqi.com/book/56fdfeba93abbf1f4738fcd4/1.html
+    bytes: 8875915
+    sha256: 84fc37bfe01d8aeb2e2d9231f2801ec956c84624e077f95f6b977f8bc9829e15
+    chapters: 7103
+    rangeHTTPStatus: 206
+    sampledRanges:
+      - bytes 0-1048575/8875915
+      - bytes 1048576-2097151/8875915
+  legacyAPI:
+    url: https://api.zhuishushenqi.com/mweb/books/toc/56fdfeba93abbf1f4738fcd4?platform=h5
+    bytes: 5674863
+    chapters: 7106
+    rangeAndTestedPaginationIgnored: true
+    history: validation/2026-11-28-zhuishu-directory-limit.yaml
+nativeValidation:
+  status: passed
+  tool: NoriSourceTool + SourceProbe / ReadingGateway
+  longDirectory:
+    status: passed
+    count: 7103
+    uniqueIDs: 7103
+    pages:
+      - 1408
+      - 1408
+      - 1410
+      - 1415
+      - 1400
+      - 62
+    rangeRequests: 16
+    bytesPerRequest: 524288
+    maxContinuationBytes: 1274
+    first:
+      access:
+        state: available
+      id: 57d33451d15e29283aa843be
+      kind: chapter
+      locator:
+        order: "1"
+      title: 第1章 你也是兵王？
+    last:
+      access:
+        reason: 官网付费章节，需购买后阅读
+        state: locked
+      id: 6b06cecc0430b12368cae855
+      kind: chapter
+      locator:
+        order: "7103"
+      title: 第7099章 完璧归赵
+    idsTitlesOrdersExactToHTML: true
+    normalizedSHA256: 9dce1e4a97de6420cb54beb50d5dd057bad96ffe5e5616cff1ae1d814d848aa0
+    finalNext: null
+    elapsedSeconds: 38.24
+  shortDirectory:
+    status: passed
+    bookID: 592eb7c8a727e8af33a2b244
+    title: 我们的盗墓传奇
+    count: 59
+    uniqueIDs: 59
+    available: 54
+    locked: 5
+    finalNext: null
+  gateway:
+    status: passed
+    searchResults: 6
+    automaticDirectoryMerge: 7103
+    firstChapterParagraphs: 96
+    reopenedGatewayParagraphs: 96
+    method: 正式 dist 经 ReadingGateway 导入、搜索、详情、完整自动续页、首章正文及新 gateway 重读；不是只手动拼接 CLI 页。
+  bodyIntegrity:
+    status: passed
+    method: 原生正文与独立 HTTP 手机阅读页 cpContent 的每个段落逐一比较，核对 chapterID/order；不以非空代替完整性。
+    samples:
+      - sample: large-first
+        order: 1
+        chapterID: 57d33451d15e29283aa843be
+        paragraphs: 96
+        characters: 2764
+        sha256: 550a5d5163d8993a2155200cbe15c02b40beed0d9e60f02612a18f3c17792a05
+        nativeEqualsOfficialHTML: true
+      - sample: large-last-mobile-public
+        order: 18
+        chapterID: 57d33451d15e29283aa843cf
+        paragraphs: 81
+        characters: 2573
+        sha256: 2ac8885570875628995c837cab631366c22429dd30d1545dd0aa2ccfbf67e69b
+        nativeEqualsOfficialHTML: true
+      - sample: small-story
+        order: 5
+        chapterID: 5ac34b692f1e737b9d65d9b7
+        paragraphs: 53
+        characters: 3183
+        sha256: e32e7b9d44f684e0c3b63581826132f212a8ae8da825da8a05298711895f8784
+        nativeEqualsOfficialHTML: true
+      - sample: small-last-public
+        order: 54
+        chapterID: 5ac34b692f1e737b9d65d9e8
+        paragraphs: 34
+        characters: 2005
+        sha256: 349bb3948e26efbf79576c5c75119adb9b2d07e9cc244c70f3ac19a2e0ab2a39
+        nativeEqualsOfficialHTML: true
+  guards:
+    - sample: large-pc-public-mobile-guard
+      status: passed
+      actualDiagnostic:
+        code: access_denied
+        path: /chapter/access
+    - sample: large-paid-reject
+      status: passed
+      actualDiagnostic:
+        code: access_denied
+        path: /chapter/access
+  regression:
+    - operation: search
+      status: passed
+      count: 6
+    - operation: catalog
+      status: passed
+      count: 20
+  nativeImport:
+    status: passed
+    sites: 23
+    skippedSources: 0
+    fingerprint: b25dd8ad0d6b3c3369e9f08148cb9388326a378907988ad1b432df5a359a76c3
+  investigation: 曾定位到续页输入只读而被修改的问题，现复制游标后处理。另一次长目录运行出现未分类 ScriptError；最终正式候选 6 页及完整 gateway 链路均成功。没有用自动重试掩盖失败。
+siteDifferences:
+  desktopIsLatestMobileSnapshot: false
+  desktopChapters: 7103
+  mobileAPIChapters: 7106
+  missingFromDesktop: 3
+  commonTitleAndOrderMismatches: 0
+  commonPrivateIDMismatches: 7
+  differingOrders:
+    - "6763"
+    - "6764"
+    - "6767"
+    - "6771"
+    - "6856"
+    - "6976"
+    - "7039"
+  desktopFreeFlags: 42
+  mobileFreeFlags: 18
+  consequence: 保留电脑页真实章节 ID 与免费标记；手机正文每次重新检查当前权限和章节 ID。实测 order=19 在电脑目录标记免费但手机正文拒绝，未返回试读或空正文。付费/锁定内容不能借此解锁。
+  cache: 官网两端缓存和数据可能不同；完整解析电脑页不代表已取得手机端新增章节，也不宣称所有历史章节身份与手机 API 完全一致。
+offlineValidation:
+  status: passed
+  parserTests: 7
+  realHTMLParserRows: 7103
+  parserChunkSizes:
+    - 32768
+    - 524288
+    - 随机边界
+  serializedParserStateMaxBytes: 1224
+  httpDriverChecks:
+    - frozen inputs and serialized continuation
+    - complete identity/order/title equality
+    - contiguous real byte ranges
+    - UTF-8 strict decoding at byte boundaries
+    - incorrect Content-Range rejected
+    - book identity mismatch rejected
+  packAndValidate: 合集与独立追书 manifest 均通过 authoring/schema/references/javascript/hostSupport，0 error、0 warning。
+  offlineInitPackValidate: passed
+  checkSources: passed; 110 local documentation links, 5 Nori JSON examples, 3 author projects
+  gitDiffCheck: passed
+  untrackedFiles: 另行检查本次 YAML/JS/README/验证记录的空白、YAML 解析、本机路径及包内依赖。
+notExecuted:
+  - 随阅 App 图形界面导入与点击操作
+  - 真实账号登录、购买及付费正文
+  - 实体设备和所有小说全量覆盖

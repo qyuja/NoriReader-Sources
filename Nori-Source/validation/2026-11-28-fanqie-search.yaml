@@ -1,0 +1,263 @@
+# 番茄关键词搜索修复；不把抓到的临时签名当作可维护的生成算法。
+format: nori-source-validation
+schemaVersion: 1
+date: 2026-11-28
+packageID: org.norireader.source.sonovel
+version: 1.0.5
+scope: 修复番茄关键词搜索；网页签名算法调查与实际免签搜索分开记录。
+artifact:
+  path: dist/随阅.nori.json
+  bytes: 244433
+  sha256: 3a7906f786090cd9993b8a1ed0684580fc7abd9e5374d9ef901ce7bb1fa90d55
+  report: dist/随阅.nori.report.json
+preservation:
+  sites: 23
+  siteOrderAndIdentities: passed
+  changedSites:
+    - fanqie
+  unchangedSites: 22
+  unchangedSiteConfigurationsAndModules: passed
+  modules: 29
+  unusedModules: 0
+  appChanged: false
+  stablePublishedCollectionChanged: false
+webSignatureInvestigation:
+  path: /api/author/search/search_book/v1
+  actualOfficialSDK:
+    version: 1.0.0.38
+    url: https://lf-headquarters-speed.yhgfb-cn-static.com/obj/rc-client-security/web/stable/1.0.0.38/bdms.js
+    sha256: c7d939cab5e3ed3ef8beb43a8719994f6516adc5f729dac3b5f78c8a5c4ec549
+  baselineNative:
+    status: failed
+    code: verification_required
+  signedReplay:
+    status: passed
+    expectedCount: 10
+    anonymous: true
+    signatureSource: Live official browser SDK
+    signatureGeneratedByNori: false
+    noCookie: true
+    noProductionChange: true
+    tool: NoriSourceTool
+    note: 临时只读探针使用官网刚生成的匿名签名；原生HTTP得到code0和10项。签名输入文件已删除，没有把签名或令牌写入源。
+  inputIsolation:
+    - mode: original
+      status: 200
+      bytes: 8920
+      code: 0
+      count: 10
+    - mode: tokenOnly
+      status: 200
+      bytes: 0
+    - mode: signatureOnly
+      status: 200
+      bytes: 0
+    - mode: differentQuery
+      status: 200
+      bytes: 0
+    - mode: differentUserAgent
+      status: 200
+      bytes: 0
+  compactPrototype:
+    nativeMathVectors: passed
+    liveAcceptance: failed
+    results:
+      - variant: official-control
+        httpStatus: 200
+        bytes: 8926
+        code: 0
+        count: 10
+      - variant: ua-aid6383
+        httpStatus: 200
+        bytes: 0
+      - variant: ua-aid2503
+        httpStatus: 200
+        bytes: 0
+      - variant: legacy-aid2503
+        httpStatus: 200
+        bytes: 0
+    productionIncluded: false
+  conclusion: 原生HTTP支持有效签名请求；当前网页签名生成尚未移植。旧版算法前44位即使通过数学向量也未通过当前服务端。新版关键词搜索改用另一个官方公开接口。
+search:
+  endpoint: https://novel.snssdk.com/api/novel/channel/homepage/search/search/v1/
+  method: GET
+  query:
+    aid: 1967
+    offset: 服务端data.offset
+    q: 用户书名或作者
+  requiresLogin: false
+  requiresWebSignature: false
+  thirdPartyService: false
+  responseFields:
+    - code
+    - data.ret_data
+    - data.offset
+    - data.has_more
+    - data.exactly_match
+  requestSession: none
+  sort: 接口相关性排序；未提供未经验证的排序筛选
+  pagination: 依据data.has_more与data.offset；不根据条数判断末页，过滤媒体后仍保留真实下一页
+  textCandidates:
+    - "0"
+    - "6"
+    - "8"
+  genreScope: 已核对真实文字作品样本；不宣称整个genre枚举已完整还原，也不宣称每个候选均支持官网全文。其他类型不混入小说结果。
+  noExactMatch: 服务端仍可能返回推荐及下一页；照实保留，不报告为空结果。
+  stateMapping:
+    - bookID: "6883748331202284558"
+      title: 惊鸿
+      mobile: "1"
+      web: 1
+      label: 连载中
+      status: passed
+    - bookID: "7143038691944959011"
+      title: 十日终焉
+      mobile: "0"
+      web: 0
+      label: 已完结
+      status: passed
+  anonymous401: 原生auth_required转换为access_denied，不把公开请求被拒绝当作必须登录。
+verification:
+  pack: passed
+  validate: passed
+  nativeImport:
+    status: passed
+    sites: 23
+    skipped: 0
+    tool: SourceProbe --inspect-source
+  offlineInitPackValidate: passed
+  repositoryChecks: passed
+  diffCheck: passed
+  staticBehavior: not-run
+  isolatedNativeFixtures:
+    status: passed
+    count: 21
+    note: 使用当前ES模块和实际响应样本的QuickJS隔离测试，不是远端账号验证。
+    checks:
+      - "jinghong: order and type filtering"
+      - "jinghong: server continuation"
+      - "jinghong: original audio cover URLs"
+      - "jinghong: anonymous request without sorting"
+      - "shiri: order and type filtering"
+      - "shiri: server continuation"
+      - "shiri: original audio cover URLs"
+      - "shiri: anonymous request without sorting"
+      - "none: order and type filtering"
+      - "none: server continuation"
+      - "none: original audio cover URLs"
+      - "none: anonymous request without sorting"
+      - Jinghong actual mobile status is 1
+      - all-media page still follows server cursor
+      - server terminal state
+      - known 403 cover omitted
+      - "missing list: proper failure"
+      - "nonadvancing cursor: proper failure"
+      - "server error: proper failure"
+      - native rate-limit identity preserved
+      - anonymous 401 does not demand login
+  nativeHTTP:
+    status: passed
+    artifact: dist/随阅.nori.json
+    results:
+      - name: keyword-pages
+        status: passed
+        pageSizes:
+          - 9
+          - 10
+        uniqueIDs: 19
+        firstTitle: 惊鸿
+        hasNext:
+          - true
+          - true
+      - name: no-match
+        status: passed-server-recommendations
+        items: 10
+        hasNext: true
+        note: No exact match still returns server recommendations; it is not reported as empty results.
+      - name: author
+        status: passed
+        items: 10
+        matchingAuthor: 3
+      - name: url-search
+        status: passed
+        bookID: "6883748331202284558"
+      - name: search-filters
+        status: passed
+        fields: 0
+      - name: catalog
+        status: passed
+        pageSizes:
+          - 18
+          - 18
+      - name: detail
+        status: passed
+        bookID: "6883748331202284558"
+        title: 惊鸿
+        statusMatchesSearch: true
+      - name: chapters
+        status: passed
+        count: 4445
+        uniqueIDs: 4445
+        available: 10
+      - name: content-first
+        status: passed
+        chapterID: "6883749008234250760"
+        paragraphs: 100
+        exactPreviousPublicReference: true
+      - name: content-middle
+        status: passed
+        chapterID: "6883754939718304264"
+        paragraphs: 158
+        exactPreviousPublicReference: true
+      - name: content-latest-public
+        status: passed
+        chapterID: "6884188242569069069"
+        paragraphs: 147
+        exactPreviousPublicReference: true
+      - name: locked-content
+        status: expectedRejection
+        code: access_denied
+  covers:
+    status: passed
+    method: 原生URLSession下载、ImageIO解码、CGContext绘制
+    scope: 搜索两页中的首、中、末三张封面
+    results:
+      - bookID: "6883748331202284558"
+        bytes: 561883
+        finalHost: p3-novel.byteimg.com
+        height: 1000
+        httpStatus: 200
+        initialHost: p3-novel.byteimg.com
+        status: passed
+        width: 1000
+      - bookID: "6645495863772711949"
+        bytes: 833197
+        finalHost: p3-novel.byteimg.com
+        height: 1000
+        httpStatus: 200
+        initialHost: p3-novel.byteimg.com
+        status: passed
+        width: 1000
+      - bookID: "7113577294655917091"
+        bytes: 7265
+        finalHost: p6-novel.byteimg.com
+        height: 180
+        httpStatus: 200
+        initialHost: p6-novel.byteimg.com
+        status: passed
+        width: 180
+    legacyURL: 实际thumb_url中的p6-tt.bytecdn.cn即使附带站点UA/Referer仍403；改用响应中实际存在的p3/p6-novel.byteimg.com图片地址，不合成CDN地址。
+  appImportGUI: not-run
+  realAccountLogin: not-run
+  realPaidOrMemberReading: not-run
+  realDevices: not-run
+sourceHashes:
+  Nori-Source/fanqie.js: 43db4f5ad531da7f654c10e6c2759885a57af59b785e93c0ee3e39ecf90b9981
+  Nori-Source/fanqie-search.js: 536db08d125eb80f7774fdf2951d7d431958792a1141ca7bf3f69cc19dc2ad66
+  Nori-Source/fanqie.yaml: 2c5d15c35c4b679ff317673e5e947f36fe24f79cab4a0ca8934489d93d485ce8
+  Nori-Source/source.yaml: b6256f938595b07ce4a8d35d768e6f8bb16e4d68379c9b2761f55b44d5f59b42
+limitations:
+  - 网页签名生成算法尚未完成；当前免签接口实测可用不代表今后服务端策略不变。
+  - 关键词搜索可能含关联推荐；没有精确匹配时也可能返回推荐。
+  - 付费、锁定或截断网页正文仍受网站权限限制，真实账号及会员阅读未验收。
+  - 通过的是当前包的原生CLI导入解析和样本操作；App界面、实体设备及每个搜索候选的阅读尚未逐一验证。

@@ -1,0 +1,399 @@
+# 本轮可选登录验证；真实账号与模拟分开记录。
+format: nori-source-validation
+schemaVersion: 1
+date: 2026-11-28
+packageID: org.norireader.source.sonovel
+version: 1.0.4
+scope: 可选账号接入及追书目录上限调查。真实匿名检查、公开原生回归和隔离模拟分别记录；没有实际扫码账号，不能标记为真实登录或已购/会员正文已验收。
+artifact:
+  path: dist/随阅.nori.json
+  bytes: 240766
+  sha256: a939a889cf2340f5230a4bb2a1e519568b9e34f886ad3fff13092bd601d74a59
+  report: dist/随阅.nori.report.json
+preservation:
+  sites: 23
+  siteOrderAndIdentities: passed
+  changedSites:
+    - weread
+    - fanqie
+  unchangedSites: 21
+  unchangedSiteConfigurationsAndModules: passed
+  modules: 28
+  unusedModules: 0
+  appChanged: false
+  stablePublishedCollectionChanged: false
+validation:
+  pack: passed
+  validate: passed
+  checks:
+    authoring: passed
+    behavior: not-run
+    hostSupport: passed
+    javascript: passed
+    references: passed
+    schema: passed
+    selectors: not-run
+  nativeImport:
+    status: passed
+    sites: 23
+    skipped: 0
+    tool: SourceProbe --inspect-source
+  offlineInitPackValidate: passed
+  repositoryChecks: passed
+  diffCheck: passed
+  realAccountLogin: not-run
+  realPaidOrMemberReading: not-run
+  appLoginGUI: not-run
+  realDevices: not-run
+sites:
+  - id: weread
+    status: implemented-real-account-unverified
+    session:
+      id: member
+      kind: web
+      loginURL: https://weread.qq.com/
+      action: 官网点击登录并微信扫码，完成后原生保存Cookie并执行账号检查；公开内容不要求登录。
+    check:
+      statusPage:
+        method: GET
+        path: /web/shelf
+      identityAPI:
+        method: GET
+        path: /web/user
+        query: userVid来自服务端阅读页用户身份
+      successCondition: SSR has user.vid AND JSON userVid exactly matches it AND no official business error
+      anonymousRealHTTP:
+        status: passed
+        authenticated: false
+        method: Unchanged published checkSession runs inside the native runtime, exposed by a temporary
+          read-only filters probe; no fixture HTTP
+      standardCheckUnauthenticatedResult:
+        status: expected-rejection
+        diagnostic:
+          code: source_error
+          type: SourceLoginError
+        note: check脚本返回false时，宿主有意转换为SourceLoginError.required；CLI显示source_error。不是页面解析失败或登录成功。
+      cookiePresenceOrHTTP200MeansAuthenticated: false
+      positiveIdentity: not-run
+    authorization:
+      rules:
+        - Fresh official book.paid=1 permits that book only in the selected account
+        - Chapter purchase bit payType & 2 and chapter.paid=1 permit that chapter only
+        - Fresh shortTimeRead.active=1 or memberCardSummary.freeBookIds permits explicit server book
+          grants
+        - Membership requires unexpired card, respects payingStatus=6 separate purchase, chapter
+          pricing, and free-card exclusions payingStatus 2/4
+        - Trial-only books and explicit isBookForbidden remain restricted
+        - maxFreeChapterRatio<100 is locked unless actual account ownership or a qualifying
+          book/card grant permits complete reading
+        - Directory and content share one chapterAccess function
+      conservativeDifferences:
+        - Paid-card and payingStatus=5 card paths additionally require expired=0 and expiredTime in
+          the future; official canBookFreeReading accepts isPaying alone or payingStatus=5 with a
+          nonempty summary. This may reject uncertain grants rather than expand rights.
+      accountData: 使用同一个命名会话刷新作品、账号目录和会员状态，再判断个人已购、按章购买和会员适用范围。
+      sessionBinding: Cookie原生保管；正文与权益查询使用同一命名会话。匿名调用不绑定账号。
+      purchaseCalls: false
+      accountPermissionsLive: not-run
+    tests:
+      nativeAnonymous:
+        status: passed
+        checks:
+          - name: standard-session-check-anonymous
+            status: expected-rejection
+            diagnostic:
+              code: source_error
+              type: SourceLoginError
+          - name: check-anonymous
+            status: passed
+            authenticated: false
+          - name: search
+            status: passed
+          - name: search-empty
+            status: passed
+          - name: catalog
+            status: passed
+          - name: filters
+            status: passed
+          - name: detail
+            status: passed
+          - name: chapters
+            status: passed
+          - name: content-3
+            status: passed
+            paragraphs: 23
+            paragraphSequenceExact: true
+          - name: content-8
+            status: passed
+            paragraphs: 13
+            paragraphSequenceExact: true
+          - name: content-14
+            status: passed
+            paragraphs: 15
+            paragraphSequenceExact: true
+          - name: content-txt
+            status: passed
+            paragraphs: 48
+            paragraphSequenceExact: true
+          - name: partial-trial
+            status: passed
+            actualCode: access_denied
+      isolated:
+        status: passed
+        count: 29
+        scope: 模拟登录身份、无权益账号、单本/单章购买、会员适用及过期、截断试读和会话错误；不属于真实账号验证。
+  - id: fanqie
+    status: implemented-reviewable-account-unverified
+    session:
+      name: member
+      kind: web
+      endpoint: web
+      loginURL: https://fanqienovel.com/main/writer/login?_login_data=%7B%22needRedirect%22%3Atrue%2C%22redirectURLs%22%3A%7B%22login%22%3A%22https%3A%2F%2Ffanqienovel.com%2F%22%7D%7D
+      check: GET https://fanqienovel.com/api/user/info/v2
+    officialSharedLogin: Reader header and paywall call the same shared website login; official reader
+      common store uses user/info/v2, identity id, name and isVip. hasSerialPermission is not used
+      to grant reader rights.
+    checkRules:
+      - code -1 and HTTP authentication rejection => authenticated:false
+      - code 0 requires a nonempty identity string; SessionStatus includes only authenticated and
+        optional displayName
+      - empty/HTML verification responses and other error codes remain explicit errors
+    permissions:
+      - Login alone does not clear isChapterLock. Current account isVip must be true.
+      - For membership-gated content, the same cookie-bound SSR page must also report common.isVip
+        === true. A member check combined with anonymous SSR preview is refused.
+      - needPay > 0 and explicit pay_tag remain access_denied even for members.
+      - Catalog membership gates become unknown after isVip is confirmed; chapter content still
+        performs a fresh rights check.
+      - Rights are not persisted in module globals, locators, state or cache. No token/Cookie input
+        UI is added.
+    limits:
+      - Keyword search still requires website-generated msToken/a_bogus; login does not claim to fix
+        it.
+      - Unsigned /api/reader/full returned HTTP200 empty body in the current anonymous probe. Source
+        retains the verified SSR content path.
+      - If authenticated SSR remains a preview or does not confirm common.isVip, source refuses it.
+        Entitled full reading then remains blocked pending a supported signed API request path or a
+        verified server-authorized SSR contract.
+      - Real account login, natural expiry, real member paragraphs, native App login UI and real
+        devices were not executed.
+    keywordSearch: blocked-dynamic-signature
+    tests:
+      anonymousNativeCheck: passed-expected-unauthenticated-rejection
+      nativeCookieInjection:
+        status: passed
+        type: 隔离原生会话Cookie注入，不是用户账号实测。
+      isolated:
+        status: passed
+        count: 28
+        realAccountTested: false
+      publicNativeRegression:
+        - name: filters
+          operation: filters
+          status: passed
+          capabilityStatus: passed
+          diagnostic: null
+        - name: catalog1
+          operation: catalog
+          status: passed
+          capabilityStatus: passed
+          items: 18
+          chapters: 0
+          diagnostic: null
+        - name: catalog2
+          operation: catalog
+          status: passed
+          capabilityStatus: passed
+          items: 18
+          chapters: 0
+          diagnostic: null
+        - name: url-search
+          operation: search
+          status: passed
+          capabilityStatus: passed
+          items: 1
+          chapters: 0
+          diagnostic: null
+        - name: detail
+          operation: detail
+          status: passed
+          capabilityStatus: passed
+          diagnostic: null
+        - name: chapters
+          operation: chapters
+          status: passed
+          capabilityStatus: passed
+          items: 4446
+          chapters: 4445
+          diagnostic: null
+        - name: middle
+          operation: content
+          status: passed
+          capabilityStatus: passed
+          paragraphs: 158
+          paragraphsEqualPriorPublicCapture: true
+          diagnostic: null
+        - name: latest-public
+          operation: content
+          status: passed
+          capabilityStatus: passed
+          paragraphs: 147
+          paragraphsEqualPriorPublicCapture: true
+          diagnostic: null
+        - name: latest-locked
+          operation: content
+          status: passed
+          capabilityStatus: denied-as-expected
+          diagnostic:
+            code: access_denied
+            path: /content
+          expectation: Locked/truncated content must not return a successful document.
+        - name: keyword-search
+          operation: search
+          status: passed
+          capabilityStatus: blocked
+          diagnostic:
+            code: verification_required
+            path: /api/author/search/search_book/v1
+          expectation: Dynamic-signature failure remains explicit; this is not a successful keyword search.
+    coverFix:
+      initialFailure:
+        code: value_invalid
+        path: /network/url
+      cause: 真实详情响应将封面轮换到此前未声明的 p9-novel-sign.byteimg.com。
+      change: 仅补充这个已观察到的封面主机，不添加通配域名。
+      downloadAndDecode:
+        status: passed
+        httpStatus: 200
+        host: p9-novel-sign.byteimg.com
+        bytes: 23310
+        width: 225
+        height: 300
+        method: URLSession public GET, ImageIO decode, CGContext draw
+      finalDetailAndReading: passed
+  - id: zhuishushenqi
+    status: blocked-no-login-entry-added
+    changed: false
+    accountCredential: 官网将账号JSON保存在 _account Cookie；阅读API需从中取token并作为请求字段传递。
+    nativeBlocker: web Session schema has only kind/endpoint/loginURL/check and no credential extraction
+      field. Native v2 login passes browser cookies into the session; it does not extract $.token
+      from the _account Cookie into NoriV2SessionState.token. auth-request-v1 injects an existing
+      native token, not a JSON subfield from a Cookie. www cookies also do not automatically bind to
+      api endpoint.
+    requiredAppCapability: 在原生登录阶段从已授权的 _account Cookie JSON 提取 token 到原生凭据槽，再使用现有凭据绑定注入API请求；脚本不可读回或持久化凭据。
+    identityCheck: GET https://api.zhuishushenqi.com/user/info?token=<native credential>
+    anonymousProbe: Live /user/info and /user/account without token both returned HTTP200
+      {ok:false,code:TOKEN_INVALID}. No authenticated account test was performed.
+    paidReading: 还需独立适配并验证本人已购章节授权和完整正文，登录并不授予全部内容。
+    directory:
+      currentLimitBytes: 4194304
+      scope: 单次HTTP响应解压后读入量
+      range: 测试两个不同1MiB范围均HTTP200返回同一7105章完整目录，不支持本次Range请求。
+      pagination: 官网调用未带分页；page/limit、start/limit及view=chapters试探均返回全量。
+      alternativeEndpoint: 官网另一目录接口也返回全量7105章，5012282字节仍超过4MiB；Range同样被忽略。
+      hostChanged: false
+      record: validation/2026-11-28-zhuishu-directory-limit.yaml
+integratedPublicRegression:
+  status: passed-with-known-fanqie-keyword-block
+  artifact: dist/随阅.nori.json
+  results:
+    - site: weread
+      operation: catalog
+      status: passed
+      pageSizes:
+        - 20
+        - 20
+      uniqueIDs: 40
+    - site: weread
+      operation: search
+      case: keyword
+      status: passed
+      count: 40
+    - site: weread
+      operation: noResults
+      status: passed
+      count: 0
+      next: null
+    - site: weread
+      operation: detail
+      status: passed
+      id: "139417"
+    - site: weread
+      operation: chapters
+      status: passed
+      count: 121
+      uniqueIDs: 121
+      available: 13
+      locked: 108
+      next: null
+    - site: weread
+      operation: content
+      case: public
+      status: passed
+      id: "3"
+      paragraphs: 23
+      characters: 4697
+    - site: weread
+      operation: content
+      case: locked
+      status: expectedRejection
+      diagnostic:
+        code: access_denied
+        path: /chapter/access
+    - site: fanqie
+      operation: catalog
+      status: passed
+      pageSizes:
+        - 18
+        - 18
+      uniqueIDs: 36
+    - site: fanqie
+      operation: search
+      case: bookURL
+      status: passed
+      count: 1
+    - site: fanqie
+      operation: search
+      case: keyword
+      status: blocked
+      diagnostic:
+        code: verification_required
+        path: /api/author/search/search_book/v1
+    - site: fanqie
+      operation: detail
+      status: passed
+      id: "6883748331202284558"
+    - site: fanqie
+      operation: chapters
+      status: passed
+      count: 4445
+      uniqueIDs: 4445
+      available: 10
+      locked: 4435
+      next: null
+    - site: fanqie
+      operation: content
+      case: public
+      status: passed
+      id: "6883749008234250760"
+      paragraphs: 100
+      characters: 3160
+    - site: fanqie
+      operation: content
+      case: locked
+      status: expectedRejection
+      diagnostic:
+        code: access_denied
+        path: /content
+sourceHashes:
+  Nori-Source/weread.js: 752240b2b454e675b3dec035063c1789f05670f3f6ca4c18e1fad4a24487f28d
+  Nori-Source/weread-content.js: 25f9c3b9597a812edd11772d3a40329fa70b54c8bebec068dd18b9691be0b59c
+  Nori-Source/weread.yaml: fe1308fbb6abbae38eb9c51265a9763ec72f989316b0e6ab31e12f8c374e71c3
+  Nori-Source/fanqie.js: fafe814a3b9cfce61730da8d3af8ab09f455056f1d5596c4f11ad486f4672d26
+  Nori-Source/fanqie-auth.js: bfd70432b8be3f661eadd953f160a618063c44009a00bf297d6ceb154730a28f
+  Nori-Source/fanqie.yaml: f22f5022dc1b195db88819a98129e3d36c370e0afb0c7786505839add3e4ec17
+limitations:
+  - 微信读书与番茄已加入可选登录的作者配置、账号检查和阅读会话绑定；真实扫码/短信、正向身份、已购/会员全文、App界面和设备仍未执行。
+  - 登录不会自动解决番茄msToken/a_bogus搜索签名，也不保证网页端提供完整章节。
+  - 追书账号凭据承接及单次目录字节限制是两个独立宿主问题；本轮均未修改App。
+  - 原有公开内容仍可匿名访问；未将登录本身当作全部书籍的阅读授权。

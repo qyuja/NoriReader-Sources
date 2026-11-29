@@ -1,0 +1,85 @@
+format: nori-source-validation
+schemaVersion: 1
+date: '2026-11-29'
+scope: 将本次小说站点按域名去重后加入主合集小说组，并交付作者项目和公开协议工具。
+collection:
+  path: nori-sources.nori.json
+  id: org.norireader.ziyong123
+  previousVersion: 1.1.1
+  version: 1.2.0
+  members: 65
+  sites: 85
+  groups:
+    小说:
+      members: 53
+      sites: 73
+    漫画:
+      members: 7
+      sites: 7
+    NSFW:
+      members: 5
+      sites: 5
+addition:
+  sourceID: org.norireader.source.sonovel
+  sourceVersion: 1.0.12
+  input: dist/随阅.nori.json
+  inputSites: 23
+  addedSites: 21
+  memberGroup: 小说
+  memberCountAdded: 1
+  siteIDsRetained: true
+  sourceIDRetained: true
+  modules: 33
+  moduleCodeChanged: false
+  removedUnreferencedModules:
+  - dongtanxs.js
+  - ibiqugu.js
+  skippedDuplicates:
+  - site: dongtanxs
+    name: 东滩小说
+    host: dongtanxs.com
+    retainedMemberID: org.norireader.ziyong123.6a83d8c89a79b44379d5
+  - site: ibiqugu
+    name: 香书小说
+    host: ibiqugu.net
+    retainedMemberID: org.norireader.ziyong123.7cc40a27ac74fa2a570b
+preservation:
+  originalMembers: 64
+  originalMemberDefinitions: unchanged
+  originalNativeFingerprints: unchanged; 64 checked with native imports before and after
+  collectionIDAndName: unchanged
+  groupsAndOriginalOrder: unchanged
+  standalone23SitePackage: unchanged
+  newWeReadQRURL: retained
+  fanqieGroupAndDirectoryFixes: retained
+  zhuishuLogin: retained
+verification:
+  collectionSchema: passed
+  perMemberStaticValidation:
+    status: passed
+    members: 65
+  sourceAuthorAndDistributionEquality: passed
+  mergeReproducible: passed
+  nativeImport:
+    status: passed
+    tool: SourceProbe --inspect-source
+    members: 65
+    sites: 85
+    skipped: 0
+  repositoryChecks: passed; 112 documentation links, 5 examples, 4 author projects and 65 collection members
+  offlineInitPackValidate: passed
+  publicPayloadReview: passed; no private keys, access keys or local filesystem paths in the added source payload
+  diffCheck: passed
+  allSitesLiveReadingRetest: not-run
+  realWeChatScan: not-run
+  realAccountPersistence: not-run
+  paidOrMemberReading: not-run
+  physicalDevice: not-run
+  appGUICollectionMigration: not-run
+delivery:
+  repository: qyuja/NoriReader-Sources
+  branch: main
+  publication: user-authorized
+  update: 对原主合集使用从URL更新或从文件更新；已独立安装的So Novel成员先迁入，再更新主合集应用去重版本。
+  accountOrHistoryMergeBySiteName: false
+  appRepositoryIncluded: false

@@ -1,0 +1,114 @@
+format: nori-source-validation
+schemaVersion: 1
+date: '2026-11-28'
+packageID: org.norireader.source.sonovel
+version: 1.0.8
+scope: 修正微信读书登录入口及App登录窗口的浏览器标识；番茄故障尚未复现，未修改番茄程序。
+artifact:
+  path: dist/随阅.nori.json
+  bytes: 280987
+  sha256: 19d86797439bc37bd8709d37527939174c1b5045acabab244dcffbdddd308b31
+  report: dist/随阅.nori.report.json
+preservation:
+  sourceAndSiteIDs: unchanged
+  siteOrder: unchanged
+  sites: 23
+  changedSites:
+  - weread
+  change: 仅member.loginURL改为官网书架页
+  unchangedSiteConfigurations: 22
+  modules: 34
+  allModuleBytesUnchanged: true
+  stablePublishedCollectionChanged: false
+  pushed: false
+weread:
+  status: login-page-fixed-real-account-unverified
+  rootCause: 原生网页登录未沿用绑定endpoint声明的User-Agent，手机会进入官网移动页面；此前入口指向首页。
+  sourceChange:
+    standaloneVersion: 1.1.1
+    session: member
+    loginURL: https://weread.qq.com/web/shelf
+    loginKind: web
+    accountIdentityChanged: false
+  appChange: iOS和Mac的命名会话登录窗口沿用绑定端点的User-Agent；字段缺省时保持系统默认。没有把Cookie或其他请求头复制进页面。
+  deploymentRequirement: 需要同时使用包含此修复的App和更新后的源。普通重复添加可能保留已安装版本，应使用从文件更新。
+  officialLogin: 微信扫码；本次观察的官方页面没有账号密码表单。
+  nativeWebKit:
+    status: passed
+    platform: macOS
+    dataStore: nonPersistent
+    viewportWidth: 393
+    requestedUserAgent: 书源web端点声明的桌面User-Agent
+    officialQRCodeImageLoaded: true
+    visualInspection: 实际快照可见完整二维码及微信扫一扫登录提示；快照仅保留在忽略的本地证据目录，不进入发布包。
+    realScan: not-run
+    accountSaved: not-run
+  publicRegression:
+    status: passed
+    executedPackageVersion: 1.0.7
+    allExecutedModulesEqualToFinalPackage: true
+    bookID: '139417'
+    title: 三国演义
+    searchItems: 40
+    directoryChapters: 121
+    availableChapters: 13
+    contentChapterID: '3'
+    contentBlocks: 26
+  realAccount: not-run
+  ownedOrMemberReading: not-run
+  physicalDevice: not-run
+fanqie:
+  status: not-reproduced
+  rootCauseConfirmed: false
+  userFailureFixed: false
+  productionCodeChanged: false
+  sourceConfigurationChanged: false
+  record: Nori-Source/validation/2026-11-28-fanqie-load-diagnosis.yaml
+  publicReadingGateway: passed
+  syntheticAuthenticatedState: passed
+  savedInstallationReuseAndReopen: passed
+  realAccount: not-run
+  installedUserPackageInspected: false
+  nextEvidence: 用户失败书名或作品链接，以及页面错误文字、错误码或path；再核对实际安装包版本。
+verification:
+  pack: passed
+  validate: passed
+  staticDiagnostics:
+    errors: 0
+    warnings: 0
+  standaloneWereadPackAndValidate: passed
+  nativeImport:
+    status: passed
+    tool: SourceProbe --inspect-source
+    sites: 23
+    skipped: 0
+    appGUIImport: not-run
+  coreTests:
+    status: passed
+    testFunctions: 5
+    userAgentHeaderCases:
+    - User-Agent
+    - user-agent
+    - absent
+    legacyBrowserRequestDecode: passed
+    namedSessionAndCredentialIsolation: passed
+  iOSBuild: passed
+  macOSBuild: passed
+  iOSWebKitTest:
+    status: passed
+    test: SourceInstallationTests.testWebLoginUsesRequestedUserAgent
+    tests: 1
+    browserCases:
+    - system-default
+    - source-desktop-user-agent
+    ordinarySimulator: iPhone 16 Pro / iOS 18.2
+  offlineInitPackValidate: passed
+  repositoryChecks: passed
+  diffCheck: passed
+  selectors: not-run
+  behavior: not-run
+limitations:
+- 真实微信扫码、成功账号保存和会员阅读未执行。
+- 番茄公开样本和合成登录状态通过不等于用户实际账号路径已修复。
+- App界面导入、实体设备以及其余站点的本轮实读未执行。
+- 所有改动均为本地交付，未发布。

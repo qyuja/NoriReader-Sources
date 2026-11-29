@@ -1,0 +1,119 @@
+format: nori-source-validation
+schemaVersion: 1
+date: '2026-11-29'
+packageID: org.norireader.source.sonovel
+version: 1.0.12
+scope: 修正微信读书账号入口只显示搜索页的问题，按用户选择直接显示官方微信授权二维码。
+userReport: 只有搜索页
+reproduction:
+  status: reproduced
+  previousVersion: 1.0.11
+  previousLoginURL: https://weread.qq.com/web/shelf
+  platform: iPhone 16 Pro / iOS 18.2
+  sourceImport: 完整书源经App原生导入，使用临时包标识隔离已有账号，其余站点、程序及会话配置沿用发布包。
+  nativeEntry: NoriSourceLoginViewController的微信读书账号行
+  desktopMode: MacIntel
+  currentURLResult: 搜索页，DOM有登录按钮，但没有授权iframe或二维码。
+  extraWebsiteInteraction: false
+  previousVerificationGap: 上轮临时探针额外激活了官网的登录按钮，因此没有验收从书源账号入口直接显示二维码。
+  rejectedAlternatives:
+  - url: https://weread.qq.com/?login=1
+    result: 当前官网首页展示搜索及书籍列表，没有自动打开登录窗。
+  - url: https://weread.qq.com/web/shelf#login
+    result: 可打开授权窗，但官网固定启用fast_login=1，检测到桌面微信时优先显示快捷登录头像卡片，二维码隐藏。
+  - url: https://weread.qq.com/web/shelf?fast_login=0#login
+    result: 书架网页没有把查询参数传入授权组件，仍显示快捷登录卡片。
+fix:
+  layer: 书源会话的loginURL
+  standaloneVersion: 1.1.2
+  authorizationURL: https://open.weixin.qq.com/connect/qrconnect
+  parameters:
+    appid: wxd80042f4d6cfc9a6
+    scope: snsapi_login
+    redirect_uri: https://weread.qq.com/web/shelf#login
+    state: ''
+    login_type: jssdk
+    self_redirect: 'false'
+    fast_login: '0'
+  provenance: 沿用微信读书官网公开WxLogin配置中的AppID、授权范围与官网回调，仅以微信授权页支持的参数关闭快捷登录展示。
+  callbackOwner: 微信读书官网
+  nativeWeChatSDKAdded: false
+  externalSchemeLoginAdded: false
+  sourceProgramChanged: false
+  appProductionCodeChanged: false
+  newAppBuildRequiredForThisFix: false
+verification:
+  aggregatePack: passed
+  aggregateValidate: passed
+  standalonePack: passed
+  standaloneValidate: passed
+  staticDiagnostics:
+    errors: 0
+    warnings: 0
+  finalNativeSourceEntry:
+    status: passed
+    test: SourceInstallationTests.testWeReadQRDirectEntryVariants
+    passedTestExecutions: 1
+    failed: 0
+    skipped: 0
+    freshOpenCount: 2
+    packageVersion: 1.0.12
+    executedSitesAndModulesEqualToFinal: true
+    qrImageComplete: true
+    qrImageNonzeroSize: true
+    qrImageAndAncestorsVisible: true
+    websiteControlsActivated: false
+    screenshotVisuallyReviewed: true
+    visiblePrompt: 使用微信扫一扫登录“微信读书”
+    accountCredentialsReadOrSubmitted: false
+  defaultMobileCompatibility:
+    status: passed
+    passedTestExecutions: 1
+    failed: 0
+    skipped: 0
+    changedFixtureField: 仅移除web端点的User-Agent，以复现浏览器没有传递桌面标识的情况。
+    navigatorPlatform: iPhone
+    qrVisible: true
+    nativeAccountEntry: true
+    websiteControlsActivated: false
+  appBuildAndLaunch: passed
+  temporaryProbeRemoved: true
+  appProductionAndProjectFilesRetained: true
+  nativeImport:
+    status: passed
+    tool: SourceProbe --inspect-source
+    sites: 23
+    skipped: 0
+  repositoryChecks: passed
+  offlineInitPackValidate: passed
+  diffCheck: passed in source and App repositories
+  realWeChatScan: not-run
+  realAccountPersistence: not-run
+  ownedOrMemberReading: not-run
+  physicalDevice: not-run
+  macOSRetest: not-run
+  readingRetest: not-run; 全部程序与权限检查保持逐字不变。
+artifact:
+  path: dist/随阅.nori.json
+  bytes: 284333
+  sha256: 4bd5a578929063744d9b1b439994e87d663e7c6104eb0a029d436922867be881
+preservation:
+  status: passed
+  sites: 23
+  unchangedModules: 35
+  otherSiteConfigurationsUnchanged: 22
+  sourceAndSiteIDs: unchanged
+  siteOrder: unchanged
+  sessionIDAndCheck: unchanged
+  changedFields:
+  - version
+  - description
+  - sites[weread].sessions.member.loginURL
+  previousFanqieGroupAndDirectoryFixesRetained: true
+  previousZhuishuLoginRetained: true
+  stablePublishedCollectionChanged: false
+  pushed: false
+delivery:
+  update: 在管理书源中对现有书源使用从文件更新，导入1.0.12后重新打开微信读书账号入口。
+  scope: 此次修复只更新书源，无需为此重新编译安装App。
+  limitation: 只验收到二维码自动显示，真实扫码确认和账号保存仍需用户实际操作验证。

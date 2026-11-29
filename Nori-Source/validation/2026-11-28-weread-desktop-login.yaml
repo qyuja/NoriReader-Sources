@@ -1,0 +1,79 @@
+format: nori-source-validation
+schemaVersion: 1
+date: '2026-11-28'
+packageID: org.norireader.source.sonovel
+version: 1.0.10
+scope: 按用户反馈补齐iPhone原生登录窗口的桌面内容模式，不修改书源程序或账号身份。
+reproduction:
+  platform: iPhone 16 Pro / iOS 18.2
+  browser: App内实际SourceLoginBrowserViewController与非持久WKWebView
+  loginURL: https://weread.qq.com/web/shelf
+  defaultRequest:
+    platform: iPhone
+    loginButtons: 0
+    pageText: 书城
+  desktopUserAgentOnly:
+    userAgent: 与当前书源web端点声明相同
+    platform: iPhone
+    loginButtonsInDOM: 1
+    renderedLoginQRCode: not-visible-in-captured-frame
+  failingRegression:
+    test: SourceInstallationTests.testWebLoginUsesRequestedUserAgent
+    status: failed-before-fix
+    cause: 已使用桌面User-Agent，但navigator.platform仍为iPhone，未请求完整桌面浏览行为。
+fix:
+  layer: iOS原生登录浏览器
+  behavior: 创建WKWebView之前，对声明Macintosh、Windows NT或X11桌面User-Agent的请求设置preferredContentMode为desktop。
+  userAgentPreserved: true
+  defaultWithoutDeclaredDesktopAgent: unchanged
+  websiteSpecificCodeAddedToApp: false
+  sourceProgramChanged: false
+  sourceSchemaChanged: false
+  sourceIDsChanged: false
+  sessionIDChanged: false
+  xcodeProjectUserChangesRetained: true
+verification:
+  appHostedTests:
+    status: passed
+    passed: 2
+    failed: 0
+    skipped: 0
+    cases:
+    - SourceInstallationTests.testWebLoginUsesRequestedUserAgent
+    - SourceInstallationTests.testWeReadDesktopSiteProbe
+    permanentRegression: 离线真实WebKit页面同时验证请求的User-Agent和桌面navigator.platform；保留系统默认标识用例。
+    liveProbe: 临时官网探针保留在App的artifacts中，执行后已从正式测试文件移除。
+  iOSBuild: passed as part of app-hosted tests
+  desktopMode:
+    status: passed
+    platform: MacIntel
+    userAgentMatchesSource: true
+  officialLoginPage:
+    status: passed
+    loginButtonAppeared: true
+    loginButtonOpened: true
+    iframeOrigin: https://open.weixin.qq.com
+    qrImageLoaded: true
+    qrImageCompleteAndNonempty: true
+    visiblePrompt: 使用微信扫一扫登录“微信读书”
+    screenshotVisuallyReviewed: true
+    appAccountSaved: not-run
+  appDiffCheck: passed
+  sourceRepositoryChecks: passed
+  sourceDiffCheck: passed
+  realWeChatScan: not-run
+  realAccountPersistence: not-run
+  ownedOrMemberReading: not-run
+  physicalDevice: not-run
+  macOSRetest: not-run
+artifact:
+  sourcePackage: dist/随阅.nori.json
+  bytes: 284103
+  sha256: 8db68a3a94c14ca59a1c78bc542e177d120e62de5853e4ce0924c8363fd51ef0
+  changed: false
+  sites: 23
+  modules: 35
+delivery:
+  required: 重新编译安装包含桌面模式修复的App；已经使用1.0.10书源的用户无需再次更新书源。
+  realAccountLogin: 未执行；本次只验收到官网扫码入口及二维码实际显示。
+  pushed: false

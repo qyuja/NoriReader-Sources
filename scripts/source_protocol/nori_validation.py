@@ -229,6 +229,22 @@ class SiteValidator:
         if base and (url.query or url.fragment):
             self.add(path, "端点 baseURL 不能包含 query 或 fragment")
 
+    def credential_bindings(self, bindings: list[dict], path: str, endpoint: str | None):
+        if bindings:
+            self.require("auth-request-v1", path)
+        for index, binding in enumerate(bindings):
+            if "cookie" not in binding:
+                continue
+            location = path + pointer([index])
+            self.require("auth-cookie-v1", location + "/cookie")
+            session = self.sessions.get(binding["session"])
+            if session is None:
+                self.add(location + "/session", "Cookie 凭据绑定引用不存在的会话")
+                continue
+            if endpoint is not None and session["endpoint"] != endpoint:
+                self.add(location + "/session", "Cookie 凭据只能用于其会话绑定的端点")
+            self.url(binding["cookie"]["url"], location + "/cookie/url", session["endpoint"])
+
     def headers(self, values: dict, path: str, endpoint: str):
         seen = set()
         forbidden = {"cookie", "authorization", "host"} | self.managed_headers.get(endpoint, set())
@@ -367,6 +383,7 @@ class SiteValidator:
         self.require("http-v1", path)
         endpoint = request["endpoint"]
         self.endpoint(endpoint, path + "/endpoint")
+        self.credential_bindings(request.get("credentialBindings", []), path + "/credentialBindings", endpoint)
         parameters = request.get("parameters", {})
         credentials = {field["id"] for field in self.sessions[authentication].get("fields", [])} if authentication else None
         if "session" in request:
@@ -528,6 +545,10 @@ class SiteValidator:
             session = self.sessions.get(values["session"])
             if session is None or isinstance(endpoint, str) and session["endpoint"] != endpoint:
                 self.add(field_path + "/session", "资源会话不存在或与资源端点不一致")
+        bindings = values.get("credentialBindings")
+        binding_schema = {"$defs": self.schema["$defs"], "$ref": "#/$defs/ResourceCredentialBindings"}
+        if Draft202012Validator(binding_schema, format_checker=FormatChecker()).is_valid(bindings):
+            self.credential_bindings(bindings, field_path + "/credentialBindings", endpoint if isinstance(endpoint, str) else None)
 
     def unique(self, items, path: str, key="id"):
         seen = set()
@@ -545,6 +566,7 @@ class SiteValidator:
             return
         self.endpoint(value["endpoint"], path + "/endpoint")
         self.url(value["url"], path + "/url", value["endpoint"])
+        self.credential_bindings(value.get("credentialBindings", []), path + "/credentialBindings", value["endpoint"])
         if "session" in value:
             session = self.sessions.get(value["session"])
             if session is None or session["endpoint"] != value["endpoint"]:
@@ -610,6 +632,8 @@ class SiteValidator:
             self.controls(value["fields"], path + "/fields")
 
     def validate(self) -> list[dict]:
+        if "auth-cookie-v1" in self.capabilities:
+            self.require("auth-request-v1", self.path + "/requires")
         self.controls(self.site.get("settings", []), self.path + "/settings")
         for name, controls in self.site.get("filters", {}).items():
             self.controls(controls, self.path + "/filters/" + name)

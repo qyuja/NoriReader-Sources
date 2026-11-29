@@ -1,0 +1,64 @@
+format: nori-source-validation
+schemaVersion: 1
+date: '2026-11-28'
+packageID: org.norireader.source.sonovel
+version: 1.0.11
+scope: 修正番茄在站源菜单落入其它分组的问题，仅更新展示分组元数据。
+cause:
+  site: fanqie
+  missingField: presentation.group
+  before: 未设置；presentation仅有账号入口标签。
+  appImport: NoriV2Package将presentation.group映射为站点group。
+  appMenu: CatalogViewController将group为空的站点归入其它。
+fix:
+  value: 小说
+  authorFiles:
+  - Nori-Source/source.yaml
+  - Nori-Source/fanqie.yaml
+  standaloneVersion: 1.1.2
+  appCodeChanged: false
+  collectionMemberGroupChanged: false
+  sourceOrSiteIDsChanged: false
+  sessionsChanged: false
+  readingLogicChanged: false
+verification:
+  aggregatePack: passed
+  aggregateValidate: passed
+  standalonePack: passed
+  standaloneValidate: passed
+  errors: 0
+  warnings: 0
+  packageComparison:
+    status: passed
+    previousVersion: 1.0.10
+    changedFields:
+    - version
+    - sites[fanqie].presentation.group
+    sites: 23
+    siteOrder: unchanged
+    otherSiteConfigurations: unchanged
+    allModulesUnchanged: 35
+    sourceID: unchanged
+    siteIDs: unchanged
+    accountDeclarations: unchanged
+  nativeImport:
+    status: passed
+    tool: SourceProbe --inspect-source
+    sites: 23
+    skipped: 0
+  repositoryChecks: passed
+  offlineInitPackValidate: passed
+  diffCheck: passed
+  appGUI: not-run
+  realAccount: not-run
+  liveReadingRetest: not-run
+  reasonForNoReadingRetest: 所有模块及请求、登录、权限配置逐字不变，仅展示分组元数据改变。
+artifact:
+  path: dist/随阅.nori.json
+  bytes: 284130
+  sha256: 0801de2b4ee2fd5984f904235f0ddcb43a09266d099dfddfe4c35e39a689850b
+delivery:
+  update: 对现有书源使用从文件更新，普通重复添加可能保留原版本。
+  newAppBuildRequiredForThisGroupFix: false
+  stablePublishedCollectionChanged: false
+  pushed: false

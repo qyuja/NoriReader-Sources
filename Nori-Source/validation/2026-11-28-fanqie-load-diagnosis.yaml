@@ -1,0 +1,148 @@
+# 首次排查快照；后续已按用户截图复现并修复，见 2026-11-28-fanqie-directory-fix.yaml。
+format: nori-source-validation
+schemaVersion: 1
+date: 2026-11-28
+scope: 番茄已登录但详情与正文失败的专项排查；仅公开内容和合成登录状态。
+source:
+  packageID: org.norireader.source.fanqie
+  version: 1.1.0
+  siteID: fanqie
+  editionID: online
+  productionModulesChanged: false
+  sourceConfigurationChanged: false
+localDistributionComparison:
+  path: dist/随阅.nori.json
+  packageID: org.norireader.source.sonovel
+  version: 1.0.7
+  fanqieSiteEqualToTestedStandalone: true
+  allEightFanqieModulesEqualToTestedStandalone: true
+  installedUserPackageInspected: false
+diagnosis:
+  status: not-reproduced
+  rootCauseConfirmed: false
+  userFailureFixed: false
+  conclusion: 当前作者源码通过公开原生SDK和ReadingGateway链路；不能把未复现的用户路径归因于番茄接口或登录。
+  websiteLoginBinding: App详情、目录和正文请求均不引用member；合成已登录状态未改变这一行为。
+  speculativeFallbackAdded: false
+  installedUserPackageInspected: false
+  nextEvidence: 由主agent核对实际安装包ID、版本、模块指纹及普通导入是否仍保留旧包，再按具体操作错误码和path继续定位。
+preservation:
+  existingUntrackedFiles: preserved
+  sourceAndSiteIDs: unchanged
+  READMEChanged: false
+  otherSourcesChanged: false
+  collectionManifestChanged: false
+  distChanged: false
+  appChanged: false
+  pushed: false
+verification:
+  staticPack: passed
+  standaloneValidate: passed
+  offlineInitPackValidate: passed
+  hostSupport: passed
+  staticDiagnostics: {errors: 0, warnings: 0}
+  nativeSDKVersion: 2.1.0
+  nativeTool: NoriSourceTool
+  offlineNativeFixtures:
+    status: passed
+    count: 8
+    actualQuickJSAndCrypto: true
+    network: disabled
+    cases:
+      - detail-anonymous
+      - detail-synthetic-authenticated
+      - known-paid-before-network
+      - server-paid
+      - cross-book-chapter
+      - empty-response
+      - anonymous-401
+      - rate-limit-preserved
+  publicNativeSDK:
+    status: passed
+    primaryBook: {id: "6883748331202284558", title: 惊鸿}
+    search: {items: 9, hasNext: true}
+    details:
+      - {bookID: "6883748331202284558", title: 惊鸿, chapterCount: 4446}
+      - {bookID: "7519408804547529790", title: 惊鸿, chapterCount: 9}
+      - {bookID: "7273405281160137787", title: 惊鸿, chapterCount: 1}
+    directory: {chapters: 4446, hasNext: false, uniqueAndOrdered: true}
+    chapters:
+      - {position: first, chapterID: "6883749008234250760", paragraphs: 100, characters: 3160}
+      - {position: middle, chapterID: "7302590014230102590", title: 第2224章 西王母, paragraphs: 73, characters: 2081}
+      - {position: latest, chapterID: "7713209244769600025", title: 第4446章 还给你们, paragraphs: 60, characters: 2156}
+    stateReuse: 详情、目录、首章、中间章和最新章使用同一工具状态目录；不是每次重新注册设备。
+  syntheticLoginReplay:
+    status: passed
+    realWebsiteLogin: false
+    realAccountOrCookie: false
+    authentication: 临时探针用固定合成凭据和本地检查建立authenticated=true，不访问真实登录接口。
+    modes:
+      - anonymous
+      - synthetic-authenticated
+    operationsPerMode:
+      - detail
+      - chapters
+      - content
+      - reopen-content
+    separateToolProcessPerOperation: true
+    nativeStateDirectoryReused: true
+    savedAnonymousInstallationPresentBeforeRead: true
+    registrationRequestsAfterDetail: 0
+    installationUnchangedAfterReopen: true
+    firstChapterParagraphs: 100
+    firstChapterCharacters: 3160
+    officialMetadataWordCountMatched: true
+    reopenedDocumentEqual: true
+    anonymousAndSyntheticParagraphsEqual: true
+    requestsBoundToMember: 0
+  readingGateway:
+    status: passed
+    tool: SourceProbe --gateway-read
+    operations: 搜索→详情→完整目录→正文→新建Gateway并复用同一临时书库重开正文。
+    searchItems: 9
+    chapters: 4446
+    paragraphs: 100
+    images: 0
+    freshGatewayParagraphs: 100
+    authenticatedAppPersistenceCallbackCovered: false
+  repositoryChecks: passed
+  diffCheck: passed
+  appGUI: not-run
+  realAccount: not-run
+  paidReading: not-run
+  physicalDevices: not-run
+gatewayInputOutputReview:
+  access: read-only
+  confirmedBehavior:
+    - 搜索Book经NoriV2Adapter保留原始book及packageID/siteID/schemaVersion；详情将item.book传给源。
+    - 目录使用详情返回的Book和Edition；正文使用章节SourceItemContext内完整Book/Edition/Chapter，不只传章节URL。
+    - 缺失或不匹配的Book上下文会在请求前返回value_invalid和/book/sourceItem。
+    - 缺失章节上下文会在请求前返回value_invalid和/chapter/sourceItem；loginRequired或isLocked也可能在源执行前拒绝。
+    - 当前番茄目录返回access.state=unknown，新链路没有被上述锁定判断拦截。
+    - Gateway原生读取章节结果时保留blocks和正文段落；本次完整链路没有发现字段丢失。
+    - 已登录Gateway在源操作成功后还要调用账号持久化回调；NoriSourceTool和无App回调的SourceProbe不能证明这一步成功。
+    - cachedNovel存在不含源指纹和账号scope的旧缓存键兼容读取；本次没有检查用户缓存，不能认定用户命中该分支。
+  rootCauseInTheseBranchesConfirmed: false
+tooling:
+  incident: 排查期间共享构建目录里的NoriSourceTool变为未签名，启动即exit137；capabilities也无法执行。
+  resolution: 仅复制工具及资源到本次临时目录并为副本adhoc签名；未签名或改写App目录内的工具。
+  sourceFailure: false
+delivery:
+  script: Nori-Source/validation/verify-fanqie.py
+  record: Nori-Source/validation/2026-11-28-fanqie-load-diagnosis.yaml
+  packaging: 只在临时目录打包番茄单源供测试；主agent统一处理source.yaml、dist和最终交付。
+reproduction:
+  prerequisites: uv和一个已经构建且可启动的NoriSourceTool；无需真实账号。
+  offline: python3 Nori-Source/validation/verify-fanqie.py --tool ../NoriReader/.build/out/Products/Debug/NoriSourceTool
+  publicAndReuse: python3 Nori-Source/validation/verify-fanqie.py --tool ../NoriReader/.build/out/Products/Debug/NoriSourceTool --live
+  specificPublicSample: 可附加--book-id数字ID和--chapter-id数字ID；脚本只读该本详情、完整目录和该章，并在同一安装下重开。
+  output: 自动创建独立证据目录，输出summary.json位置；不读取用户App目录、Cookie或账号。--output只接受尚不存在的目录。
+limitations:
+  - 用户故障没有具体作品、错误码或安装包指纹证据，不能宣称已找到或修复根因。
+  - 合成已登录只证明源对authenticated状态的处理，不代表真实账号或App账号持久化已验收。
+  - 最新章与目录数量是本次执行时的公开样本，不代表全站、付费作品或后续更新。
+followUp:
+  status: reproduced-and-fixed
+  bookID: "7678746037451770905"
+  record: Nori-Source/validation/2026-11-28-fanqie-directory-fix.yaml
+  note: 后续截图作品返回完整章节列表但catalog_data为null，首次使用的其他作品没有覆盖此返回结构；原验证结果仅作为历史快照保留。

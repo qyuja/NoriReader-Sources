@@ -1,0 +1,164 @@
+format: nori-source-validation
+schemaVersion: 1
+date: '2026-11-28'
+packageID: org.norireader.source.sonovel
+version: 1.0.10
+scope: 为追书神器接入可选官网手机号验证码登录、原生Cookie凭据转换和服务端账号检查。
+standaloneVersion: 1.1.0
+websiteInvestigation:
+  status: passed
+  loginURL: https://www.zhuishushenqi.com/?login=true
+  method: 官网手机号验证码表单
+  phoneField: J_c_login_input_phone
+  codeField: J_c_login_input_code
+  loginAPI: https://api.zhuishushenqi.com/user/login
+  accountAPI: https://api.zhuishushenqi.com/user/info
+  credentialStorage: 官网JS将登录结果写入URL编码JSON格式的_account Cookie。
+  smsSent: false
+  realCredentialsUsed: false
+  captchaSolved: false
+  thirdPartySSO: not-run
+implementation:
+  appSDK: 2.2.0
+  newCapability: auth-cookie-v1
+  dependency: auth-request-v1
+  credentials: 原生层按命名会话和允许的Cookie URL提取_account.token，在网络边界注入账号API查询参数；不向普通JS、state或cache提供读取接口。
+  serverCheck: 仅ok为true且user._id为非空字符串时认证；存在Cookie、HTTP200或可打开设置页均不代表账号有效。
+  signedInRequests: 官网搜索、列表、分类和分段目录使用member会话；匿名请求仍可独立执行。
+  publicReading: 手机端详情与公开正文保持原通道，仍检查实际章节身份和权限。
+  accountIdentity: 沿用原生会话与Keychain账号隔离，不改变源ID、站点ID或session ID。
+  cookieScopeFix: 原生Cookie容器保留允许主机的合法父域Cookie；读取URL和实际请求仍受端点精确主机白名单约束。
+  nativeCookieExtractionFailure: 请求失败，不回退到其他令牌槽。
+  paidContentDecryptionAdded: false
+verification:
+  staticPack:
+    status: passed
+    errors: 0
+    warnings: 0
+  validate: passed
+  repositoryChecks:
+    status: passed
+    localDocumentationLinks: 110
+    examples: 5
+    authorProjects: 3
+  offlineInitPackValidate: passed
+  diffCheck: passed in both source and App repositories
+  nativeCore:
+    status: passed
+    command: swift test --filter noriV2
+    testFunctions: 31
+    scope:
+    - 普通Cookie与URL编码JSON字段原生提取
+    - 合法父域Cookie及同名不同域Cookie选择
+    - 旧token binding不声明新能力时保持兼容
+    - 缺失、过期、无效JSON和缺失字段即使有旧token也不回退
+    - 未允许的Cookie域与未声明能力拒绝
+    - 资源凭据只在原生加载时解析，源可见URL去除凭据参数
+    - 服务端有效身份、拒绝身份与空身份的登录状态处理
+    - auth-cookie-v1必须声明auth-request-v1
+  sourceOfflineNativeFixtures:
+    status: passed
+    count: 13
+    cases:
+    - valid-server-identity
+    - invalid-server-identity
+    - missing-native-cookie
+    - http200-missing-identity
+    - http200-empty-identity
+    - rate-limit-preserved
+    - network-error-preserved
+    - verification-page-rejected
+    - anonymous-web-search
+    - anonymous-web-directory
+    - authenticated-web-search
+    - authenticated-web-directory
+    - login-does-not-unlock-paid-chapters
+    realQuickJSAndDOM: true
+    realAccount: false
+  anonymousAccountCheck:
+    status: passed
+    nativeCookieMissingRejected: true
+    liveAPIWithoutTokenRejected: true
+    websiteHTTPStatus: 200
+    websiteCode: TOKEN_INVALID
+  nativeLoginPage:
+    status: passed
+    platform: macOS WKWebView
+    windowWidthPoints: 393
+    actualSourceUserAgent: true
+    phoneVisible: true
+    codeVisible: true
+    phoneCanFocus: true
+    filledPhoneNumber: false
+    smsSent: false
+    appAccountSave: not-run
+    iOSKeyboardInteraction: not-run
+  builds:
+    iOSSimulator: passed
+    simulator: iPhone 16 Pro / iOS 18.2
+    macOS: passed
+    mode: compile-only
+  publicReading:
+    status: passed
+    bookID: 592eb7c8a727e8af33a2b244
+    title: 我们的盗墓传奇
+    searchItems: 1
+    chapters: 59
+    chapterID: 5ac34b692f1e737b9d65d9b7
+    order: 5
+    paragraphs: 53
+    characters: 3183
+    account: anonymous
+    runtime: NoriSourceTool
+    allChaptersRead: false
+  nativeImport:
+    status: passed
+    tool: SourceProbe --inspect-source
+    sites: 23
+    skipped: 0
+    appGUI: not-run
+  readingGateway:
+    status: passed
+    packageVersion: 1.0.10
+    account: anonymous
+    searchItems: 1
+    chapters: 59
+    firstReadableChapterParagraphs: 1
+    freshGatewayParagraphs: 1
+    images: 0
+    scope: 最终完整包经搜索、详情和目录、首个可读章节及新Gateway复用同一书库重开。
+  realSMSLogin: not-run
+  realAccountPersistence: not-run
+  paidChapters: not-run
+  physicalDevice: not-run
+  appGUIReading: not-run
+  otherSitesLiveRevalidation: not-run
+artifact:
+  path: dist/随阅.nori.json
+  report: dist/随阅.nori.report.json
+  bytes: 284103
+  sha256: 8db68a3a94c14ca59a1c78bc542e177d120e62de5853e4ce0924c8363fd51ef0
+preservation:
+  status: passed
+  sourceAndSiteIDs: unchanged
+  siteOrder: unchanged
+  sites: 23
+  changedSite: zhuishushenqi
+  changedModules:
+  - zhuishushenqi.js
+  addedModules:
+  - zhuishushenqi-auth.js
+  unchangedModules: 33
+  moduleCount: 35
+  priorWechatAndFanqieFixesRetained: true
+  stablePublishedCollectionChanged: false
+  appProjectUserSettingsRetained: true
+  pushed: false
+delivery:
+  required: 更新支持auth-cookie-v1的配套App，再对原书源使用从文件更新。
+  action: 在追书神器账号入口选择手机号验证码登录，在官网完成验证，再由App检查账号身份。
+  scope: 本地作者文件、自包含书源包及配套App修改，未发布。
+limitations:
+- 真实短信登录、官网验证码挑战及App内账号持久化未验收；输入框可用不等于完整登录成功。
+- 未接入已购正文解密，网页登录不改变付费或锁定章节的拒绝行为。
+- iOS只完成编译与相关原生核心测试，未把macOS网页验证写为iOS触控或实体设备验收。

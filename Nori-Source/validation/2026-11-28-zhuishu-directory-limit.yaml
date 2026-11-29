@@ -1,0 +1,96 @@
+# 只读调查记录，不是书源入口。
+format: nori-source-investigation
+schemaVersion: 1
+date: 2026-11-28
+siteID: zhuishushenqi
+scope: 目录单次响应限制与分段可行性；只读公开请求，无账号。
+host:
+  maxResponseBytes: 4194304
+  scope: 单次响应，URLSession自动解压后逐字节读入时计数；不是整本书或累计流量。
+  enforcement: 原生层读取超过上限即中断，JS拿不到完整响应；源policy与宿主上限取较小值，单改YAML不能突破宿主。
+sample:
+  bookID: 56fdfeba93abbf1f4738fcd4
+  title: 女总裁的全能兵王
+  endpoint: https://api.zhuishushenqi.com/mweb/books/toc/56fdfeba93abbf1f4738fcd4?platform=h5
+  chapters: 7105
+  responseBytes: 5673847
+range:
+  status: unsupported-on-tested-endpoint
+  requestedRanges:
+    - bytes=0-1048575
+    - bytes=1048576-2097151
+  results:
+    - name: range-first
+      status: 200
+      receivedBodyBytes: 5673847
+      responseHeaders:
+        content-type: application/json; charset=utf-8
+        content-length: "5673847"
+        last-modified: Fri, 27 Nov 2026 12:03:58 GMT
+        etag: W/"569377-wpJRMr+8XU3adB/+HCFSsQfte2s"
+      returnedChapters: 7105
+      sha256: 250011490115f1c43acaaa477d51b2dc35bbc469db7bae47895c998015dbf734
+    - name: range-second
+      status: 200
+      receivedBodyBytes: 5673847
+      responseHeaders:
+        content-type: application/json; charset=utf-8
+        content-length: "5673847"
+        last-modified: Fri, 27 Nov 2026 12:03:58 GMT
+        etag: W/"569377-wpJRMr+8XU3adB/+HCFSsQfte2s"
+      returnedChapters: 7105
+      sha256: 250011490115f1c43acaaa477d51b2dc35bbc469db7bae47895c998015dbf734
+    - name: range-compressed
+      status: 200
+      receivedBodyBytes: 5673847
+      responseHeaders:
+        content-type: application/json; charset=utf-8
+        last-modified: Fri, 27 Nov 2026 12:03:58 GMT
+        etag: W/"569377-u3D25xF+TFvUdvCCQ93t3LV1UZc"
+        content-encoding: gzip
+      returnedChapters: 7105
+      sha256: 93a7954a3e35f69d00fe4693a235982bc84c0e2d10e5cca8a9cbd7ed7be87985
+  conclusion: identity和gzip请求均返回HTTP200完整目录，没有206或Content-Range，不能按字节范围分批取得。
+pagination:
+  officialCall: getBookChapterList(bookId) -> GET /mweb/books/toc/{bookId}?platform=h5，未传分页参数。
+  parameterProbes:
+    - name: pagination-page
+      url: https://api.zhuishushenqi.com/mweb/books/toc/56fdfeba93abbf1f4738fcd4?platform=h5&page=1&limit=100
+      status: 200
+      bytes: 5673847
+      count: 7105
+      firstID: 57d33451d15e29283aa843be
+      lastID: 6b0971ae83d7a40fe10f329f
+      sha256: 93a7954a3e35f69d00fe4693a235982bc84c0e2d10e5cca8a9cbd7ed7be87985
+    - name: pagination-offset
+      url: https://api.zhuishushenqi.com/mweb/books/toc/56fdfeba93abbf1f4738fcd4?platform=h5&start=100&limit=100
+      status: 200
+      bytes: 5673847
+      count: 7105
+      firstID: 57d33451d15e29283aa843be
+      lastID: 6b0971ae83d7a40fe10f329f
+      sha256: 93a7954a3e35f69d00fe4693a235982bc84c0e2d10e5cca8a9cbd7ed7be87985
+    - name: pagination-view
+      url: https://api.zhuishushenqi.com/mweb/books/toc/56fdfeba93abbf1f4738fcd4?platform=h5&view=chapters
+      status: 200
+      bytes: 5673847
+      count: 7105
+      firstID: 57d33451d15e29283aa843be
+      lastID: 6b0971ae83d7a40fe10f329f
+      sha256: 93a7954a3e35f69d00fe4693a235982bc84c0e2d10e5cca8a9cbd7ed7be87985
+  conclusion: page/limit、start/limit和view=chapters均返回相同7105章，没有发现可用分页；这些只是参数试探，不是官方文档声明。
+implementation:
+  changed: false
+  appChanged: false
+  decision: 不增加会重复下载全量的假分页；保持目录完整或明确失败。
+  possibleNextStep: 按需调整App原生响应上限并验证大目录解析内存，或找到实际可用的轻量/分页目录接口。
+accountRelation: 登录与单次响应字节限制是两件独立的事，登录不会解除随阅4MiB限制。
+alternativeEndpoint:
+  url: https://bookapi01.zhuishushenqi.com/dtoc/crypto/56fdfeba93abbf1f4738fcd4/57d3345089a23b005b2f5dc8?view=chapters&channel=mweb&platform=h5&token=
+  status: 200
+  bytes: 5012282
+  headers: {}
+  chapters: 7105
+  first: 57d33451d15e29283aa843be
+  last: 6b0971ae83d7a40fe10f329f
+  conclusion: 官网当前使用的另一目录接口可匿名返回同样7105章，但仍有5012282字节；Range仍返回HTTP200全量，不能分段。未加入正式源。

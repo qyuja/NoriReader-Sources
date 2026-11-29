@@ -6,3 +6,5 @@ artifacts/
 .env
 .env.*
 *.private.*
+.impeccable/
+dist/*.report.json

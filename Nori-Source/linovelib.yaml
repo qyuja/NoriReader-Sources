@@ -1,0 +1,99 @@
+# yaml-language-server: $schema=../docs/nori-source/authoring.schema.json
+# 公开访问：网站验证或 HTTP 403 不等于账号登录。
+# 版本 1.0.1；需重新打包后更新 App 内已有书源。
+# 打包与逐站验证记录见 validation/2026-11-27.yaml。
+format: nori-source
+schemaVersion: 2
+id: org.norireader.source.sonovel.linovelib
+name: 哔哩轻小说
+version: 1.0.1
+author: so-novel 规则迁移
+description:
+  公开访问源；无需账号登录。2026-11-27原生首页72本保留作者/封面等元数据，18个导航选项、详情及212个去重章节通过；首/中/最新公开正文与独立curl逐字一致。真实电击文库分类curl为CF403，原生access_denied；POST
+  /S6/图片验证码明确返回verification_required，公开验证不是账号登录。插图data-src恢复20张真实图片并核对原生顺序，首/中/尾3张curl下载及ImageIO解码绘制通过；App原生资源下载、界面和设备未验证。仅合并同章_N续页，不把下一章并入。
+requires:
+  - core-v2
+modules:
+  linovelib.js:
+    file: linovelib.js
+  common.js:
+    file: common.js
+sites:
+  - id: linovelib
+    name: 哔哩轻小说
+    kinds:
+      - novel
+    homepage: https://www.linovelib.com/
+    requires:
+      - script-v2
+      - http-v1
+      - html-v1
+      - css-v1
+      - url-v1
+      - content-v1
+      - state-v1
+      - task-v1
+      - codec-v1
+    network:
+      endpoints:
+        web:
+          baseURL: https://www.linovelib.com/
+          allowedHosts:
+            - www.linovelib.com
+            - linovelib.com
+            - img3.readpai.com
+          headers:
+            Referer: https://www.linovelib.com/
+            User-Agent:
+              Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)
+              Chrome/131.0.0.0 Safari/537.36
+            Accept-Language: zh-CN,zh;q=0.9,en;q=0.8
+            Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8
+        images:
+          baseURL: https://www.linovelib.com/
+          allowedHosts:
+            - www.linovelib.com
+            - linovelib.com
+            - img3.readpai.com
+          headers:
+            Referer: https://www.linovelib.com/
+            User-Agent:
+              Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)
+              Chrome/131.0.0.0 Safari/537.36
+            Accept-Language: zh-CN,zh;q=0.9,en;q=0.8
+            Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8
+      policy:
+        maxConcurrency: 1
+        minIntervalMs: 400
+        timeoutMs: 30000
+        maxRequests: 12
+        maxResponseBytes: 4194304
+        scriptTimeMs: 10000
+        maxMemoryBytes: 33554432
+    presentation:
+      group: 小说
+    operations:
+      search:
+        script:
+          module: linovelib.js
+          export: search
+      catalog:
+        script:
+          module: linovelib.js
+          export: catalog
+      filters:
+        script:
+          module: linovelib.js
+          export: filters
+      detail:
+        script:
+          module: linovelib.js
+          export: detail
+      chapters:
+        script:
+          module: linovelib.js
+          export: chapters
+      content:
+        script:
+          module: linovelib.js
+          export: content

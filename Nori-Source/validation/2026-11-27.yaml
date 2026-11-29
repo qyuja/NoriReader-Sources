@@ -1,0 +1,2284 @@
+# 验证记录，不是书源入口；打包入口为上一级 source.yaml。
+format: nori-source-validation
+schemaVersion: 1
+date: 2026-11-27
+packageID: org.norireader.source.sonovel
+version: 1.0.1
+scope: 31 个站逐项记录。通过仅指本次指定请求、模型和样本，不代表整站持续可用、全书完整或 App 界面验收。
+upstream:
+  project: so-novel
+  rules:
+    - main.json
+    - proxy-required.json
+    - rate-limit.json
+    - no-search.json
+    - cloudflare.json
+  java:
+    - src/main/java/com/pcdd/sonovel/parser/SearchParser.java
+    - src/main/java/com/pcdd/sonovel/parser/BookParser.java
+    - src/main/java/com/pcdd/sonovel/parser/TocParser.java
+    - src/main/java/com/pcdd/sonovel/parser/ChapterParser.java
+    - src/main/java/com/pcdd/sonovel/core/HtmlExtractor.java
+    - src/main/java/com/pcdd/sonovel/utils/SourceUtils.java
+    - src/main/java/com/pcdd/sonovel/utils/CrawlUtils.java
+    - src/main/java/com/pcdd/sonovel/utils/RandomUA.java
+corrections:
+  - 移除 14 个把公开验证伪装成账号登录的配置，所有 31 站均无账号登录声明。
+  - 发送完整浏览器 User-Agent、Accept-Language、Accept 和实际 Referer；不复制浏览器账号、Cookie 或测试凭据。
+  - 修复正常章节标题含“验证”、页面内有验证码登录框就被整页拦下的问题。
+  - 修复真实分页中首页链接被当作当前 select 选项，导致续页回到本页的问题。
+  - 按当前站点调整 GET/POST、搜索参数、目录起点、Base64、隐藏目录、封面 CDN 和防盗链 Referer。
+host:
+  file: NoriReader/shared/ReaderCore/NoriV2Host.swift
+  status: 通过
+  change: 匿名 HTTP 连接保留自身临时 Cookie；命名账号 Cookie 逻辑保持，连接结束后不保存游客 Cookie。
+  requiresAppRebuild: true
+  build: swift build --product NoriSourceTool --disable-sandbox 通过
+  tests:
+    command: swift test --filter noriV2 --disable-sandbox
+    status: 通过
+    reportedTests: 25
+    optionalSkipped: 1
+    note: 可选外部 JSONPath 语料检查因未设置语料路径跳过。
+  guestCookieRegression:
+    guestCookieWithinPublicOperation: passed
+    endpointIsolation: passed
+    newOperationIsolation: passed
+    cookieNotExposedToJS: passed
+    cookieHeaderOverrideStillRejected: passed
+    accountSessions: 0
+  realShuhaigeSearch:
+    positive:
+      query: 神秘复苏
+      count: 20
+      next: https://www.shuhaige.net/search/299/2.html
+      status: 通过
+    noResults:
+      count: 0
+      next: null
+      status: 通过
+    loginRequired: false
+validation:
+  pythonPackAndChecks:
+    status: 通过
+    output: dist/随阅.nori.json
+    report: dist/随阅.nori.report.json
+    version: 1.0.1
+    sites: 31
+    bytes: 225615
+    sha256: b0af8931e00eb03b26b3771cebc13b507079acec874cff495ff959244928cd7b
+    checks:
+      authoring: passed
+      schema: passed
+      references: passed
+      javascript: passed
+      selectors: not-run
+      behavior: not-run
+      hostSupport: passed
+    packageValidation: valid
+    repositoryChecks: scripts/check_sources.py 通过
+    note: 正式打包和静态校验通过；selectors、behavior 未执行，不改变逐站实读结果。
+  appUIAndDevices: 未执行
+  staticSchemaAndModuleChecks: 通过
+  websiteCoverage: 部分通过，其余具体请求受阻或失败，逐站记录。
+  categoryMethod: NoriSourceTool 每次新建运行时，分类测试临时预填本次真实 filters 输出；这只初始化控件定义，实际请求真实分类地址与分页，不能替代 App 界面测试。
+summary:
+  sites: 31
+  declaredAccountSessions: 0
+  catalogPassed: 18
+  catalogBlocked: 13
+sites:
+  - id: 0xs
+    name: 零点小说
+    homepage: https://www.0xs.net/
+    loginRequired: false
+    keywordSearch: 已实现，实际请求结果见 operations
+    notes: 2026-11-27 完整 Chrome UA、中文 Accept-Language 下，www/裸域首页及原 GET /search.html?kw=斗罗 均为 HTTP 502
+      Bad Gateway；浏览器同样返回502，NoriSourceTool 真实 catalog/search 报 network。没有账号登录依据，也不能据此禁用原搜索。保留
+      /la_1/<书号>.html 目录、#next 同章续页和单并发；保持正常 TLS
+      校验。上游所述“访问太频繁了…请30秒过后刷新重试”仍由公共层识别为限流；真实分类、详情、目录与正文未验证。
+    operations:
+      catalog:
+        status: 受阻
+        layer: Nori 原生运行时
+        diagnostic:
+          code: network
+          path: /response
+      filters:
+        status: 未执行
+        layer: Nori 原生运行时
+        method: GET
+        reason: No native execution for this operation; read the associated HTTP/browser investigation.
+      search:
+        status: 受阻
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.0xs.net/search.html?kw=%E6%96%97%E7%BD%97
+        reason: '{"code":"network","path":"/response"}'
+        diagnostic:
+          code: network
+          path: /response
+      detail:
+        status: 未执行
+        layer: Nori 原生运行时
+        method: GET
+        reason: No native execution for this operation; read the associated HTTP/browser investigation.
+      chapters:
+        status: 未执行
+        layer: Nori 原生运行时
+        method: GET
+        reason: No native execution for this operation; read the associated HTTP/browser investigation.
+      content:
+        status: 未执行
+        layer: Nori 原生运行时
+        method: GET
+        reason: No native execution for this operation; read the associated HTTP/browser investigation.
+    changes:
+      - Retained original public GET search/TOC, same-chapter pagination, normal TLS verification
+        and single concurrency.
+      - Updated notes with actual current 502 and native network failures; no account/login
+        requirement inferred.
+  - id: 101kks
+    name: 101看书
+    homepage: https://101kks.com/
+    loginRequired: false
+    keywordSearch: 已实现，实际请求结果见 operations
+    notes: 2026-11-27 完整 Chrome UA、中文 Accept-Language 下，裸域/www 首页及原 GET /search/斗罗/1.html 均返回 HTTP
+      403、标题 521 · Cloudflare；浏览器同样显示该错误页，NoriSourceTool 真实 catalog/search 报
+      access_denied。没有账号登录证据，已移除伪会话；该响应不能证明所有地址不可用。保留繁体站点身份、搜索请求及独立 AJAX 目录
+      /ajax_novels/chapterlist/<书号>.html；真实分类、详情、AJAX 目录和正文未验证。
+    operations:
+      catalog:
+        status: 受阻
+        layer: Nori 原生运行时
+        diagnostic:
+          code: access_denied
+          path: /response
+      filters:
+        status: 未执行
+        layer: Nori 原生运行时
+        method: GET
+        reason: No native execution for this operation; read the associated HTTP/browser investigation.
+      search:
+        status: 受阻
+        layer: Nori 原生运行时
+        method: GET
+        url: https://101kks.com/search/斗罗/1.html
+        reason: '{"code":"access_denied","path":"/response"}'
+        diagnostic:
+          code: access_denied
+          path: /response
+      detail:
+        status: 未执行
+        layer: Nori 原生运行时
+        method: GET
+        reason: No native execution for this operation; read the associated HTTP/browser investigation.
+      chapters:
+        status: 未执行
+        layer: Nori 原生运行时
+        method: GET
+        reason: No native execution for this operation; read the associated HTTP/browser investigation.
+      content:
+        status: 未执行
+        layer: Nori 原生运行时
+        method: GET
+        reason: No native execution for this operation; read the associated HTTP/browser investigation.
+    changes:
+      - Removed fake webSession/checkSession imports/exports where present.
+      - Retained supported upstream search contracts and stable identity; no fake public login.
+  - id: 52bqg
+    name: 笔趣阁52
+    homepage: https://www.52bqg.com/
+    loginRequired: false
+    keywordSearch: 已实现，实际请求结果见 operations
+    notes: 2026-11-27 实测：匿名 NoriSourceTool 首页、真实分类和筛选成功，列表保留作者、简介、封面及更新信息；公开正文样本成功返回 66 段。curl 裸域首页
+      200，分类/详情多次 502；原生搜索、详情和部分复查也遇到 network/NSURLError，不能据此判断整站不可用。index_1.html 实际从第 101
+      章开始，已改从作品页开始目录，首 100 章及完整目录仍待复验。保留隐藏项剔除、read_tz、逐段 Base64 和同章分页；App 界面未验。
+    operations:
+      catalog:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 139
+        note: 已同步真实封面域名后复测。
+      filters:
+        status: 通过
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.52bqg.com/
+        count: 8
+        reason: Actual anonymous native operation completed and returned the expected model.
+        pages:
+          - count: 8
+            next: null
+      search:
+        status: 受阻
+        layer: Nori 原生运行时
+        method: POST
+        url: https://www.52bqg.com/search.html
+        reason: 'This exact real-network invocation failed: {"code":"network","path":"/response"}. It does
+          not establish a site-wide outage or an account requirement.'
+        diagnostic:
+          code: network
+          path: /response
+      detail:
+        status: 受阻
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.52bqg.com/book_7871/
+        reason: 'This exact real-network invocation failed: {"code":"network","path":"/response"}. It does
+          not establish a site-wide outage or an account requirement.'
+        diagnostic:
+          code: network
+          path: /response
+      chapters:
+        status: 受阻
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.52bqg.com/book_7871/
+        reason: Corrected initial book-page TOC request failed NSURLError. The old index_1 request did
+          return 100 chapters, but starts at chapter 101; that is not proof of the complete TOC.
+      content:
+        status: 通过
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.52bqg.com/book_353346/132876608.html
+        count: 66
+        reason: A live public latest-link sample from the observed home update rows returned 66 native
+          paragraph blocks. No independent whole-chapter comparison; first/middle chapters could not
+          be selected from the corrected initial TOC.
+        pages:
+          - count: 66
+            next: null
+        samples:
+          - status: 通过
+            layer: Nori 原生运行时
+            count: 66
+          - status: 未执行
+            layer: Nori 原生运行时
+            reason: Initial TOC request could not be completed.
+          - status: 未执行
+            layer: Nori 原生运行时
+            reason: Initial/full TOC request could not be completed.
+      category:
+        status: 受阻
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.52bqg.com/list/1/1.html
+        reason: A real single-page run returned 66 books and next=/list/lastupdate_1_0_0_2.html. Its full
+          output was overwritten by a two-page recheck, which failed NSURLError. Preserve both
+          outcomes; no claim of stable two-page success.
+      searchFinal:
+        status: 失败
+        layer: Nori 原生运行时
+        diagnostic:
+          code: network
+          path: /response
+    changes:
+      - Preserved home/category row authors, summaries, covers, latest titles and update dates
+        instead of extracting every anchor.
+      - Used actual category navigation only, excluding footprint/history links.
+      - Used the real 下一页 control to avoid the duplicated 首页/current-page anchor.
+      - 'Removed index_1.html as the initial TOC URL: real native index_1 starts at chapter 101, so
+        detail now keeps the book URL as the first TOC page. The corrected first page has not yet
+        been read successfully.'
+      - Updated request-level notes; stable source/site/book/edition/chapter identities unchanged.
+  - id: 69shuba
+    name: 69书吧
+    homepage: https://www.69shuba.com/
+    loginRequired: false
+    keywordSearch: 已实现，实际请求结果见 operations
+    notes: 2026-11-27 使用完整 Chrome UA、中文 Accept-Language 重新请求：www 与裸域首页及原 POST
+      /modules/article/search.php（submit=Search、searchKey=斗罗）均为 HTTP 403，响应为 page not
+      found；NoriSourceTool 真实 catalog/search 均报
+      access_denied。这里只证明这些公开请求被拒绝，没有账号登录证据，已移除伪会话。保留上游搜索参数和倒序目录整体反转规则；真实分类链接、详情、目录次序与正文尚未验证。
+    operations:
+      catalog:
+        status: 受阻
+        layer: Nori 原生运行时
+        diagnostic:
+          code: access_denied
+          path: /response
+      filters:
+        status: 未执行
+        layer: Nori 原生运行时
+        method: GET
+        reason: No native execution for this operation; read the associated HTTP/browser investigation.
+      search:
+        status: 受阻
+        layer: Nori 原生运行时
+        method: POST
+        url: https://69shuba.com/modules/article/search.php
+        reason: '{"code":"access_denied","path":"/response"}'
+        diagnostic:
+          code: access_denied
+          path: /response
+      detail:
+        status: 未执行
+        layer: Nori 原生运行时
+        method: GET
+        reason: No native execution for this operation; read the associated HTTP/browser investigation.
+      chapters:
+        status: 未执行
+        layer: Nori 原生运行时
+        method: GET
+        reason: No native execution for this operation; read the associated HTTP/browser investigation.
+      content:
+        status: 未执行
+        layer: Nori 原生运行时
+        method: GET
+        reason: No native execution for this operation; read the associated HTTP/browser investigation.
+    changes:
+      - Removed fake webSession/checkSession imports/exports where present.
+      - Retained supported upstream search contracts and stable identity; no fake public login.
+  - id: 96dushu
+    name: 96读书
+    homepage: https://www.96dushu.com/
+    loginRequired: false
+    keywordSearch: 已实现，实际请求结果见 operations
+    notes: 2026-11-27 实测：curl 首页/搜索/详情返回 Cloudflare 403，但匿名 NoriSourceTool 首页、真实分类两页、筛选、详情、66
+      章目录及阅读样本成功。实页搜索为 GET searchkey，结果为 dl.nr，已修复旧 POST/#nr 空结果；关键词两页共 50 条、末页
+      next=null，无结果搜索为空。正文以作品页 Referer 请求成功，首页 Referer 对同一首章两次被拒绝；二婚首/中/末章为 73/97/120 段，与独立解析的原生
+      HTTP 捕获逐段相等。补回列表元数据并声明实际封面域 cdn.96dushu.com；保留逐段 Base64 和同章分页兼容。App 界面未验。
+    operations:
+      catalog:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 114
+        note: 已同步真实封面域名后复测。
+      filters:
+        status: 通过
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.96dushu.com/
+        count: 12
+        reason: Actual anonymous native operation completed and returned the expected model.
+        pages:
+          - count: 12
+            next: null
+      search:
+        status: 通过
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.96dushu.com/modules/article/search.php
+        count: 50
+        query:
+          searchkey: 斗罗
+        reason: Actual anonymous native operation completed and returned the expected model.
+        pages:
+          - count: 30
+            next:
+              kind: url
+              url: https://www.96dushu.com/modules/article/search.php?searchkey=%E6%96%97%E7%BD%97&searchtype=keywords&page=2
+          - count: 20
+            next: null
+        noResults:
+          status: 通过
+          layer: Nori 原生运行时
+          method: GET
+          url: https://www.96dushu.com/modules/article/search.php
+          count: 0
+          query:
+            searchkey: NoriAuditNoResult20261127xyz
+          reason: Actual anonymous native operation completed and returned the expected model.
+          pages:
+            - count: 0
+              next: null
+      detail:
+        status: 通过
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.96dushu.com/book/215998/
+        count: 1
+        reason: Actual anonymous native operation completed and returned the expected model.
+        pages:
+          - count: 1
+            next: null
+      chapters:
+        status: 通过
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.96dushu.com/book/215998/
+        count: 66
+        reason: Actual anonymous native operation completed and returned the expected model.
+        pages:
+          - count: 66
+            next: null
+      content:
+        status: 通过
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.96dushu.com/book/215998/87772722.html
+        count: 73
+        reason: Actual anonymous native operation completed and returned the expected model.
+        pages:
+          - count: 73
+            next: null
+        samples:
+          - status: 通过
+            layer: Nori 原生运行时
+            count: 73
+            chars: 3490
+          - status: 通过
+            layer: Nori 原生运行时
+            count: 97
+            chars: 3454
+          - status: 通过
+            layer: Nori 原生运行时
+            count: 120
+            chars: 4757
+      category:
+        status: 通过
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.96dushu.com/xuanhuan/
+        count: 68
+        reason: Actual anonymous native operation completed and returned the expected model.
+        note: Temporary native package declares exactly controls returned by actual filters, matching an App
+          session; observed CDN is permitted in images endpoint.
+        pages:
+          - count: 34
+            next:
+              kind: url
+              url: https://www.96dushu.com/xuanhuan/2.html
+          - count: 34
+            next:
+              kind: url
+              url: https://www.96dushu.com/xuanhuan/3.html
+      searchFinal:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 30
+    changes:
+      - Removed fake webSession/checkSession imports and exports; public verification does not
+        declare account login.
+      - 'Replaced old POST search and #nr selector with observed GET searchkey and dl.nr rows.
+        Native positive search yields 30+20 real books across both pages, then next=null.'
+      - Kept first/last pagination anchors so the lone previous numeric link on the terminal page
+        cannot be mistaken for another next page.
+      - Catalog uses observed recommendation/category/update rows and retains available authors,
+        summaries, tags, status, latest chapters, update dates and covers.
+      - Declared observed cover host cdn.96dushu.com. Parent synchronized YAML images.allowedHosts;
+        no YAML edited here.
+      - 'Fixed real public-body 403 by setting chapter Referer to its book URL: root Referer was
+        rejected twice for the same first chapter; book Referer succeeded for first/middle/latest.'
+      - Updated live notes.
+  - id: 99wx
+    name: 鸟书网
+    homepage: http://www.99wx.info/
+    loginRequired: false
+    keywordSearch: 已实现，实际请求结果见 operations
+    notes: 2026-11-27 原生有/无结果搜索、首页、真实分类、详情、906 项目录和首/中/末正文样本通过。兼容当前 /tag/分组_书号/；保留搜索限流间隔，不需要账号。App 界面未验证。
+    operations:
+      catalog:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 182
+      filters:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 1
+      category:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 66
+        note: 临时包预填该站本次实际 filters 输出，避免 CLI 新建会话丢弃动态筛选；执行真实分类 URL 和实际分页。App 界面未执行。
+        pages:
+          - 66
+        filter:
+          title: 玄幻
+          value: http://www.99wx.info/type/1.html
+      search:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 100
+      noResults:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 0
+      detail:
+        status: 通过
+        layer: Nori 原生运行时
+      chapters:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 906
+      content_first:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 72
+        chapter: 第1章 永夜
+      content_middle:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 182
+        chapter: 第446章 一剑压各路传奇
+      content_lastOnPage:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 24
+        chapter: 第882章 傲视同辈
+    query: 夜无疆
+  - id: biquge365
+    name: 笔趣阁365
+    homepage: https://www.biquge365.net/
+    loginRequired: false
+    keywordSearch: 已实现，实际请求结果见 operations
+    notes: 2026-11-27 原生有/无结果搜索、首页、真实分类连续两页、详情、4227 项目录和首/中/末正文样本通过。搜索保持15秒间隔，不需要登录；App 界面未验证。
+    operations:
+      catalog:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 71
+      filters:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 1
+      category:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 109
+        note: 临时包预填该站本次实际 filters 输出，避免 CLI 新建会话丢弃动态筛选；执行真实分类 URL 和实际分页。App 界面未执行。
+        pages:
+          - 54
+          - 55
+        filter:
+          title: 玄幻魔法
+          value: https://www.biquge365.net/sort/1_1/
+      search:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 36
+      noResults:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 0
+      detail:
+        status: 通过
+        layer: Nori 原生运行时
+      chapters:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 4227
+      content_first:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 86
+        chapter: 1.第1章 八百年后
+      content_middle:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 113
+        chapter: 第二千一百零一章 丹鼎出世
+      content_lastOnPage:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 34
+        chapter: 新书《元始法则》发布了！
+    query: 万古神帝
+  - id: bqginfo
+    name: 笔趣阁info
+    homepage: https://www.bqg.info/
+    loginRequired: false
+    keywordSearch: 已实现，实际请求结果见 operations
+    notes: 上游规则为GET
+      /search/?searchkey=，搜索无作者；详情og:novel元数据及dl#newlist目录，正文#booktxt、同章_N.html续页。声明“本章未完”却缺少同章链接时拒绝返回半章。2026-11-27完整浏览器UA的HTTPS
+      www/裸域首页及正确搜索请求均在15秒内无响应；原生首页、筛选及搜索为NSURLError。未取得实时作品样本，分类、详情、目录及正文未执行；这不证明全站停用或需要登录。App未验证。
+    operations:
+      catalog:
+        status: 受阻
+        layer: Nori 原生运行时
+        diagnostic:
+          code: source_error
+          type: NSURLError
+      filters:
+        status: 受阻
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.bqg.info/
+        count: 0
+        reason: source_error NSURLError
+      search:
+        status: 受阻
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.bqg.info/search/?searchkey=斗罗
+        count: 0
+        reason: source_error NSURLError
+        noResults:
+          status: 未执行
+          layer: Nori 原生运行时
+          method: GET
+          url: https://www.bqg.info/
+          count: 0
+      detail:
+        status: 未执行
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.bqg.info/
+        count: 0
+      chapters:
+        status: 未执行
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.bqg.info/
+        count: 0
+      content:
+        status: 受阻
+        layer: Nori 原生运行时
+        method: GET
+        count: 0
+        reason: 'No book sample was discoverable from live requests: full-UA www and bare HTTPS homes and
+          correct upstream search timed out; native home/filter/search fail NSURLError. No site-wide
+          unavailability or login conclusion.'
+        samples:
+          - label: first
+            status: 未执行
+            layer: Nori 原生运行时
+            method: GET
+            count: 0
+            chars: 0
+          - label: middle
+            status: 未执行
+            layer: Nori 原生运行时
+            method: GET
+            count: 0
+            chars: 0
+          - label: latest
+            status: 未执行
+            layer: Nori 原生运行时
+            method: GET
+            count: 0
+            chars: 0
+      category:
+        status: 未执行
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.bqg.info/
+        count: 0
+        reason: No actual category link discoverable through these live requests; category was not
+          requested.
+    changes:
+      - Reject partial content when its explicit unfinished marker has no same-chapter continuation
+  - id: d8zw
+    name: 第八中文网
+    homepage: https://www.d8zw.com/
+    loginRequired: false
+    keywordSearch: 已实现，实际请求结果见 operations
+    notes: 目录每页100章；正文“下一章”也用于同章_2、_3续页，按实际页码收齐。2026-11-27原生首页18本、11个导航选项、阳性搜索20本、真实/list1/分类两页各20本、详情及两页目录105章通过。curl同地址存在超时/502；首章及中间章原生网络失败，末章正文占位失败，未通过完整阅读。修正最新章节误取作者链接及推荐行元数据。App界面与设备未验证。
+    operations:
+      catalog:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 18
+      filters:
+        status: 通过
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.d8zw.com/
+        count: 11
+      search:
+        status: 通过
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.d8zw.com/search.php
+        count: 20
+        noResults:
+          status: 受阻
+          layer: Nori 原生运行时
+          method: GET
+          url: https://www.d8zw.com/
+          count: 0
+          reason: network
+      detail:
+        status: 通过
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.d8zw.com/87/87988/
+        count: 0
+      chapters:
+        status: 通过
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.d8zw.com/87/87988/index_1.html
+        count: 105
+        pageCounts:
+          - 100
+          - 5
+      content:
+        status: 受阻
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.d8zw.com/87/87988/554220.html
+        count: 0
+        reason: Native execution/model validation is distinct from semantic chapter completeness; see each
+          sample and limitations.
+        samples:
+          - label: first
+            status: 受阻
+            layer: Nori 原生运行时
+            method: GET
+            url: https://www.d8zw.com/87/87988/554220.html
+            count: 0
+            chars: 0
+            reason: network
+          - label: middle
+            status: 受阻
+            layer: Nori 原生运行时
+            method: GET
+            url: https://www.d8zw.com/87/87988/554272.html
+            count: 0
+            chars: 0
+            reason: network
+          - label: latest
+            status: 受阻
+            layer: Nori 原生运行时
+            method: GET
+            url: https://www.d8zw.com/87/87988/554324.html
+            count: 0
+            chars: 0
+            reason: source_error
+      category:
+        status: 通过
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.d8zw.com/list1/
+        count: 40
+        pageCounts:
+          - 20
+          - 20
+        reason: CLI requires filter controls initialized; temporary package uses actual native filters
+          definitions.
+    changes:
+      - Fix latest chapter selector choosing the author link
+      - Keep status and update time in recommendation rows
+  - id: dongtanxs
+    name: 东滩小说
+    homepage: http://www.dongtanxs.com/
+    loginRequired: false
+    keywordSearch: 已实现，实际请求结果见 operations
+    notes: 2026-11-27 原生有/无结果搜索、首页、真实分类、详情、1634 项目录和首/中/末正文通过。已兼容实站详情 /dong{书号}/ 与旧
+      /dongtan{书号}/，两者书号身份一致，不再误过滤整个列表。不需要账号，App 界面未验证。
+    operations:
+      catalog:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 142
+      filters:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 1
+      category:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 60
+        note: 临时包预填该站本次实际 filters 输出，避免 CLI 新建会话丢弃动态筛选；执行真实分类 URL 和实际分页。App 界面未执行。
+        pages:
+          - 60
+        filter:
+          title: 玄幻奇幻
+          value: http://www.dongtanxs.com/xuanhuan/
+      search:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 50
+      noResults:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 0
+      detail:
+        status: 通过
+        layer: Nori 原生运行时
+      chapters:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 1634
+      content_first:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 118
+        chapter: 第1章 穿越老六就要当老六
+      content_middle:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 97
+        chapter: 第818章 保大还是保小？
+      content_lastOnPage:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 138
+        chapter: 第1634章 番外——十年后
+    query: 无敌六皇子
+  - id: dxmwx
+    name: 大熊猫文学
+    homepage: https://www.dxmwx.org/
+    loginRequired: false
+    keywordSearch: 已实现，实际请求结果见 operations
+    notes: '2026-11-27 使用完整 Chrome UA、中文 Accept-Language 重新请求：www/裸域首页及原 GET /list/topall_斗罗.html 在 TLS
+      阶段失败；浏览器报 ERR_CONNECTION_CLOSED，NoriSourceTool 真实 catalog/search 均报
+      source_error（NSURLError）。保留上游明确支持的 /list/topall_<关键词>.html 和 ListContents 选择器，不把连接失败当搜索关闭。目录仍为
+      /chapter/<书号>.html、正文 #Lab_Contents；真实分类链接、搜索结果、详情、目录与正文未验证。'
+    operations:
+      catalog:
+        status: 受阻
+        layer: Nori 原生运行时
+        diagnostic:
+          code: source_error
+          type: NSURLError
+      filters:
+        status: 未执行
+        layer: Nori 原生运行时
+        method: GET
+        reason: No native execution for this operation; read the associated HTTP/browser investigation.
+      search:
+        status: 受阻
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.dxmwx.org/list/topall_斗罗.html
+        reason: '{"code":"source_error","type":"NSURLError"}'
+        diagnostic:
+          code: source_error
+          type: NSURLError
+      detail:
+        status: 未执行
+        layer: Nori 原生运行时
+        method: GET
+        reason: No native execution for this operation; read the associated HTTP/browser investigation.
+      chapters:
+        status: 未执行
+        layer: Nori 原生运行时
+        method: GET
+        reason: No native execution for this operation; read the associated HTTP/browser investigation.
+      content:
+        status: 未执行
+        layer: Nori 原生运行时
+        method: GET
+        reason: No native execution for this operation; read the associated HTTP/browser investigation.
+    changes:
+      - Retained the upstream-supported GET /list/topall_<keyword>.html contract, enabled search and
+        existing IDs.
+      - Replaced obsolete notes with actual current TLS/curl, browser and native NSURLError
+        outcomes. No parser or network availability claim was fabricated.
+  - id: fsshu
+    name: 笔趣屋
+    homepage: https://www.fsshu.com/
+    loginRequired: false
+    keywordSearch: 已实现，实际请求结果见 operations
+    notes: 当前作品路径/biquge/数字_数字/，章节c数字.html；目录及正文均可分页。2026-11-27原生首页18本、11个导航选项、阳性搜索20本、真实/list1/分类两页各20本、详情及两页目录126章通过。样本中间章原生正文2173字；首章原生ScriptError且curl502，末章原生与curl均混入无关小说段落，未通过完整阅读。修正最新章节误取作者链接及推荐行元数据。App界面与设备未验证。
+    operations:
+      catalog:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 18
+      filters:
+        status: 通过
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.fsshu.com/
+        count: 11
+      search:
+        status: 通过
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.fsshu.com/search.php
+        count: 20
+        noResults:
+          status: 受阻
+          layer: Nori 原生运行时
+          method: GET
+          url: https://www.fsshu.com/
+          count: 0
+          reason: network
+      detail:
+        status: 通过
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.fsshu.com/biquge/135_135202/
+        count: 0
+      chapters:
+        status: 通过
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.fsshu.com/biquge/135_135202/index_1.html
+        count: 126
+        pageCounts:
+          - 100
+          - 26
+      content:
+        status: 失败
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.fsshu.com/biquge/135_135202/c213707.html
+        count: 2
+        reason: First body native ScriptError and curl502; middle native2173 characters; latest listed
+          chapter has mixed unrelated story paragraphs in curl and native output, not marked
+          readable.
+        samples:
+          - label: first
+            status: 受阻
+            layer: Nori 原生运行时
+            method: GET
+            url: https://www.fsshu.com/biquge/135_135202/c213707.html
+            count: 0
+            chars: 0
+            reason: source_error
+          - label: middle
+            status: 通过
+            layer: Nori 原生运行时
+            method: GET
+            url: https://www.fsshu.com/biquge/135_135202/c213770.html
+            count: 109
+            chars: 2173
+          - label: latest
+            status: 失败
+            layer: Nori 原生运行时
+            method: GET
+            url: https://www.fsshu.com/biquge/135_135202/c297141.html
+            count: 25
+            chars: 1158
+            reason: 'semantic contamination: unrelated story paragraphs are already in raw public HTML, native
+              model success alone is insufficient'
+      category:
+        status: 通过
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.fsshu.com/list1/
+        count: 40
+        pageCounts:
+          - 20
+          - 20
+        reason: CLI requires filter controls initialized; temporary package uses actual native filters
+          definitions.
+    changes:
+      - Fix latest chapter selector choosing the author link
+      - Keep status and update time in recommendation rows
+  - id: hetushu
+    name: 和图书
+    homepage: https://www.hetushu.com/
+    loginRequired: false
+    keywordSearch: 已实现，实际请求结果见 operations
+    notes: 上游依赖站外HTML服务；此模块只直连真实HTTPS站点，不含代理地址或伪账号登录。2026-11-27完整浏览器UA的www/裸域首页及/search/?keyword=三体均为403
+      Cloudflare挑战；原生首页、筛选、搜索返回access_denied，不是auth_required。无法从该请求取得实际分类或作品链接，详情、目录、正文顺序和完整性未验证。dl#dir及正文混淆标签规则仅按上游保留，App未验证。
+    operations:
+      catalog:
+        status: 受阻
+        layer: Nori 原生运行时
+        diagnostic:
+          code: access_denied
+          path: /response
+      filters:
+        status: 受阻
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.hetushu.com/
+        count: 0
+        reason: access_denied
+      search:
+        status: 受阻
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.hetushu.com/search/?keyword=三体
+        count: 0
+        reason: access_denied
+        noResults:
+          status: 未执行
+          layer: Nori 原生运行时
+          method: GET
+          url: https://www.hetushu.com/
+          count: 0
+      detail:
+        status: 未执行
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.hetushu.com/
+        count: 0
+      chapters:
+        status: 未执行
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.hetushu.com/
+        count: 0
+      content:
+        status: 受阻
+        layer: Nori 原生运行时
+        method: GET
+        count: 0
+        reason: Native execution/model validation is distinct from semantic chapter completeness; see each
+          sample and limitations.
+        samples:
+          - label: first
+            status: 未执行
+            layer: Nori 原生运行时
+            method: GET
+            count: 0
+            chars: 0
+          - label: middle
+            status: 未执行
+            layer: Nori 原生运行时
+            method: GET
+            count: 0
+            chars: 0
+          - label: latest
+            status: 未执行
+            layer: Nori 原生运行时
+            method: GET
+            count: 0
+            chars: 0
+      category:
+        status: 未执行
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.hetushu.com/
+        count: 0
+        reason: No actual category link discoverable through these live requests; category was not
+          requested.
+    changes:
+      - Remove fake webSession, checkSession and auth-web-v1; CF is not an account login
+  - id: ibiqugu
+    name: 香书小说
+    homepage: http://www.ibiqugu.net/
+    loginRequired: false
+    keywordSearch: 已实现，实际请求结果见 operations
+    notes: 2026-11-27 已对照 SearchParser、CrawlUtils 与 main.json 复测原生有/无结果搜索、首页、真实分类两页、详情、1768
+      项目录及首/中/末章；通过。公开访问，不需要账号；App 界面未验证。
+    operations:
+      catalog:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 148
+      filters:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 1
+      category:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 122
+        note: 临时包预填该站本次实际 filters 输出，避免 CLI 新建会话丢弃动态筛选；执行真实分类 URL 和实际分页。App 界面未执行。
+        pages:
+          - 61
+          - 61
+        filter:
+          title: 玄幻小说
+          value: http://www.ibiqugu.net/xuanhuanxiaoshuo/
+      search:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 50
+      noResults:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 0
+      detail:
+        status: 通过
+        layer: Nori 原生运行时
+      chapters:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 1768
+      content_first:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 45
+        chapter: 第1章 初入
+      content_middle:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 107
+        chapter: 第826章 传言
+      content_lastOnPage:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 24
+        chapter: 第1662章 俗类（1+1/2）美朱郎谪仙人白银盟加更2/2
+    query: 玄鉴仙族
+  - id: linovelib
+    name: 哔哩轻小说
+    homepage: https://www.linovelib.com/
+    loginRequired: false
+    keywordSearch: 已实现，实际请求结果见 operations
+    notes: 2026-11-27原生首页72本保留作者/封面等元数据，18个导航选项、详情及212个去重章节通过；首/中/最新公开正文与独立curl逐字一致。真实电击文库分类curl为CF403，原生access_denied；POST
+      /S6/图片验证码明确返回verification_required，公开验证不是账号登录。插图data-src恢复20张真实图片并核对原生顺序，首/中/尾3张curl下载及ImageIO解码绘制通过；App原生资源下载、界面和设备未验证。仅合并同章_N续页，不把下一章并入。
+    operations:
+      catalog:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 72
+      filters:
+        status: 通过
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.linovelib.com/
+        count: 18
+      search:
+        status: 受阻
+        layer: Nori 原生运行时
+        method: POST
+        url: https://www.linovelib.com/S6/
+        count: 0
+        reason: Live POST /S6/ returns a search image captcha form. Native adapter now returns
+          verification_required, not an empty usable result and not auth_required. No account
+          needed/evidenced for this gate.
+        noResults:
+          status: 未执行
+          layer: Nori 原生运行时
+          method: GET
+          url: https://www.linovelib.com/
+          count: 0
+      detail:
+        status: 通过
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.linovelib.com/novel/3095.html
+        count: 0
+      chapters:
+        status: 通过
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.linovelib.com/novel/3095/catalog
+        count: 212
+        pageCounts:
+          - 212
+      content:
+        status: 通过
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.linovelib.com/novel/3095/154932.html
+        count: 3
+        reason: Native execution/model validation is distinct from semantic chapter completeness; see each
+          sample and limitations.
+        samples:
+          - label: first
+            status: 通过
+            layer: Nori 原生运行时
+            method: GET
+            url: https://www.linovelib.com/novel/3095/154932.html
+            count: 9
+            chars: 209
+          - label: middle
+            status: 通过
+            layer: Nori 原生运行时
+            method: GET
+            url: https://www.linovelib.com/novel/3095/179742.html
+            count: 38
+            chars: 938
+          - label: latest
+            status: 通过
+            layer: Nori 原生运行时
+            method: GET
+            url: https://www.linovelib.com/novel/3095/337514.html
+            count: 107
+            chars: 2950
+      category:
+        status: 受阻
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.linovelib.com/wenku/dengekibunko/1.html
+        count: 0
+        pageCounts: []
+        reason: CLI requires filter controls initialized; temporary package uses actual native filters
+          definitions.
+    changes:
+      - Remove fake webSession, checkSession and auth-web-v1
+      - Detect exact public search image captcha form as verification_required
+      - Parse actual structured home rows with authors, covers and latest chapter
+      - Replace lazy data-src image placeholders with real image URLs
+  - id: mcxs
+    name: 梦书中文
+    homepage: http://www.mcxs.la/
+    loginRequired: false
+    keywordSearch: 已实现，实际请求结果见 operations
+    notes: 2026-11-27 原生首页、真实分类、详情、1165 项目录和首/中/最新正文样本通过；关键词搜索重复超时，curl 返回
+      502，未标为可用。末尾通知页“阳了！”返回源站占位内容而非正文。原请求 POST /search.html 的 name 字段保持与 Java 一致；没有账号登录要求。
+    operations:
+      catalog:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 150
+      filters:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 1
+      category:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 65
+        note: 临时包预填该站本次实际 filters 输出，避免 CLI 新建会话丢弃动态筛选；执行真实分类 URL 和实际分页。App 界面未执行。
+        pages:
+          - 65
+        filter:
+          title: 玄幻奇幻
+          value: http://www.mcxs.la/xuanhuanxiaoshuo/
+      search:
+        status: 失败
+        layer: Nori 原生运行时
+        reason: '{"code":"source_error","type":"NSURLError"}'
+      detail:
+        status: 通过
+        layer: Nori 原生运行时
+      chapters:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 1165
+      content_first:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 33
+        chapter: 出山的三个挑战
+      content_middle:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 168
+        chapter: 第202章：如果命运带给你伤害
+      content_lastOnPage:
+        status: 失败
+        layer: Nori 原生运行时
+        chapter: 阳了！
+        reason: '{"code":"source_error","path":"/content"}'
+      latestActualChapter:
+        status: 通过
+        layer: Nori 原生运行时
+        chapter: 第700章：核实信息
+    query: 仙工开物
+  - id: quanben5
+    name: 全本小说网
+    homepage: https://quanben5.com/
+    loginRequired: false
+    keywordSearch: 已实现，实际请求结果见 operations
+    notes: 2026-11-27实时/search.html仍使用原b位移算法；按当前页面附时间戳和Referer，JSONP仅JSON.parse。原生莽荒纪阳性搜索5本、无结果搜索0本、首页58本、真实/category/1.html两页各18本、详情及444章目录通过；首/中/目录末章原生正文与独立curl逐字一致。网站仅列444章且无续页，不代表原小说完整。分类保留作者、封面和简介。搜索有限流，App界面及设备未验证。
+    operations:
+      catalog:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 58
+      filters:
+        status: 通过
+        layer: Nori 原生运行时
+        method: GET
+        url: https://quanben5.com/
+        count: 17
+      search:
+        status: 通过
+        layer: Nori 原生运行时
+        method: GET
+        url: https://quanben5.com/?c=book&a=search.json
+        count: 5
+        noResults:
+          status: 通过
+          layer: Nori 原生运行时
+          method: GET
+          url: https://quanben5.com/
+          count: 0
+      detail:
+        status: 通过
+        layer: Nori 原生运行时
+        method: GET
+        url: https://quanben5.com/n/manghuangji/
+        count: 0
+      chapters:
+        status: 通过
+        layer: Nori 原生运行时
+        method: GET
+        url: https://quanben5.com/n/manghuangji/xiaoshuo.html
+        count: 444
+        pageCounts:
+          - 444
+        reason: The tested website TOC exposes only444 chapters and no pagination; this does not prove the
+          original novel is complete.
+      content:
+        status: 通过
+        layer: Nori 原生运行时
+        method: GET
+        url: https://quanben5.com/n/manghuangji/44738.html
+        count: 3
+        reason: Native execution/model validation is distinct from semantic chapter completeness; see each
+          sample and limitations.
+        samples:
+          - label: first
+            status: 通过
+            layer: Nori 原生运行时
+            method: GET
+            url: https://quanben5.com/n/manghuangji/44738.html
+            count: 120
+            chars: 4370
+          - label: middle
+            status: 通过
+            layer: Nori 原生运行时
+            method: GET
+            url: https://quanben5.com/n/manghuangji/44960.html
+            count: 80
+            chars: 3062
+          - label: latest
+            status: 通过
+            layer: Nori 原生运行时
+            method: GET
+            url: https://quanben5.com/n/manghuangji/45181.html
+            count: 83
+            chars: 3048
+      category:
+        status: 通过
+        layer: Nori 原生运行时
+        method: GET
+        url: https://quanben5.com/category/1.html
+        count: 36
+        pageCounts:
+          - 18
+          - 18
+        reason: CLI requires filter controls initialized; temporary package uses actual native filters
+          definitions.
+      searchFinal:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 5
+    changes:
+      - Use current search form timestamp and Referer; verified existing b algorithm matches live
+        script
+      - Preserve authors, cover and summary in actual category rows
+  - id: shuhaige
+    name: 书海阁小说网
+    homepage: https://www.shuhaige.net/
+    loginRequired: false
+    keywordSearch: 已实现，实际请求结果见 operations
+    notes: 2026-11-27 原生首页、书库三类筛选、分类连续两页、详情、目录与首/中/末正文样本通过。搜索需先 GET 首页再 POST
+      searchkey/searchtype，依赖游客Cookie而非账号；已修复随阅 NoriV2Host
+      匿名临时Cookie支持后，“神秘复苏”20本、无结果0本通过。需要使用包含本次宿主修复的新 App，单独更新 JSON 不会升级宿主。
+    operations:
+      catalog:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 30
+      filters:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 3
+      category:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 60
+        note: 临时包预填该站本次实际 filters 输出，避免 CLI 新建会话丢弃动态筛选；执行真实分类 URL 和实际分页。App 界面未执行。
+        pages:
+          - 30
+          - 30
+        filter:
+          title: 玄幻
+          value: '1'
+      search:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 20
+        query: 神秘复苏
+        note: 游客Cookie宿主修复后，真实Nori运行时，无账号会话。
+      detail:
+        status: 通过
+        layer: Nori 原生运行时
+      chapters:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 477
+      content_first:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 65
+        chapter: 第1章 完了，这下丢人丢到家了
+      content_middle:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 65
+        chapter: 第239章 妈……你真的同意我过去住？
+      content_lastOnPage:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 88
+        chapter: 第477章 老板来了，大局稳了
+      noResults:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 0
+        query: nori_missing_20261127_zqx
+        note: 游客Cookie宿主修复后，真实Nori运行时，无账号会话。
+    query: 欢喜：开局邂逅宋倩，触发暴击！
+  - id: snxsw
+    name: 少年小说网
+    homepage: https://www.snxsw.com/
+    loginRequired: false
+    keywordSearch: 已实现，实际请求结果见 operations
+    notes: 2026-11-27 实测：NoriSourceTool 匿名首页、真实分类两页、筛选、POST s
+      关键词搜索及无结果搜索、详情、目录前两页和末页通过。修复首页漏推荐、列表元数据丢失及首页分页回到当前页；目录保持实页正序和
+      /read/分组/书号/章号.html。深海余烬首章、中间章、最新公开章分别合并 2/2/6 页、47/63/202 段，与本轮 curl 独立提取逐段相等。保留 20 秒搜索间隔和逐段
+      Base64 兼容；App 界面未验。
+    operations:
+      catalog:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 86
+      filters:
+        status: 通过
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.snxsw.com/fl/
+        count: 10
+        reason: Actual anonymous native operation completed and returned the expected model.
+        pages:
+          - count: 10
+            next: null
+      search:
+        status: 通过
+        layer: Nori 原生运行时
+        method: POST
+        url: https://www.snxsw.com/search.html
+        count: 3
+        reason: Actual anonymous native operation completed and returned the expected model.
+        pages:
+          - count: 3
+            next: null
+        noResults:
+          status: 通过
+          layer: Nori 原生运行时
+          method: POST
+          url: https://www.snxsw.com/search.html
+          count: 0
+          query: NoriAuditNoResult20261127xyz
+          reason: Actual anonymous native operation completed and returned the expected model.
+          pages:
+            - count: 0
+              next: null
+      detail:
+        status: 通过
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.snxsw.com/book/934/
+        count: 1
+        reason: Actual anonymous native operation completed and returned the expected model.
+        pages:
+          - count: 1
+            next: null
+      chapters:
+        status: 通过
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.snxsw.com/index/934/1/
+        count: 120
+        reason: Two real native TOC pages contain 60+60 chapters, correctly ordered from 作品相关/第1章 through
+          第119章; last page has 13 entries and next=null. CSS-hidden fake rows excluded.
+        pages:
+          - count: 60
+            next:
+              kind: url
+              url: https://www.snxsw.com/index/934/2/
+          - count: 60
+            next:
+              kind: url
+              url: https://www.snxsw.com/index/934/3/
+      content:
+        status: 通过
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.snxsw.com/read/0/934/34394.html
+        count: 47
+        reason: Actual anonymous native operation completed and returned the expected model.
+        pages:
+          - count: 47
+            next: null
+        samples:
+          - status: 通过
+            layer: Nori 原生运行时
+            count: 47
+            chars: 2616
+          - status: 通过
+            layer: Nori 原生运行时
+            count: 63
+            chars: 2958
+          - status: 通过
+            layer: Nori 原生运行时
+            count: 202
+            chars: 8563
+      category:
+        status: 通过
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.snxsw.com/fl/1/1/
+        count: 125
+        reason: Actual anonymous native operation completed and returned the expected model.
+        note: Temporary native package declares exactly the controls returned by the real filters operation;
+          standalone CLI otherwise has no in-session dynamic filter definitions.
+        pages:
+          - count: 66
+            next:
+              kind: url
+              url: https://www.snxsw.com/fl/1/2/
+          - count: 59
+            next:
+              kind: url
+              url: https://www.snxsw.com/fl/1/3/
+      searchFinal:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 50
+    changes:
+      - 'Reproduced a native home-list regression: 74 books omitted recommendation 107639 and all
+        latest-chapter attributes; now 86 books include the recommendation, authors, summaries,
+        covers and latest/update metadata.'
+      - Fixed category first-page next pointing back to itself by following the observed 下一页 button.
+        Native category continuation now reaches pages 1 and 2 and offers page 3.
+      - Search submits the actual HTML form field s via UTF-8 POST; unnecessary submit field
+        removed. Existing 20-second search spacing preserved.
+      - Preserved actual ascending TOC order and /read/group/book/chapter URLs; did not restore the
+        upstream stale book_ reconstruction or page reversal.
+      - Updated live notes.
+  - id: suduguu
+    name: 速读谷
+    homepage: https://www.suduguu.com/
+    loginRequired: false
+    keywordSearch: 已实现，实际请求结果见 operations
+    notes: 2026-11-27 本轮真实 curl 与 NoriSourceTool
+      已验证：首页23本、真实玄幻分类21本及实际下一页链接、分类筛选、捞尸人搜索1本与无结果0本、书号51详情和790项目录。原生复现续页标题“第一章(2)”触发
+      /content/title，现按同章URL合并并使用目录章名；原生首章224段7620字、中间第370章511段14109字、最新正文第七百三十一章282段7202字通过。补齐首页排行/完本行并优先保留详细行元数据。保留单并发；图片解码、App界面、设备和全书逐章未验证。
+    operations:
+      catalog:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 23
+      filters:
+        status: 通过
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.suduguu.com/
+        count: 1
+        reason: Actual NoriSourceTool execution with real nori.http network.
+      search:
+        status: 通过
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.suduguu.com/i/sor.aspx?key=%E6%8D%9E%E5%B0%B8%E4%BA%BA
+        count: 1
+        reason: Actual NoriSourceTool execution with real nori.http network.
+        noResults:
+          status: 通过
+          layer: Nori 原生运行时
+          method: GET
+          url: https://www.suduguu.com/i/sor.aspx?key=nori_missing_20261127_zqx
+          count: 0
+          reason: Actual NoriSourceTool execution with real nori.http network.
+      detail:
+        status: 通过
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.suduguu.com/51/
+        reason: Actual NoriSourceTool execution with real nori.http network.
+      chapters:
+        status: 通过
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.suduguu.com/51/
+        count: 790
+        reason: Actual NoriSourceTool execution with real nori.http network.
+      content:
+        status: 通过
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.suduguu.com/51/3194.html
+        count: 224
+        reason: Actual NoriSourceTool execution with real nori.http network.
+      category:
+        status: 通过
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.suduguu.com/xuanhuan/
+        count: 21
+        reason: Actual NoriSourceTool execution with real nori.http network.
+    changes:
+      - Fixed native /content/title failure on chapter continuations named (2), (3); URL stems keep
+        chapter boundary; document uses canonical TOC title.
+      - Added actual home ranking/completed recommendation rows without losing detailed-row
+        metadata; native count 11 -> 23.
+  - id: ttkan
+    name: 天天看小说
+    homepage: https://cn.ttkan.co/
+    loginRequired: false
+    keywordSearch: 上游未提供可用关键词接口，保留本站网址查书
+    notes: 2026-11-27 完整 Chrome UA 的 curl 首页返回403 challenge_required，NoriSourceTool 真实 catalog 报
+      access_denied；浏览器自动执行 gatekeeper 后可读首页、万相之王详情及首章正文，观察到1838章首组目录和 static.ttkan.co 封面。实际 GET
+      /novel/search?q= 表单分别提交万相之王和不存在词，两次仍返回首页推荐，不能当作有效搜索，保留详情网址查书。首页按真实 hot_cell
+      列表保留作者等字段；目录只读第一组，避免第二组 www 链接重复。网页验证不是账号登录，已移除伪会话；原生 catalog 本次失败，原生详情/目录/正文和封面解码尚未执行。
+    operations:
+      catalog:
+        status: 受阻
+        layer: Nori 原生运行时
+        diagnostic:
+          code: access_denied
+          path: /response
+      filters:
+        status: 未执行
+        layer: Nori 原生运行时
+        method: GET
+        reason: No native execution for this operation; read the associated HTTP/browser investigation.
+      search:
+        status: 未执行
+        layer: Nori 原生运行时
+        method: GET
+        reason: Keyword search remains disabled; URL-based book search preserved. See live investigation; no
+          unproven public search API added.
+      detail:
+        status: 未执行
+        layer: Nori 原生运行时
+        method: GET
+        reason: No native execution for this operation; read the associated HTTP/browser investigation.
+      chapters:
+        status: 未执行
+        layer: Nori 原生运行时
+        method: GET
+        reason: No native execution for this operation; read the associated HTTP/browser investigation.
+      content:
+        status: 未执行
+        layer: Nori 原生运行时
+        method: GET
+        reason: No native execution for this operation; read the associated HTTP/browser investigation.
+    changes:
+      - Removed fake webSession/checkSession entry.
+      - Added actual .hot_cell rows to retain list authors/summary/latest and real cover host
+        static.ttkan.co.
+      - Kept URL-based search because actual positive and nonexistent form submissions returned
+        recommendations, not search results.
+  - id: ujxsw
+    name: 悠久小说网
+    homepage: http://www.ujxsw.org/
+    loginRequired: false
+    keywordSearch: 已实现，实际请求结果见 operations
+    notes: 2026-11-27 原生有/无结果搜索、首页、真实分类两页、详情、1027 项目录与首/中/最新实际章通过；详情 /book/{id}/ 与目录 /read/{id}/
+      保持分离。末尾“新书已肥”含源站占位内容，未当正文成功。不需要账号，App 界面未验证。
+    operations:
+      catalog:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 139
+      filters:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 1
+      category:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 146
+        note: 临时包预填该站本次实际 filters 输出，避免 CLI 新建会话丢弃动态筛选；执行真实分类 URL 和实际分页。App 界面未执行。
+        pages:
+          - 72
+          - 74
+        filter:
+          title: 玄幻奇幻
+          value: http://www.ujxsw.org/xuanhuan/
+      search:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 50
+      noResults:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 0
+      detail:
+        status: 通过
+        layer: Nori 原生运行时
+      chapters:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 1027
+      content_first:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 90
+        chapter: 第一章 牢狱之灾
+      content_middle:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 126
+        chapter: 第两百三十三章 勇气可嘉
+      content_lastOnPage:
+        status: 失败
+        layer: Nori 原生运行时
+        chapter: 新书已肥
+        reason: '{"code":"source_error","path":"/content"}'
+      latestActualChapter:
+        status: 通过
+        layer: Nori 原生运行时
+        chapter: 第一百二十一章 绝世武神
+    query: 大奉打更人
+  - id: wxsy
+    name: 顶点小说
+    homepage: https://www.wxsy.net/
+    loginRequired: false
+    keywordSearch: 已实现，实际请求结果见 operations
+    notes: 2026-11-27 实测：www/裸域首页、原 POST 搜索、上游实页导航中的分类、详情、目录和首章 curl 请求均遇到 TLS/连接错误；NoriSourceTool
+      对应操作均为 NSURLError，尚未取得这些请求的网页内容，不推断需要账号或整站关闭。已移除伪会话。上游历史目录样本表明详情页为第 1–100 章，chapter_1.html 已是第
+      101–200 章，保留从详情页开始、隐藏目录剔除和逐段 Base64；历史样本不是本轮实读证明。App 界面未验。
+    operations:
+      catalog:
+        status: 受阻
+        layer: Nori 原生运行时
+        diagnostic:
+          code: source_error
+          type: NSURLError
+      filters:
+        status: 受阻
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.wxsy.net/
+        reason: 'This exact real-network invocation failed: {"code":"source_error","type":"NSURLError"}. It
+          does not establish a site-wide outage or an account requirement.'
+        diagnostic:
+          code: source_error
+          type: NSURLError
+      search:
+        status: 受阻
+        layer: Nori 原生运行时
+        method: POST
+        url: https://www.wxsy.net/search.html
+        reason: 'This exact real-network invocation failed: {"code":"source_error","type":"NSURLError"}. It
+          does not establish a site-wide outage or an account requirement.'
+        diagnostic:
+          code: source_error
+          type: NSURLError
+      detail:
+        status: 受阻
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.wxsy.net/novel/1803/
+        reason: 'This exact real-network invocation failed: {"code":"source_error","type":"NSURLError"}. It
+          does not establish a site-wide outage or an account requirement.'
+        diagnostic:
+          code: source_error
+          type: NSURLError
+      chapters:
+        status: 受阻
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.wxsy.net/novel/1803/
+        reason: 'This exact real-network invocation failed: {"code":"source_error","type":"NSURLError"}. It
+          does not establish a site-wide outage or an account requirement.'
+        diagnostic:
+          code: source_error
+          type: NSURLError
+      content:
+        status: 受阻
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.wxsy.net/novel/1803/read_875378.html
+        reason: 'This exact real-network invocation failed: {"code":"source_error","type":"NSURLError"}. It
+          does not establish a site-wide outage or an account requirement.'
+        diagnostic:
+          code: source_error
+          type: NSURLError
+        samples:
+          - status: 受阻
+            layer: Nori 原生运行时
+            url: https://www.wxsy.net/novel/1803/read_875378.html
+            reason: Upstream fixture offers this real URL; current native request failed NSURLError.
+          - status: 未执行
+            layer: Nori 原生运行时
+            reason: Current TOC was not obtained.
+          - status: 未执行
+            layer: Nori 原生运行时
+            reason: Current TOC was not obtained.
+      category:
+        status: 受阻
+        layer: HTTP 请求
+        method: GET
+        url: https://www.wxsy.net/sort/1/1.html
+        reason: This category URL is offered by the upstream captured real nav, not guessed. The new request
+          failed TLS before HTTP response.
+    changes:
+      - Removed fake webSession/checkSession imports and exports; no account login is inferred from
+        public connection failures.
+      - 'Preserved historical rule correction: book detail is the first TOC page, chapter_1 already
+        starts at 101; hidden rows and per-segment Base64 kept.'
+      - Updated notes with actual request-level curl TLS/connect failures and native NSURLError;
+        historical fixture results are not counted as live passed operations.
+  - id: xbiqugecc
+    name: 笔趣阁中文网
+    homepage: https://www.xbiquge.cc/
+    loginRequired: false
+    keywordSearch: 已实现，实际请求结果见 operations
+    notes: 2026-11-27 实测：curl 首页和原规则 POST 搜索为 HTTP 200，但仅返回 39 字节的 /_guard/auto.js 验证壳；裸域及部分详情/目录请求出现
+      TLS 错误。NoriSourceTool 搜索、筛选、详情、目录明确返回 verification_required，首页另有
+      NSURLError；未取得当前真实分类导航和正文，不宣称整站不可用。网页公开验证不作为账号登录，已移除伪会话。保留 onclick、隐藏目录、逐段 Base64 和同章分页；App
+      界面未验。
+    operations:
+      catalog:
+        status: 受阻
+        layer: Nori 原生运行时
+        diagnostic:
+          code: verification_required
+          path: /response
+      filters:
+        status: 受阻
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.xbiquge.cc/
+        reason: 'This exact real-network invocation failed:
+          {"code":"verification_required","path":"/response"}. It does not establish a site-wide
+          outage or an account requirement.'
+        diagnostic:
+          code: verification_required
+          path: /response
+      search:
+        status: 受阻
+        layer: Nori 原生运行时
+        method: POST
+        url: https://www.xbiquge.cc/search.html
+        reason: 'This exact real-network invocation failed:
+          {"code":"verification_required","path":"/response"}. It does not establish a site-wide
+          outage or an account requirement.'
+        diagnostic:
+          code: verification_required
+          path: /response
+      detail:
+        status: 受阻
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.xbiquge.cc/book/3558/
+        reason: 'This exact real-network invocation failed:
+          {"code":"verification_required","path":"/response"}. It does not establish a site-wide
+          outage or an account requirement.'
+        diagnostic:
+          code: verification_required
+          path: /response
+      chapters:
+        status: 受阻
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.xbiquge.cc/book/3558/ml1.html
+        reason: 'This exact real-network invocation failed:
+          {"code":"verification_required","path":"/response"}. It does not establish a site-wide
+          outage or an account requirement.'
+        diagnostic:
+          code: verification_required
+          path: /response
+      content:
+        status: 未执行
+        layer: Nori 原生运行时
+        reason: Current real TOC remained behind the guard; no verified chapter URL was available. Did not
+          invent first/middle/latest chapter routes.
+      category:
+        status: 未执行
+        layer: Nori 原生运行时
+        reason: No real category navigation was obtained; no guessed category route used.
+    changes:
+      - Removed fake webSession/checkSession imports and exports. Public guard verification is not
+        an account requirement.
+      - Kept original POST submit+s form, stable IDs, hidden-TOC transformation, per-paragraph
+        Base64 and same-chapter pagination because current real HTML behind the guard was not
+        obtained.
+      - Updated notes to distinguish curl 200 guard shell, individual TLS failures and native
+        verification_required.
+  - id: xbiqugeinfo
+    name: 新笔趣阁小说网
+    homepage: https://www.xbiquge.info/
+    loginRequired: false
+    keywordSearch: 已实现，实际请求结果见 operations
+    notes: 目录取实际current+1链接，不跟跳页箭头；正文同章_N.html续读。2026-11-27原生首页18本、11个导航选项、阳性搜索、真实/list1/分类两页各20本、详情及目录续页通过。夜无疆首章和第451章各3页正文与独立curl逐字核对一致。目录末页第880章的curl原文和原生正文都混入无关小说段落，不能判为可读；未凭解析成功宣称全书通过。修正最新章节误取作者链接及推荐行元数据。App界面与设备未验证。
+    operations:
+      catalog:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 18
+      filters:
+        status: 通过
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.xbiquge.info/
+        count: 11
+      search:
+        status: 通过
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.xbiquge.info/search.php
+        count: 1
+        noResults:
+          status: 受阻
+          layer: Nori 原生运行时
+          method: GET
+          url: https://www.xbiquge.info/
+          count: 0
+          reason: network
+      detail:
+        status: 通过
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.xbiquge.info/9/9440/
+        count: 0
+      chapters:
+        status: 通过
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.xbiquge.info/9/9440/index_1.html
+        count: 200
+        pageCounts:
+          - 100
+          - 100
+      content:
+        status: 失败
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.xbiquge.info/9/9440/553659.html
+        count: 3
+        reason: First three-page chapter passed. Current latest listed chapter 880 returns mixed unrelated
+          story paragraphs in both curl HTML and native text; no restoration found in inspected
+          reader/main scripts, not counted as readable. Earlier middle sample is chapter51; true
+          middle chapter451 is separately audited.
+        samples:
+          - label: first
+            status: 通过
+            layer: Nori 原生运行时
+            method: GET
+            url: https://www.xbiquge.info/9/9440/553659.html
+            count: 72
+            chars: 2509
+          - label: middle
+            status: 通过
+            layer: Nori 原生运行时
+            method: GET
+            url: https://www.xbiquge.info/9/9440/553709.html
+            count: 73
+            chars: 2823
+          - label: latest
+            status: 失败
+            layer: Nori 原生运行时
+            method: GET
+            url: https://www.xbiquge.info/9/9440/1093664.html
+            count: 26
+            chars: 1150
+            reason: 'semantic contamination: unrelated story paragraphs are already in raw public HTML; native
+              parser success alone is insufficient'
+          - label: book-middle
+            status: 通过
+            layer: Nori 原生运行时
+            method: GET
+            url: https://www.xbiquge.info/9/9440/554117.html
+            count: 144
+            chars: 5511
+      category:
+        status: 通过
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.xbiquge.info/list1/
+        count: 40
+        pageCounts:
+          - 20
+          - 20
+        reason: CLI requires filter controls initialized; temporary package uses actual native filters
+          definitions.
+    changes:
+      - Fix latest chapter selector choosing the author link
+      - Keep status and update time in recommendation rows
+  - id: xbiquwk
+    name: 笔尖中文
+    homepage: http://www.xbiquwk.com/
+    loginRequired: false
+    keywordSearch: 已实现，实际请求结果见 operations
+    notes: 2026-11-27 原生有/无结果搜索、首页、详情、1582
+      项目录、首/中/最新实际章通过。修复分页栏首页被当作下一页，真实分类连续两页各65本通过；末尾新书通知是占位页面，未当正文成功。不需要账号，App 界面未验证。
+    operations:
+      catalog:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 139
+      filters:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 1
+      category:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 130
+        note: 临时包预填该站本次实际 filters 输出，避免 CLI 新建会话丢弃动态筛选；执行真实分类 URL 和实际分页。App 界面未执行。
+        pages:
+          - 65
+          - 65
+        filter:
+          title: 玄幻小说
+          value: http://www.xbiquwk.com/list/1_1.html
+      search:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 50
+      noResults:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 0
+      detail:
+        status: 通过
+        layer: Nori 原生运行时
+      chapters:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 1582
+      content_first:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 24
+        chapter: 请假一天，顺便调整更新时间
+      content_middle:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 83
+        chapter: 第七百一十三章 新的残识线索
+      content_lastOnPage:
+        status: 失败
+        layer: Nori 原生运行时
+        chapter: 新书《让仙门再次伟大》已肥，可入！
+        reason: '{"code":"source_error","path":"/content"}'
+      latestActualChapter:
+        status: 通过
+        layer: Nori 原生运行时
+        chapter: 第一千四百四十章 莫言天道难更易，新痕正裂旧苍穹！
+    query: 苟在初圣魔门当人材
+  - id: xhytd
+    name: 黄易天地
+    homepage: http://www.xhytd.com/
+    loginRequired: false
+    keywordSearch: 已实现，实际请求结果见 operations
+    notes: 2026-11-27 对照上游 cloudflare.json 与 Java GET /search.html?name=，原生首页、筛选和关键词搜索请求均 network
+      失败；curl HTTP 空响应、HTTPS 握手失败。仅说明本次请求受阻，未推断网站停用或要求账号。其他操作未验证，保留原规则。
+    operations:
+      catalog:
+        status: 受阻
+        layer: Nori 原生运行时
+        reason: '{"code":"network","path":"/response"}'
+      filters:
+        status: 失败
+        layer: Nori 原生运行时
+        reason: '{"code":"network","path":"/response"}'
+      search:
+        status: 失败
+        layer: Nori 原生运行时
+        reason: '{"code":"network","path":"/response"}'
+    query: 斗罗
+  - id: xiaoshuohu
+    name: 小说虎
+    homepage: https://www.xiaoshuohu.com/
+    loginRequired: false
+    keywordSearch: 上游未提供可用关键词接口，保留本站网址查书
+    notes: 2026-11-27 完整 Chrome UA、中文 Accept-Language 下，www/裸域首页及已有别名 www.xsh999.com 均转
+      /WAF/VERIFY/CAPTCHA，HTTP 200 但为“身份验证”验证码页；浏览器同样显示 GOEDGE_WAF_CAPTCHA_CODE 表单，NoriSourceTool 真实
+      catalog 报
+      verification_required。该表单不是账号登录，已移除伪会话。真实搜索表单、分类链接、详情、目录和正文仍受阻，保留网址查书；作品ID为路径第二段数字，未更换身份或凭空恢复关键词搜索。
+    operations:
+      catalog:
+        status: 受阻
+        layer: Nori 原生运行时
+        diagnostic:
+          code: verification_required
+          path: /response
+      filters:
+        status: 未执行
+        layer: Nori 原生运行时
+        method: GET
+        reason: No native execution for this operation; read the associated HTTP/browser investigation.
+      search:
+        status: 未执行
+        layer: Nori 原生运行时
+        method: GET
+        reason: Keyword search remains disabled; URL-based book search preserved. See live investigation; no
+          unproven public search API added.
+      detail:
+        status: 未执行
+        layer: Nori 原生运行时
+        method: GET
+        reason: No native execution for this operation; read the associated HTTP/browser investigation.
+      chapters:
+        status: 未执行
+        layer: Nori 原生运行时
+        method: GET
+        reason: No native execution for this operation; read the associated HTTP/browser investigation.
+      content:
+        status: 未执行
+        layer: Nori 原生运行时
+        method: GET
+        reason: No native execution for this operation; read the associated HTTP/browser investigation.
+    changes:
+      - Removed fake webSession/checkSession imports/exports where present.
+      - Retained supported upstream search contracts and stable identity; no fake public login.
+  - id: xszj
+    name: 小说之家
+    homepage: https://xszj.org/
+    loginRequired: false
+    keywordSearch: 上游未提供可用关键词接口，保留本站网址查书
+    notes: 2026-11-27 完整 Chrome UA、中文 Accept-Language 下，裸域/www HTTPS 首页均在 TLS 阶段失败，HTTP 请求为空响应；浏览器报
+      ERR_CONNECTION_CLOSED，NoriSourceTool 真实 catalog 报
+      source_error（NSURLError）。没有获取到真实搜索或账号表单，已移除无依据的网页登录会话，不把公开连接失败当作需要账号。保留网址查书、/b/<书号>/cs/1 和首个
+      indexselect 目录分页；上游1015限流仍直接报错。真实分类、详情、目录与正文未验证。
+    operations:
+      catalog:
+        status: 受阻
+        layer: Nori 原生运行时
+        diagnostic:
+          code: source_error
+          type: NSURLError
+      filters:
+        status: 未执行
+        layer: Nori 原生运行时
+        method: GET
+        reason: No native execution for this operation; read the associated HTTP/browser investigation.
+      search:
+        status: 未执行
+        layer: Nori 原生运行时
+        method: GET
+        reason: Keyword search remains disabled; URL-based book search preserved. See live investigation; no
+          unproven public search API added.
+      detail:
+        status: 未执行
+        layer: Nori 原生运行时
+        method: GET
+        reason: No native execution for this operation; read the associated HTTP/browser investigation.
+      chapters:
+        status: 未执行
+        layer: Nori 原生运行时
+        method: GET
+        reason: No native execution for this operation; read the associated HTTP/browser investigation.
+      content:
+        status: 未执行
+        layer: Nori 原生运行时
+        method: GET
+        reason: No native execution for this operation; read the associated HTTP/browser investigation.
+    changes:
+      - Removed fake webSession/checkSession imports/exports where present.
+      - Retained supported upstream search contracts and stable identity; no fake public login.
+  - id: xtxxs9
+    name: 新天禧小说
+    homepage: https://www.xtxxs9.com/
+    loginRequired: false
+    keywordSearch: 上游未提供可用关键词接口，保留本站网址查书
+    notes: '2026-11-27 本轮完整 Chrome UA 请求：www/裸域首页、历史实站导航的 /fenlei/1/1/ 和书号94641799详情均转身份验证页；目录与首章随后出现
+      HTTP/2/TLS 失败。NoriSourceTool 真实 catalog 报 verification_required，detail 报
+      source_error（NSURLError）；未证明账号登录。关键词入口本轮无法读取，保留网址查书；此前 sososhu 验证页仅作历史证据。列表改用已抓取结构 #hotcontent
+      .item 保留作者、简介、字数、更新时间和封面；旧分类/目录/正文抓取只用于离线回归，不算本轮原生通过。'
+    operations:
+      catalog:
+        status: 受阻
+        layer: Nori 原生运行时
+        diagnostic:
+          code: source_error
+          type: NSURLError
+      filters:
+        status: 未执行
+        layer: Nori 原生运行时
+        method: GET
+        reason: No native execution for this operation; read the associated HTTP/browser investigation.
+      search:
+        status: 未执行
+        layer: Nori 原生运行时
+        method: GET
+        reason: Keyword search remains disabled; URL-based book search preserved. See live investigation; no
+          unproven public search API added.
+      detail:
+        status: 受阻
+        layer: Nori 原生运行时
+        method: GET
+        url: https://www.xtxxs9.com/book/94641799/
+        reason: '{"code":"source_error","type":"NSURLError"}'
+        diagnostic:
+          code: source_error
+          type: NSURLError
+      chapters:
+        status: 未执行
+        layer: Nori 原生运行时
+        method: GET
+        reason: No native execution for this operation; read the associated HTTP/browser investigation.
+      content:
+        status: 未执行
+        layer: Nori 原生运行时
+        method: GET
+        reason: No native execution for this operation; read the associated HTTP/browser investigation.
+    changes:
+      - 'Preserved author, summary, cover, word count and update fields from known #hotcontent .item
+        rows; current live gate prevents native parser proof; historical capture regression is
+        separate.'
+  - id: yeudusk
+    name: 阅读库
+    homepage: http://www.yeudusk.com/
+    loginRequired: false
+    keywordSearch: 已实现，实际请求结果见 operations
+    notes: 2026-11-27 原生有/无结果搜索、首页、实际书库两页各50本、详情、3710 项目录和首/中/末正文通过。/book/{id}/ 与 /html/分组/{id}/
+      维持同一书号身份。首页登录框不影响公开列表与阅读；App 界面未验证。
+    operations:
+      catalog:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 80
+      filters:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 1
+      category:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 100
+        note: 临时包预填该站本次实际 filters 输出，避免 CLI 新建会话丢弃动态筛选；执行真实分类 URL 和实际分页。App 界面未执行。
+        pages:
+          - 50
+          - 50
+        filter:
+          title: 书库
+          value: http://www.yeudusk.com/modules/article/articlefilter.php
+      search:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 100
+      noResults:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 0
+      detail:
+        status: 通过
+        layer: Nori 原生运行时
+      chapters:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 3710
+      content_first:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 74
+        chapter: 万古帝婿第一章 万古帝魂，一夕归来
+      content_middle:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 100
+        chapter: 第一千八百五十七章 开始前进
+      content_lastOnPage:
+        status: 通过
+        layer: Nori 原生运行时
+        count: 121
+        chapter: 第三千七百一十二章 我叫夜玄，再会了
+    query: 夜玄
+moduleSHA256:
+  0xs.js: 5effe6ad5745dbc1a5ad9866fef497eb5f26b44279fa510ef98f2bd3dbcc5a11
+  101kks.js: 2b0ac2e13d379e6045e24466cd97700e6160c038ae0ebc88be6dd5238e93ddd8
+  52bqg.js: 6881a1b5a2a913b4aa1fc2ea793350335f71eecba171d9643eccd0e10e7d719e
+  69shuba.js: 8fcd33f6a8ca18bda6041b72f2eecf6ae47006eb856a05f186d6ad3cf75becae
+  96dushu.js: 8f39622f973ba0ab2f023483bacc357ddda204c111043e4ac5ed45bc3886b0e0
+  99wx.js: 405a5f3d81c43a6563a749985e74efc5f942fcb7a5206fd149d5d05bd288b6c9
+  biquge365.js: 190c2ee4badc1ffc3c9431a71911973f9854a059b9653417cd697508cd979eb8
+  bqginfo.js: b1ec517bb44c351fc7c84215d5ac1e3ee9ac5cac73909632f02ebaafae7ed1b7
+  common.js: 1326b2562ccee6622a5e11a37875a9e6ceb27fd48d7548de5d4110a9c23432c2
+  d8zw.js: 04f522aa429c4e5f90ad443c483d303154e6678bba00212c0ad530c9b5388fdf
+  dongtanxs.js: 604c5a91638a1cdcbda6b806e314dc6bfe5347c6c96e0ba8836c89dfb10acbeb
+  dxmwx.js: 940462958768ad8531881b8d28620a44a5f1557de20082651dfdf81a2ca81263
+  fsshu.js: 13abafe7562f41b3fe1669b410df3bebc154043ab3dc022833213972b786c512
+  hetushu.js: eb6b9751f311281ea830455c0a254f788221f05d6c1835e12c63ac7bf6772aab
+  ibiqugu.js: 29b66c56903e68caaac8c8bfe24d0218100be00e2ca62adcde535a218e111032
+  linovelib.js: 586edbaceb8aacc1b9eac09b3d6ea66fea73143dd08a64554ab33c969976dfb2
+  mcxs.js: d64c21caaee82051e2a64dc9222dd7a1f2be80ca06eb5fa5b65139de09774817
+  onclick.js: 97c9d58d29417eac524dbd71875ee146f0dbcb1c0790395309e02dc0e3219296
+  quanben5.js: c60c3a7812c949e7f30bbb7bacf3b6d8833d9b4e2a8dddae86bd2fd438a869c3
+  shuhaige.js: ecd326c2a69031bfa4ac36eb76cc03df4d286ce264e125ab7a8d19f65e99e618
+  snxsw.js: 02e121bb6c989b48ca6a6a7998a6756a397927949710f39af2463b6dc2880c4a
+  suduguu.js: d18092171fd80740e9ecd93f6d0e50d42dab296b0f04e8f8c13efba250086263
+  ttkan.js: ffedff4330a8d9cc1b73af3609b07fa05dd453517ede75154626cbb84590bfd2
+  ujxsw.js: 523fb34d37e72b98db77d415b06b5f276907395576a0e328a9fcf2fec261e0a7
+  wxsy.js: b5b4510d4e1efe2061e499756a626664485f9b933982400efd9c1c332a09694f
+  xbiqugecc.js: bfb5c67586a679e00bb6420ade73d5cb1ebd49cc63d26f4c5eb330506490e896
+  xbiqugeinfo.js: e2ab734f7309a211a21e9833dbbe2e767ac74b523368460b54fcf416eaac06e5
+  xbiquwk.js: bce28e2bc2d979ad05af2987e18c065830c9f7e72f6925127a06cb3ab2a74f71
+  xhytd.js: 9a3d4f9fb0a9e05268064f7c7c7c91f6cb937faf986a767130f82fd41c8bf4b0
+  xiaoshuohu.js: 8eb6e9de42946b67cc7a40090912019127f8c6b130ef0aa166a2b595d749730c
+  xszj.js: 50885b47da967b5cbead084deb1fd402592298650909293f0ba0e927817eac94
+  xtxxs9.js: c0cf00852f0fc7d5788a7d76cd1a6fef0f03672f221df0e202a09c4b2df0b106
+  yeudusk.js: d47132567b5bba125d096c5ef08f9233868ad65b22872ef8d85364729b00a46c

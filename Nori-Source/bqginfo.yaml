@@ -1,0 +1,97 @@
+# yaml-language-server: $schema=../docs/nori-source/authoring.schema.json
+# 公开访问：网站验证或 HTTP 403 不等于账号登录。
+# 版本 1.0.1；需重新打包后更新 App 内已有书源。
+# 打包与逐站验证记录见 validation/2026-11-27.yaml。
+format: nori-source
+schemaVersion: 2
+id: org.norireader.source.sonovel.bqginfo
+name: 笔趣阁info
+version: 1.0.1
+author: so-novel 规则迁移
+description: 公开访问源；无需账号登录。上游规则为GET
+  /search/?searchkey=，搜索无作者；详情og:novel元数据及dl#newlist目录，正文#booktxt、同章_N.html续页。声明“本章未完”却缺少同章链接时拒绝返回半章。2026-11-27完整浏览器UA的HTTPS
+  www/裸域首页及正确搜索请求均在15秒内无响应；原生首页、筛选及搜索为NSURLError。未取得实时作品样本，分类、详情、目录及正文未执行；这不证明全站停用或需要登录。App未验证。
+requires:
+  - core-v2
+modules:
+  bqginfo.js:
+    file: bqginfo.js
+  common.js:
+    file: common.js
+sites:
+  - id: bqginfo
+    name: 笔趣阁info
+    kinds:
+      - novel
+    homepage: https://www.bqg.info/
+    requires:
+      - script-v2
+      - http-v1
+      - html-v1
+      - css-v1
+      - url-v1
+      - content-v1
+      - state-v1
+      - task-v1
+      - codec-v1
+    network:
+      endpoints:
+        web:
+          baseURL: https://www.bqg.info/
+          allowedHosts:
+            - www.bqg.info
+            - bqg.info
+          headers:
+            Referer: https://www.bqg.info/
+            User-Agent:
+              Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)
+              Chrome/131.0.0.0 Safari/537.36
+            Accept-Language: zh-CN,zh;q=0.9,en;q=0.8
+            Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8
+        images:
+          baseURL: https://www.bqg.info/
+          allowedHosts:
+            - www.bqg.info
+            - bqg.info
+          headers:
+            Referer: https://www.bqg.info/
+            User-Agent:
+              Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)
+              Chrome/131.0.0.0 Safari/537.36
+            Accept-Language: zh-CN,zh;q=0.9,en;q=0.8
+            Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8
+      policy:
+        maxConcurrency: 1
+        minIntervalMs: 600
+        timeoutMs: 30000
+        maxRequests: 12
+        maxResponseBytes: 4194304
+        scriptTimeMs: 10000
+        maxMemoryBytes: 33554432
+    presentation:
+      group: 小说
+    operations:
+      search:
+        script:
+          module: bqginfo.js
+          export: search
+      catalog:
+        script:
+          module: bqginfo.js
+          export: catalog
+      filters:
+        script:
+          module: bqginfo.js
+          export: filters
+      detail:
+        script:
+          module: bqginfo.js
+          export: detail
+      chapters:
+        script:
+          module: bqginfo.js
+          export: chapters
+      content:
+        script:
+          module: bqginfo.js
+          export: content
