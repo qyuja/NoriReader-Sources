@@ -1,6 +1,6 @@
 {
   "author": "so-novel 规则迁移",
-  "description": "23站小说合集。追书神器支持可选手机号验证码登录，需要支持auth-cookie-v1的App。修正部分番茄作品缺少辅助目录索引时的加载失败。微信读书直接显示官方授权二维码，不使用快捷登录展示。番茄免费网文使用官方 App 接口及本地签名解密；追书神器目录从电脑阅读页 HTML 分段读取，保留原章节 ID，电脑页更新可能晚于手机接口。付费内容以服务端权限为准。本轮验证见 validation/2026-11-29-weread-qr-entry.yaml。",
+  "description": "23站小说合集",
   "format": "nori-source",
   "id": "org.norireader.source.sonovel",
   "modules": {
