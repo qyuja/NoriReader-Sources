@@ -6,13 +6,13 @@ format: nori-source
 schemaVersion: 2
 id: org.norireader.source.sonovel.ujxsw
 name: 悠久小说网
-version: 1.0.1
+version: 26.0.1
 author: so-novel 规则迁移
 description:
   公开访问源；无需账号登录。2026-11-27 原生有/无结果搜索、首页、真实分类两页、详情、1027 项目录与首/中/最新实际章通过；详情 /book/{id}/ 与目录
   /read/{id}/ 保持分离。末尾“新书已肥”含源站占位内容，未当正文成功。不需要账号，App 界面未验证。
 requires:
-  - core-v2
+  - core
 modules:
   ujxsw.js:
     file: ujxsw.js
@@ -25,16 +25,16 @@ sites:
       - novel
     homepage: http://www.ujxsw.org/
     requires:
-      - script-v2
-      - http-v1
-      - html-v1
-      - css-v1
-      - url-v1
-      - content-v1
-      - state-v1
-      - task-v1
-      - codec-v1
-      - http-insecure-v1
+      - script
+      - http
+      - html
+      - css
+      - url
+      - content
+      - state
+      - task
+      - codec
+      - http-insecure
     network:
       endpoints:
         web:

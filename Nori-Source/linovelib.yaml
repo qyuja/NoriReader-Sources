@@ -6,13 +6,13 @@ format: nori-source
 schemaVersion: 2
 id: org.norireader.source.sonovel.linovelib
 name: 哔哩轻小说
-version: 1.0.1
+version: 26.0.1
 author: so-novel 规则迁移
 description:
   公开访问源；无需账号登录。2026-11-27原生首页72本保留作者/封面等元数据，18个导航选项、详情及212个去重章节通过；首/中/最新公开正文与独立curl逐字一致。真实电击文库分类curl为CF403，原生access_denied；POST
   /S6/图片验证码明确返回verification_required，公开验证不是账号登录。插图data-src恢复20张真实图片并核对原生顺序，首/中/尾3张curl下载及ImageIO解码绘制通过；App原生资源下载、界面和设备未验证。仅合并同章_N续页，不把下一章并入。
 requires:
-  - core-v2
+  - core
 modules:
   linovelib.js:
     file: linovelib.js
@@ -25,15 +25,15 @@ sites:
       - novel
     homepage: https://www.linovelib.com/
     requires:
-      - script-v2
-      - http-v1
-      - html-v1
-      - css-v1
-      - url-v1
-      - content-v1
-      - state-v1
-      - task-v1
-      - codec-v1
+      - script
+      - http
+      - html
+      - css
+      - url
+      - content
+      - state
+      - task
+      - codec
     network:
       endpoints:
         web:

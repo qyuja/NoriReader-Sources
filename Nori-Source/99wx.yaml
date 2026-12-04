@@ -6,13 +6,13 @@ format: nori-source
 schemaVersion: 2
 id: org.norireader.source.sonovel.99wx
 name: 鸟书网
-version: 1.0.1
+version: 26.0.1
 author: so-novel 规则迁移
 description:
   公开访问源；无需账号登录。2026-11-27 原生有/无结果搜索、首页、真实分类、详情、906 项目录和首/中/末正文样本通过。兼容当前
   /tag/分组_书号/；保留搜索限流间隔，不需要账号。App 界面未验证。
 requires:
-  - core-v2
+  - core
 modules:
   99wx.js:
     file: 99wx.js
@@ -25,16 +25,16 @@ sites:
       - novel
     homepage: http://www.99wx.info/
     requires:
-      - script-v2
-      - http-v1
-      - html-v1
-      - css-v1
-      - url-v1
-      - content-v1
-      - state-v1
-      - task-v1
-      - codec-v1
-      - http-insecure-v1
+      - script
+      - http
+      - html
+      - css
+      - url
+      - content
+      - state
+      - task
+      - codec
+      - http-insecure
     network:
       endpoints:
         web:

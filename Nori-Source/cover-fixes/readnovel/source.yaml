@@ -1,0 +1,95 @@
+# yaml-language-server: $schema=../../../docs/nori-source/authoring.schema.json
+description: By：Tom
+format: nori-source
+id: org.norireader.ziyong123.90d69d8bcfa242840e2a
+modules:
+  client.js:
+    file: client.js
+  programs.js:
+    file: programs.js
+  source.js:
+    file: source.js
+name: 📂小说阅读
+provenance:
+  format: legado-v3
+  identities:
+    legado-90d69d8bcfa24284:
+      legacySiteID: legado-90d69d8bcfa24284
+      sourceIndex: 0
+      sourceKey: https://www.readnovel.com
+  sha256: cd85d2517ec97628a969597d01abb5b6e891fcef57ad2687dc9d84a3e08c4617
+  tool: legado-to-nori-v2
+  toolVersion: 0.3.0
+requires:
+- core
+schemaVersion: 2
+sites:
+- id: legado-90d69d8bcfa24284
+  kinds:
+  - novel
+  name: 📂小说阅读
+  network:
+    endpoints:
+      api:
+        allowedHosts:
+        - www.readnovel.com
+        baseURL: https://www.readnovel.com/
+        headers: {}
+      images:
+        baseURL: https://bookcover.yuewen.com/
+        allowedHosts:
+        - bookcover.yuewen.com
+        headers:
+          Referer: https://www.readnovel.com/
+  operations:
+    catalog:
+      script:
+        export: catalog
+        module: source.js
+    chapters:
+      script:
+        export: chapters
+        module: source.js
+    content:
+      script:
+        export: content
+        module: source.js
+    detail:
+      script:
+        export: detail
+        module: source.js
+    filters:
+      script:
+        export: filters
+        module: source.js
+    resolveResource:
+      script:
+        export: resolveResource
+        module: source.js
+    search:
+      script:
+        export: search
+        module: source.js
+  presentation:
+    group: 小说
+  requires:
+  - script
+  - http
+  - http-extended
+  - html
+  - css
+  - xpath
+  - json
+  - jsonpath
+  - codec
+  - binary
+  - crypto
+  - crypto-des
+  - auth-request
+  - state
+  - cache
+  - url
+  - content
+  - tls-insecure
+  settings: []
+version: 26.0.1

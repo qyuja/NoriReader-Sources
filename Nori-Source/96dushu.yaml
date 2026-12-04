@@ -6,7 +6,7 @@ format: nori-source
 schemaVersion: 2
 id: org.norireader.source.sonovel.96dushu
 name: 96读书
-version: 1.0.1
+version: 26.0.1
 author: so-novel 规则迁移
 description:
   公开访问源；无需账号登录。2026-11-27 实测：curl 首页/搜索/详情返回 Cloudflare 403，但匿名 NoriSourceTool
@@ -14,7 +14,7 @@ description:
   next=null，无结果搜索为空。正文以作品页 Referer 请求成功，首页 Referer 对同一首章两次被拒绝；二婚首/中/末章为 73/97/120 段，与独立解析的原生 HTTP
   捕获逐段相等。补回列表元数据并声明实际封面域 cdn.96dushu.com；保留逐段 Base64 和同章分页兼容。App 界面未验。
 requires:
-  - core-v2
+  - core
 modules:
   96dushu.js:
     file: 96dushu.js
@@ -29,15 +29,15 @@ sites:
       - novel
     homepage: https://www.96dushu.com/
     requires:
-      - script-v2
-      - http-v1
-      - html-v1
-      - css-v1
-      - url-v1
-      - content-v1
-      - state-v1
-      - task-v1
-      - codec-v1
+      - script
+      - http
+      - html
+      - css
+      - url
+      - content
+      - state
+      - task
+      - codec
     network:
       endpoints:
         web:

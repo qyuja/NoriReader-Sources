@@ -6,7 +6,7 @@ format: nori-source
 schemaVersion: 2
 id: org.norireader.source.sonovel.69shuba
 name: 69书吧
-version: 1.0.1
+version: 26.0.1
 author: so-novel 规则迁移
 description:
   公开访问源；无需账号登录。2026-11-27 使用完整 Chrome UA、中文 Accept-Language 重新请求：www 与裸域首页及原 POST
@@ -14,7 +14,7 @@ description:
   found；NoriSourceTool 真实 catalog/search 均报
   access_denied。这里只证明这些公开请求被拒绝，没有账号登录证据，已移除伪会话。保留上游搜索参数和倒序目录整体反转规则；真实分类链接、详情、目录次序与正文尚未验证。
 requires:
-  - core-v2
+  - core
 modules:
   69shuba.js:
     file: 69shuba.js
@@ -27,15 +27,15 @@ sites:
       - novel
     homepage: https://www.69shuba.com/
     requires:
-      - script-v2
-      - http-v1
-      - html-v1
-      - css-v1
-      - url-v1
-      - content-v1
-      - state-v1
-      - task-v1
-      - codec-v1
+      - script
+      - http
+      - html
+      - css
+      - url
+      - content
+      - state
+      - task
+      - codec
     network:
       endpoints:
         web:

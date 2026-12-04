@@ -3,9 +3,9 @@ format: nori-source
 schemaVersion: 2
 id: org.norireader.source.fanqie
 name: 番茄小说
-version: 1.1.2
+version: 26.0.1
 description: 搜索、详情、目录及免费网文正文使用官方App接口；在本机注册匿名设备、生成签名并解密正文，不需要网页SVIP。书库分类沿用官网公开接口。付费内容仍受网站权限限制；真实账号、付费阅读和App界面未验收。
-requires: [core-v2]
+requires: [core]
 modules:
   fanqie.js: {file: fanqie.js}
   fanqie-fonts.js: {file: fanqie-fonts.js}
@@ -20,7 +20,7 @@ sites:
     name: 番茄小说
     homepage: https://fanqienovel.com/
     kinds: [novel]
-    requires: [script-v2, http-v1, html-v1, css-v1, url-v1, content-v1, codec-v1, json-v1, binary-v1, http-extended-v1, http-insecure-v1, auth-web-v1, state-v1, crypto-v1, zip-v1]
+    requires: [script, http, html, css, url, content, codec, json, binary, http-extended, http-insecure, auth-web, state, crypto, zip]
     network:
       endpoints:
         web:

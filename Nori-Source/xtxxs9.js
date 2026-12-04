@@ -18,7 +18,7 @@ export const site = {
   hosts: [],
   coverHosts: [],
   searchDisabled: true,
-  requires: ['http-insecure-v1'],
+  requires: ['http-insecure'],
   notes:
     '2026-11-27 本轮完整 Chrome UA 请求：www/裸域首页、历史实站导航的 /fenlei/1/1/ 和书号94641799详情均转身份验证页；目录与首章随后出现 HTTP/2/TLS 失败。NoriSourceTool 真实 catalog 报 verification_required，detail 报 source_error（NSURLError）；未证明账号登录。关键词入口本轮无法读取，保留网址查书；此前 sososhu 验证页仅作历史证据。列表改用已抓取结构 #hotcontent .item 保留作者、简介、字数、更新时间和封面；旧分类/目录/正文抓取只用于离线回归，不算本轮原生通过。'
 };

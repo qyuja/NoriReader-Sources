@@ -7,7 +7,7 @@ export const site = {
   intervalMs: 400,
   hosts: [],
   coverHosts: ['cdn.wtzw.com', 'cdn.qimao.com'],
-  requires: ['json-v1'],
+  requires: ['json'],
   extraModules: [],
   notes: '2026-11-27 原生有/无结果搜索、搜索及书库前两页、真实筛选、详情和4598章完整目录通过。样本首/中/最新公开章80/71/67段与官网逐段逐字一致；该书仅前59章公开，第60章起为VIP，最新章锁定并返回access_denied。正文只取当前章SSR的chapterData，不执行网页脚本，不混入推荐书；无账号登录配置，App界面和设备未验证。'
 };

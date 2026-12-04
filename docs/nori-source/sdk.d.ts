@@ -1,4 +1,4 @@
-/** Nori JSON source host SDK 2.2.0. All interfaces here have a native implementation; see sdk.md. */
+/** Nori JSON source host SDK v26.0.1. All interfaces here have a native implementation; see sdk.md. */
 declare namespace Nori {
   type Scalar = string | number | boolean | null;
   type JsonValue = Scalar | JsonObject | readonly JsonValue[];
@@ -179,7 +179,7 @@ declare namespace Nori {
     readonly headers: Readonly<Record<string, string>>;
     /** Strict charset decoding; binary responses decode on first access. */
     readonly body: string;
-    /** A fresh copy of the exact response bytes. Requires binary-v1. */
+    /** A fresh copy of the exact response bytes. Requires binary. */
     bytes(): Uint8Array;
     /** Reuses the host's parsed representation. Invalid JSON raises a source error. */
     json(): JsonValue;
@@ -218,7 +218,7 @@ declare namespace Nori {
   interface StateAPI {
     /** Non-secret state only; isolated by source, account and package version. */
     get(key: string): JsonValue | undefined;
-    /** Committed only after successful validation; state-v1 calls are serialized per source/account. */
+    /** Committed only after successful validation; state calls are serialized per source/account. */
     set(key: string, value: JsonValue): void;
     remove(key: string): void;
   }
@@ -272,8 +272,8 @@ declare namespace Nori {
     };
   }
   interface RuntimeInfo {
-    readonly sdkVersion: string;
-    readonly protocolVersion: 2;
+    readonly sdkVersion: "26.0.1";
+    readonly protocolVersion: "26.0.1";
     readonly capabilities: readonly string[];
     readonly limits: Readonly<Record<string, number>>;
   }

@@ -6,13 +6,13 @@ format: nori-source
 schemaVersion: 2
 id: org.norireader.source.sonovel.hetushu
 name: 和图书
-version: 1.0.1
+version: 26.0.1
 author: so-novel 规则迁移
 description:
   公开访问源；无需账号登录。上游依赖站外HTML服务；此模块只直连真实HTTPS站点，不含代理地址或伪账号登录。2026-11-27完整浏览器UA的www/裸域首页及/search/?keyword=三体均为403
   Cloudflare挑战；原生首页、筛选、搜索返回access_denied，不是auth_required。无法从该请求取得实际分类或作品链接，详情、目录、正文顺序和完整性未验证。dl#dir及正文混淆标签规则仅按上游保留，App未验证。
 requires:
-  - core-v2
+  - core
 modules:
   hetushu.js:
     file: hetushu.js
@@ -25,15 +25,15 @@ sites:
       - novel
     homepage: https://www.hetushu.com/
     requires:
-      - script-v2
-      - http-v1
-      - html-v1
-      - css-v1
-      - url-v1
-      - content-v1
-      - state-v1
-      - task-v1
-      - codec-v1
+      - script
+      - http
+      - html
+      - css
+      - url
+      - content
+      - state
+      - task
+      - codec
     network:
       endpoints:
         web:

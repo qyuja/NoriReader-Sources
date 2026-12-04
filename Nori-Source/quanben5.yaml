@@ -6,11 +6,11 @@ format: nori-source
 schemaVersion: 2
 id: org.norireader.source.sonovel.quanben5
 name: 全本小说网
-version: 1.0.1
+version: 26.0.1
 author: so-novel 规则迁移
 description: 公开访问源；无需账号登录。2026-11-27实时/search.html仍使用原b位移算法；按当前页面附时间戳和Referer，JSONP仅JSON.parse。原生莽荒纪阳性搜索5本、无结果搜索0本、首页58本、真实/category/1.html两页各18本、详情及444章目录通过；首/中/目录末章原生正文与独立curl逐字一致。网站仅列444章且无续页，不代表原小说完整。分类保留作者、封面和简介。搜索有限流，App界面及设备未验证。
 requires:
-  - core-v2
+  - core
 modules:
   quanben5.js:
     file: quanben5.js
@@ -23,15 +23,15 @@ sites:
       - novel
     homepage: https://quanben5.com/
     requires:
-      - script-v2
-      - http-v1
-      - html-v1
-      - css-v1
-      - url-v1
-      - content-v1
-      - state-v1
-      - task-v1
-      - codec-v1
+      - script
+      - http
+      - html
+      - css
+      - url
+      - content
+      - state
+      - task
+      - codec
     network:
       endpoints:
         web:

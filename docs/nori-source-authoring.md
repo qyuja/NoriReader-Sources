@@ -1,6 +1,6 @@
 # Nori JSON 源制作完整指南
 
-本文对应当前 Nori JSON 源格式。宿主支持的能力以 [host.json](nori-source/host.json) 和实际安装的 App 为准。核对日期：2026-11-22。
+本文对应当前唯一的 Nori JSON 源接口，当前版本为 `v26.0.1`。宿主支持的能力以 [host.json](nori-source/host.json) 和实际安装的 App 为准。核对日期：2026-12-04。
 
 使用 AI 辅助制作时，先看 [AI Agent 操作指南](nori-source-agent-guide.md)，其中提供任务提示词、执行步骤和验证交付要求。
 
@@ -48,7 +48,9 @@
 
 Nori JSON 源的操作返回 `Book / Edition / Chapter / Document`，使用 `nori.http` 等 SDK。
 
-`schemaVersion` 标识文件结构，`version` 标识源的更新，`sdkVersion` 标识宿主能力基线。字段值和 `requires` 中的能力名称按 Schema 与宿主清单填写；用户安装的 App 也要支持所声明的能力。
+发布包、合集、SDK 和作者工具的当前版本统一为 `26.0.1`，文档展示为 `v26.0.1`。格式是“年.大版本.小版本”：年为两位年份，大版本用于接口或行为的大变更，小版本用于当前年的增量更新。能力名称直接使用 `core`、`script`、`http` 等，不附加版本后缀。
+
+`schemaVersion` 标识文件结构，保留 Schema 规定的数字；它不表示同时维护多套 Nori 接口。`version` 标识源的更新，`sdkVersion` 与 `protocolVersion` 标识宿主当前接口版本。字段值和 `requires` 中的能力名称按 Schema 与宿主清单填写；用户安装的 App 也要支持所声明的能力。
 
 ## 2. 准备工具并跑通离线源
 
@@ -121,15 +123,15 @@ format: nori-source
 schemaVersion: 2
 id: org.example.myreader
 name: 我的小说源
-version: 1.0.0
-requires: [core-v2]
+version: 26.0.1
+requires: [core]
 modules:
   reader.js: {file: reader.js}
 sites:
   - id: novels
     name: 示例小说站
     kinds: [novel]
-    requires: [script-v2, http-v1, html-v1, css-v1, url-v1, content-v1]
+    requires: [script, http, html, css, url, content]
     network:
       endpoints:
         web:
@@ -195,26 +197,26 @@ const html = response.body;
 
 | 功能 | 需要声明的能力 |
 | --- | --- |
-| ES 模块操作 | `script-v2` |
-| plan 操作 | `plan-v1` |
-| HTTP 请求 | `http-v1` |
-| HTML + CSS | `html-v1, css-v1` |
-| 读取 JSON | `json-v1` |
-| JSONPath | `json-v1, jsonpath-v1` |
-| URL 工具 | `url-v1` |
-| 正文块构造 | `content-v1`；HTML 另需 `html-v1` |
-| 持久状态 / 临时缓存 | `state-v1` / `cache-v1` |
+| ES 模块操作 | `script` |
+| plan 操作 | `plan` |
+| HTTP 请求 | `http` |
+| HTML + CSS | `html, css` |
+| 读取 JSON | `json` |
+| JSONPath | `json, jsonpath` |
+| URL 工具 | `url` |
+| 正文块构造 | `content`；HTML 另需 `html` |
+| 持久状态 / 临时缓存 | `state` / `cache` |
 | 其他能力 | 查 [SDK](nori-source/sdk.md) 和 [host.json](nori-source/host.json) |
 
-能力可写在根或站点的 `requires` 中，两者取并集。通常把 `core-v2` 放根，站点特有能力放站点。JS 调用需要的能力不会由打包器自动补齐。
+能力可写在根或站点的 `requires` 中，两者取并集。通常把 `core` 放根，站点特有能力放站点。JS 调用需要的能力不会由打包器自动补齐。
 
-需要 HTTP 时，在对应站点追加 `http-insecure-v1`。需要跳过 HTTPS 证书检查时追加 `tls-insecure-v1`，例如：
+需要 HTTP 时，在对应站点追加 `http-insecure`。需要跳过 HTTPS 证书检查时追加 `tls-insecure`，例如：
 
 ```yaml
-requires: [script-v2, http-v1, http-insecure-v1, tls-insecure-v1]
+requires: [script, http, http-insecure, tls-insecure]
 ```
 
-HTTP 能力与证书能力分别生效。跳过证书检查不解决 403、405、验证码或失效签名，也不能让旧 App 突然支持新能力。端点主机限制仍然有效；优先修复站点证书或使用正常 HTTPS 地址。
+HTTP 能力与证书能力分别生效。跳过证书检查不解决 403、405、验证码或失效签名，也不能让旧 App 突然支持新能力。`allowedHosts` 为可选的端点匹配信息，不限制目标域名；优先修复站点证书或使用正常 HTTPS 地址。
 
 ## 7. 接入搜索与分类
 
@@ -351,7 +353,7 @@ return {
 
 要取完整正文图，检查懒加载 `data-src`、页面初始 JSON 或实际章节 API。HTML 里只有前两张图时，不能就把两张预览当整章。排除封面、缩略图和广告，并保留阅读顺序。
 
-封面同样是 Asset，放到 `book.cover`，role 为 `cover`。如果 CDN 要求 Referer 或 User-Agent，把它写到 **图片端点** headers；只给网页请求加头不会自动覆盖另一个图片端点。图片、封面和下载域都要在相应 allowedHosts 中明确声明。
+封面同样是 Asset，放到 `book.cover`，role 为 `cover`。如果 CDN 要求 Referer 或 User-Agent，可用独立图片端点配置 headers；只给网页端点加头不会自动覆盖另一个图片端点。`allowedHosts` 可以省略，仅用于优先选择端点默认配置，未列出的图片、封面和下载域同样允许访问。客户端找不到匹配端点时使用默认端点，不得因此省略封面。
 
 ## 11. 处理临时图片和文件地址
 
@@ -377,9 +379,9 @@ export async function resolveResource(input, nori) {
 }
 ```
 
-这个片段另需声明 `json-v1`、`api / images` 端点和 `operations.resolveResource`。解析器接收 Asset，因此把必要的稳定信息放到 Asset 自己的 locator；不要假设每个资源调用都携带原章节对象。expiresAt 只在服务返回有效未来时间时设置。
+这个片段另需声明 `json`、`api / images` 端点和 `operations.resolveResource`。解析器接收 Asset，因此把必要的稳定信息放到 Asset 自己的 locator；不要假设每个资源调用都携带原章节对象。expiresAt 只在服务返回有效未来时间时设置。
 
-如果服务器或 CDN 缓存了含过期签名的 HTML，重新解析同一份旧 HTML 仍会得到坏地址。先确认网站允许的缓存刷新办法，例如它支持的请求参数或 Cache-Control 头，再在请求层处理。需要缓存一章的图片列表时使用 `cache-v1` 和短 TTL，确保短于有效期；不要把某个站的十秒 TTL 当成所有站通用规则。
+如果服务器或 CDN 缓存了含过期签名的 HTML，重新解析同一份旧 HTML 仍会得到坏地址。先确认网站允许的缓存刷新办法，例如它支持的请求参数或 Cache-Control 头，再在请求层处理。需要缓存一章的图片列表时使用 `cache` 和短 TTL，确保短于有效期；不要把某个站的十秒 TTL 当成所有站通用规则。
 
 EPUB 等文件版本放在详情的 editions 中：
 
@@ -446,7 +448,7 @@ export function filters(input, nori) {
 
 登录通过站点的 `sessions` 声明，类型为 `web / form / script`。账号和 Cookie 由 App 原生层保管；普通操作只引用会话名和读取 `input.sessionStatus`。
 
-下面是虚构 JSON API 的完整 form 会话片段，放在 site 下，另需 `plan-v1, http-v1, json-v1, jsonpath-v1, auth-form-v1`：
+下面是虚构 JSON API 的完整 form 会话片段，放在 site 下，另需 `plan, http, json, jsonpath, auth-form`：
 
 ```yaml
 sessions:
@@ -478,7 +480,7 @@ sessions:
 
 普通请求写 `session:'member'`，宿主按声明注入凭据。图片也需要认证时，在资源 source 上指定绑定到该端点的 session。一个会话绑定一个端点，API 的令牌不会自动发送到另一个 CDN 端点。
 
-站点要求把令牌放 query/form/json 时，声明 `auth-request-v1` 并使用 `credentialBindings`；资源只支持 query 绑定。源脚本拿不到原生令牌读回接口。script 登录中的 `nori.credentials` 和 `nori.authentication.storeCredential()` 仅在认证阶段有效。
+站点要求把令牌放 query/form/json 时，声明 `auth-request` 并使用 `credentialBindings`；资源只支持 query 绑定。源脚本拿不到原生令牌读回接口。script 登录中的 `nori.credentials` 和 `nori.authentication.storeCredential()` 仅在认证阶段有效。
 
 登录完成要用 check 证明 authenticated，不以“有 Cookie”判断成功。不要把测试账号、Cookie、密码、令牌放进源包、locator、state、cache、日志或 GitHub。完整配置见 [aggregate.source.yaml](nori-source/examples/aggregate.source.yaml)。
 
@@ -522,7 +524,7 @@ if (data === undefined) {
 
 当前宿主主要上限：每次操作墙钟 30 秒、JS 执行 10 秒、12 次 SDK 请求、单响应 4 MiB、VM 内存 32 MiB。policy 只能收紧；当前同站点操作和 SDK 网络桥串行，不承诺 Promise.all 并发。原生图片另限 20 MiB，文件下载沿用 80 MiB。预算以 [host.json](nori-source/host.json) 和对应 App 为准。
 
-DOM/ZIP 句柄只在本次调用中有效，用完释放。SDK 不提供文件系统、Node、浏览器 DOM、任意原生 UI 或全局 fetch/setTimeout。需要等待时使用声明了 `task-v1` 的 `nori.task.sleep()`。
+DOM/ZIP 句柄只在本次调用中有效，用完释放。SDK 不提供文件系统、Node、浏览器 DOM、任意原生 UI 或全局 fetch/setTimeout。需要等待时使用声明了 `task` 的 `nori.task.sleep()`。
 
 ## 17. 逐步验证完整阅读流程
 
@@ -581,7 +583,7 @@ swift run SourceProbe --gateway-read /tmp/my-source.nori.json books 关键词
 | 错误 / 现象 | 意思 | 先检查 |
 | --- | --- | --- |
 | `value_invalid /book/kind` | 书籍类型与站点或本次请求不一致 | `sites[].kinds`、Book.kind、input.contentKind 都是 novel/comic 且一致 |
-| `unsupported_feature requires tls-insecure-v1` | 当前 App 宿主缺少声明能力 | App 版本及其清单；正常证书站删去不必要能力，确实需要则使用支持的 App |
+| `unsupported_feature requires tls-insecure` | 当前 App 宿主缺少声明能力 | App 版本及其清单；正常证书站删去不必要能力，确实需要则使用支持的 App |
 | `unsupported_feature /operations/filters` | 调用了未实现操作 | filters 声明、模块导出和当前 scope |
 | `response.text is not a function` | 使用了浏览器 Fetch 的接口 | 改为 `response.body`；JSON 用 `response.json()` |
 | `/result/BookPage` 等 | 动态返回结果不符合模型 | items/next、ID 字符串、必填值，避免把 HTML 错误页映射为 Book |
@@ -621,7 +623,7 @@ for filename, group in [
 
 collection = {
     'format': 'nori-collection', 'schemaVersion': 1,
-    'id': 'org.example.mycollection', 'name': '我的书源合集', 'version': '1.0.0',
+    'id': 'org.example.mycollection', 'name': '我的书源合集', 'version': '26.0.1',
     'groups': ['小说', '漫画', 'NSFW'], 'sources': sources
 }
 Path('dist/nori-sources.nori.json').write_text(

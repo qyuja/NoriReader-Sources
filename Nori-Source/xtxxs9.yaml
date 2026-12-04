@@ -6,7 +6,7 @@ format: nori-source
 schemaVersion: 2
 id: org.norireader.source.sonovel.xtxxs9
 name: 新天禧小说
-version: 1.0.1
+version: 26.0.1
 author: so-novel 规则迁移
 description:
   '公开访问源；无需账号登录。2026-11-27 本轮完整 Chrome UA 请求：www/裸域首页、历史实站导航的 /fenlei/1/1/
@@ -14,7 +14,7 @@ description:
   verification_required，detail 报 source_error（NSURLError）；未证明账号登录。关键词入口本轮无法读取，保留网址查书；此前 sososhu
   验证页仅作历史证据。列表改用已抓取结构 #hotcontent .item 保留作者、简介、字数、更新时间和封面；旧分类/目录/正文抓取只用于离线回归，不算本轮原生通过。'
 requires:
-  - core-v2
+  - core
 modules:
   xtxxs9.js:
     file: xtxxs9.js
@@ -27,16 +27,16 @@ sites:
       - novel
     homepage: https://www.xtxxs9.com/
     requires:
-      - script-v2
-      - http-v1
-      - html-v1
-      - css-v1
-      - url-v1
-      - content-v1
-      - state-v1
-      - task-v1
-      - codec-v1
-      - http-insecure-v1
+      - script
+      - http
+      - html
+      - css
+      - url
+      - content
+      - state
+      - task
+      - codec
+      - http-insecure
     network:
       endpoints:
         web:

@@ -4,6 +4,8 @@
 
 完整字段以[制作指南](nori-source-authoring.md)、[SDK 类型](nori-source/sdk.d.ts)、[发布 Schema](nori-source/schema.json)和[宿主清单](nori-source/host.json)为准。本文规定执行顺序和交付要求，不另设一套接口。
 
+只制作当前唯一的 Nori JSON 源接口。当前发布包、合集、SDK 与工具版本为 `26.0.1`，展示为 `v26.0.1`，按“年.大版本.小版本”递增。依赖使用 `core`、`http`、`script` 等无版本后缀名称；文件结构号 `schemaVersion` 按 Schema 填写，不用发布版本替换。
+
 ## 1. 给 Agent 的任务提示词
 
 把下面内容交给 Agent，填写目标网站和内容类型。已有样本或网络偏好时一起提供；没有的项目可以删除。
@@ -161,7 +163,7 @@ search / catalog → Book → detail → Edition → chapters → Chapter → co
 实现时遵守当前契约：
 
 - 通过 `nori.http.request` 发请求，文本使用 `response.body`，JSON 使用 `response.json()`；不要生成浏览器式 `response.text()` 或全局 fetch。
-- `network.endpoints` 声明实际主机和请求范围。需要的能力从宿主清单查，不靠修改 host.json 或伪造能力名让检查通过。
+- `network.endpoints` 声明基址、默认请求头及会话配置；可选 `allowedHosts` 仅用于匹配默认端点，不是访问白名单。未列出的请求或资源使用指定 / 默认端点，不因域名未列出而失败。需要的能力从宿主清单查，不靠修改 host.json 或伪造能力名让检查通过。
 - `Book.kind` 只能是 novel 或 comic，和站点 kinds、本次 contentKind 一致；NSFW 不是 kind。
 - 包、站点、书籍、Edition 和章节使用稳定 ID。书名或会过期的图片签名不能单独作为身份。
 - 列表和目录根据真实下一页信号返回 next；不能用固定条数、固定页数或“本页非空”假装完成分页。

@@ -6,7 +6,7 @@ format: nori-source
 schemaVersion: 2
 id: org.norireader.source.sonovel.101kks
 name: 101看书
-version: 1.0.1
+version: 26.0.1
 author: so-novel 规则迁移
 description:
   公开访问源；无需账号登录。2026-11-27 完整 Chrome UA、中文 Accept-Language 下，裸域/www 首页及原 GET
@@ -14,7 +14,7 @@ description:
   access_denied。没有账号登录证据，已移除伪会话；该响应不能证明所有地址不可用。保留繁体站点身份、搜索请求及独立 AJAX 目录
   /ajax_novels/chapterlist/<书号>.html；真实分类、详情、AJAX 目录和正文未验证。
 requires:
-  - core-v2
+  - core
 modules:
   101kks.js:
     file: 101kks.js
@@ -27,15 +27,15 @@ sites:
       - novel
     homepage: https://101kks.com/
     requires:
-      - script-v2
-      - http-v1
-      - html-v1
-      - css-v1
-      - url-v1
-      - content-v1
-      - state-v1
-      - task-v1
-      - codec-v1
+      - script
+      - http
+      - html
+      - css
+      - url
+      - content
+      - state
+      - task
+      - codec
     network:
       endpoints:
         web:

@@ -2,8 +2,7 @@
 # 保留23站身份与顺序；微信读书直接打开官方授权二维码。
 # modules 为实际依赖，不恢复先前删除的站点。
 author: so-novel 规则迁移
-description: 23站小说合集。追书神器支持可选手机号验证码登录，需要支持auth-cookie-v1的App。修正部分番茄作品缺少辅助目录索引时的加载失败。微信读书直接显示官方授权二维码，不使用快捷登录展示。番茄免费网文使用官方 App 接口及本地签名解密；追书神器目录从电脑阅读页 HTML 分段读取，保留原章节
-  ID，电脑页更新可能晚于手机接口。付费内容以服务端权限为准。本轮验证见 validation/2026-11-29-weread-qr-entry.yaml。
+description: 23站小说合集
 format: nori-source
 id: org.norireader.source.sonovel
 modules:
@@ -79,7 +78,7 @@ modules:
     file: zhuishushenqi-doc-stream.js
 name: So Novel 小说站合集
 requires:
-  - core-v2
+  - core
 schemaVersion: 2
 sites:
   - homepage: https://www.96dushu.com/
@@ -149,15 +148,15 @@ sites:
     presentation:
       group: 小说
     requires:
-      - script-v2
-      - http-v1
-      - html-v1
-      - css-v1
-      - url-v1
-      - content-v1
-      - state-v1
-      - task-v1
-      - codec-v1
+      - script
+      - http
+      - html
+      - css
+      - url
+      - content
+      - state
+      - task
+      - codec
   - homepage: http://www.99wx.info/
     id: 99wx
     kinds:
@@ -223,16 +222,16 @@ sites:
     presentation:
       group: 小说
     requires:
-      - script-v2
-      - http-v1
-      - html-v1
-      - css-v1
-      - url-v1
-      - content-v1
-      - state-v1
-      - task-v1
-      - codec-v1
-      - http-insecure-v1
+      - script
+      - http
+      - html
+      - css
+      - url
+      - content
+      - state
+      - task
+      - codec
+      - http-insecure
   - homepage: https://www.biquge365.net/
     id: biquge365
     kinds:
@@ -298,15 +297,15 @@ sites:
     presentation:
       group: 小说
     requires:
-      - script-v2
-      - http-v1
-      - html-v1
-      - css-v1
-      - url-v1
-      - content-v1
-      - state-v1
-      - task-v1
-      - codec-v1
+      - script
+      - http
+      - html
+      - css
+      - url
+      - content
+      - state
+      - task
+      - codec
   - homepage: https://www.bqg.info/
     id: bqginfo
     kinds:
@@ -372,15 +371,15 @@ sites:
     presentation:
       group: 小说
     requires:
-      - script-v2
-      - http-v1
-      - html-v1
-      - css-v1
-      - url-v1
-      - content-v1
-      - state-v1
-      - task-v1
-      - codec-v1
+      - script
+      - http
+      - html
+      - css
+      - url
+      - content
+      - state
+      - task
+      - codec
   - homepage: https://www.d8zw.com/
     id: d8zw
     kinds:
@@ -446,15 +445,15 @@ sites:
     presentation:
       group: 小说
     requires:
-      - script-v2
-      - http-v1
-      - html-v1
-      - css-v1
-      - url-v1
-      - content-v1
-      - state-v1
-      - task-v1
-      - codec-v1
+      - script
+      - http
+      - html
+      - css
+      - url
+      - content
+      - state
+      - task
+      - codec
   - homepage: http://www.dongtanxs.com/
     id: dongtanxs
     kinds:
@@ -520,16 +519,16 @@ sites:
     presentation:
       group: 小说
     requires:
-      - script-v2
-      - http-v1
-      - html-v1
-      - css-v1
-      - url-v1
-      - content-v1
-      - state-v1
-      - task-v1
-      - codec-v1
-      - http-insecure-v1
+      - script
+      - http
+      - html
+      - css
+      - url
+      - content
+      - state
+      - task
+      - codec
+      - http-insecure
   - homepage: https://www.fsshu.com/
     id: fsshu
     kinds:
@@ -595,15 +594,15 @@ sites:
     presentation:
       group: 小说
     requires:
-      - script-v2
-      - http-v1
-      - html-v1
-      - css-v1
-      - url-v1
-      - content-v1
-      - state-v1
-      - task-v1
-      - codec-v1
+      - script
+      - http
+      - html
+      - css
+      - url
+      - content
+      - state
+      - task
+      - codec
   - homepage: https://www.hetushu.com/
     id: hetushu
     kinds:
@@ -669,15 +668,15 @@ sites:
     presentation:
       group: 小说
     requires:
-      - script-v2
-      - http-v1
-      - html-v1
-      - css-v1
-      - url-v1
-      - content-v1
-      - state-v1
-      - task-v1
-      - codec-v1
+      - script
+      - http
+      - html
+      - css
+      - url
+      - content
+      - state
+      - task
+      - codec
   - homepage: http://www.ibiqugu.net/
     id: ibiqugu
     kinds:
@@ -743,16 +742,16 @@ sites:
     presentation:
       group: 小说
     requires:
-      - script-v2
-      - http-v1
-      - html-v1
-      - css-v1
-      - url-v1
-      - content-v1
-      - state-v1
-      - task-v1
-      - codec-v1
-      - http-insecure-v1
+      - script
+      - http
+      - html
+      - css
+      - url
+      - content
+      - state
+      - task
+      - codec
+      - http-insecure
   - homepage: https://www.linovelib.com/
     id: linovelib
     kinds:
@@ -820,15 +819,15 @@ sites:
     presentation:
       group: 小说
     requires:
-      - script-v2
-      - http-v1
-      - html-v1
-      - css-v1
-      - url-v1
-      - content-v1
-      - state-v1
-      - task-v1
-      - codec-v1
+      - script
+      - http
+      - html
+      - css
+      - url
+      - content
+      - state
+      - task
+      - codec
   - homepage: http://www.mcxs.la/
     id: mcxs
     kinds:
@@ -894,16 +893,16 @@ sites:
     presentation:
       group: 小说
     requires:
-      - script-v2
-      - http-v1
-      - html-v1
-      - css-v1
-      - url-v1
-      - content-v1
-      - state-v1
-      - task-v1
-      - codec-v1
-      - http-insecure-v1
+      - script
+      - http
+      - html
+      - css
+      - url
+      - content
+      - state
+      - task
+      - codec
+      - http-insecure
   - homepage: https://quanben5.com/
     id: quanben5
     kinds:
@@ -971,15 +970,15 @@ sites:
     presentation:
       group: 小说
     requires:
-      - script-v2
-      - http-v1
-      - html-v1
-      - css-v1
-      - url-v1
-      - content-v1
-      - state-v1
-      - task-v1
-      - codec-v1
+      - script
+      - http
+      - html
+      - css
+      - url
+      - content
+      - state
+      - task
+      - codec
   - homepage: https://www.shuhaige.net/
     id: shuhaige
     kinds:
@@ -1047,15 +1046,15 @@ sites:
     presentation:
       group: 小说
     requires:
-      - script-v2
-      - http-v1
-      - html-v1
-      - css-v1
-      - url-v1
-      - content-v1
-      - state-v1
-      - task-v1
-      - codec-v1
+      - script
+      - http
+      - html
+      - css
+      - url
+      - content
+      - state
+      - task
+      - codec
   - homepage: https://www.snxsw.com/
     id: snxsw
     kinds:
@@ -1121,15 +1120,15 @@ sites:
     presentation:
       group: 小说
     requires:
-      - script-v2
-      - http-v1
-      - html-v1
-      - css-v1
-      - url-v1
-      - content-v1
-      - state-v1
-      - task-v1
-      - codec-v1
+      - script
+      - http
+      - html
+      - css
+      - url
+      - content
+      - state
+      - task
+      - codec
   - homepage: https://www.suduguu.com/
     id: suduguu
     kinds:
@@ -1195,15 +1194,15 @@ sites:
     presentation:
       group: 小说
     requires:
-      - script-v2
-      - http-v1
-      - html-v1
-      - css-v1
-      - url-v1
-      - content-v1
-      - state-v1
-      - task-v1
-      - codec-v1
+      - script
+      - http
+      - html
+      - css
+      - url
+      - content
+      - state
+      - task
+      - codec
   - homepage: http://www.ujxsw.org/
     id: ujxsw
     kinds:
@@ -1269,16 +1268,16 @@ sites:
     presentation:
       group: 小说
     requires:
-      - script-v2
-      - http-v1
-      - html-v1
-      - css-v1
-      - url-v1
-      - content-v1
-      - state-v1
-      - task-v1
-      - codec-v1
-      - http-insecure-v1
+      - script
+      - http
+      - html
+      - css
+      - url
+      - content
+      - state
+      - task
+      - codec
+      - http-insecure
   - homepage: https://www.xbiquge.info/
     id: xbiqugeinfo
     kinds:
@@ -1344,15 +1343,15 @@ sites:
     presentation:
       group: 小说
     requires:
-      - script-v2
-      - http-v1
-      - html-v1
-      - css-v1
-      - url-v1
-      - content-v1
-      - state-v1
-      - task-v1
-      - codec-v1
+      - script
+      - http
+      - html
+      - css
+      - url
+      - content
+      - state
+      - task
+      - codec
   - homepage: http://www.xbiquwk.com/
     id: xbiquwk
     kinds:
@@ -1418,16 +1417,16 @@ sites:
     presentation:
       group: 小说
     requires:
-      - script-v2
-      - http-v1
-      - html-v1
-      - css-v1
-      - url-v1
-      - content-v1
-      - state-v1
-      - task-v1
-      - codec-v1
-      - http-insecure-v1
+      - script
+      - http
+      - html
+      - css
+      - url
+      - content
+      - state
+      - task
+      - codec
+      - http-insecure
   - homepage: http://www.yeudusk.com/
     id: yeudusk
     kinds:
@@ -1493,37 +1492,37 @@ sites:
     presentation:
       group: 小说
     requires:
-      - script-v2
-      - http-v1
-      - html-v1
-      - css-v1
-      - url-v1
-      - content-v1
-      - state-v1
-      - task-v1
-      - codec-v1
-      - http-insecure-v1
+      - script
+      - http
+      - html
+      - css
+      - url
+      - content
+      - state
+      - task
+      - codec
+      - http-insecure
   - id: fanqie
     name: 番茄小说
     homepage: https://fanqienovel.com/
     kinds:
       - novel
     requires:
-      - script-v2
-      - http-v1
-      - html-v1
-      - css-v1
-      - url-v1
-      - content-v1
-      - codec-v1
-      - json-v1
-      - binary-v1
-      - http-extended-v1
-      - http-insecure-v1
-      - auth-web-v1
-      - state-v1
-      - crypto-v1
-      - zip-v1
+      - script
+      - http
+      - html
+      - css
+      - url
+      - content
+      - codec
+      - json
+      - binary
+      - http-extended
+      - http-insecure
+      - auth-web
+      - state
+      - crypto
+      - zip
     network:
       endpoints:
         web:
@@ -1621,12 +1620,12 @@ sites:
       - novel
     homepage: https://www.qimao.com/
     requires:
-      - script-v2
-      - http-v1
-      - html-v1
-      - css-v1
-      - url-v1
-      - json-v1
+      - script
+      - http
+      - html
+      - css
+      - url
+      - json
     network:
       endpoints:
         web:
@@ -1689,14 +1688,14 @@ sites:
     kinds:
       - novel
     requires:
-      - script-v2
-      - http-v1
-      - url-v1
-      - json-v1
-      - content-v1
-      - codec-v1
-      - html-v1
-      - auth-web-v1
+      - script
+      - http
+      - url
+      - json
+      - content
+      - codec
+      - html
+      - auth-web
     network:
       endpoints:
         web:
@@ -1774,19 +1773,19 @@ sites:
     kinds:
       - novel
     requires:
-      - script-v2
-      - http-v1
-      - html-v1
-      - css-v1
-      - json-v1
-      - url-v1
-      - content-v1
-      - http-extended-v1
-      - binary-v1
-      - codec-v1
-      - auth-web-v1
-      - auth-request-v1
-      - auth-cookie-v1
+      - script
+      - http
+      - html
+      - css
+      - json
+      - url
+      - content
+      - http-extended
+      - binary
+      - codec
+      - auth-web
+      - auth-request
+      - auth-cookie
     network:
       endpoints:
         web:
@@ -1857,4 +1856,4 @@ sites:
         script:
           module: zhuishushenqi.js
           export: content
-version: 1.0.12
+version: 26.0.1

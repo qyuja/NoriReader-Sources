@@ -6,14 +6,14 @@ format: nori-source
 schemaVersion: 2
 id: org.norireader.source.sonovel.suduguu
 name: 速读谷
-version: 1.0.1
+version: 26.0.1
 author: so-novel 规则迁移
 description:
   公开访问源；无需账号登录。2026-11-27 本轮真实 curl 与 NoriSourceTool
   已验证：首页23本、真实玄幻分类21本及实际下一页链接、分类筛选、捞尸人搜索1本与无结果0本、书号51详情和790项目录。原生复现续页标题“第一章(2)”触发
   /content/title，现按同章URL合并并使用目录章名；原生首章224段7620字、中间第370章511段14109字、最新正文第七百三十一章282段7202字通过。补齐首页排行/完本行并优先保留详细行元数据。保留单并发；图片解码、App界面、设备和全书逐章未验证。
 requires:
-  - core-v2
+  - core
 modules:
   suduguu.js:
     file: suduguu.js
@@ -26,15 +26,15 @@ sites:
       - novel
     homepage: https://www.suduguu.com/
     requires:
-      - script-v2
-      - http-v1
-      - html-v1
-      - css-v1
-      - url-v1
-      - content-v1
-      - state-v1
-      - task-v1
-      - codec-v1
+      - script
+      - http
+      - html
+      - css
+      - url
+      - content
+      - state
+      - task
+      - codec
     network:
       endpoints:
         web:

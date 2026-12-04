@@ -1,0 +1,110 @@
+format: nori-source-validation
+schemaVersion: 1
+date: '2026-12-04'
+scope: 统一当前 Nori 源说明、无版本后缀的能力依赖与发布版本，并同步配套 App 和解析器接口。
+currentVersion: 26.0.1
+versionDisplay: v26.0.1
+versionFormat: 年.大版本.小版本
+contract:
+  capabilityNames: unversioned
+  sdkVersion: 26.0.1
+  protocolVersion: 26.0.1
+  parserVersion: 26.0.1
+  parserHostAPIVersion: 26.0.1
+  sourceSchemaVersion: 2
+  collectionSchemaVersion: 1
+  schemaVersionMeaning: 文件结构号，不表示并存的 Nori 接口代次
+collection:
+  path: nori-sources.nori.json
+  members: 64
+  sites: 64
+  groups:
+    小说: 52
+    漫画: 7
+    NSFW: 5
+standalone:
+  path: dist/随阅.nori.json
+  sites: 23
+  includedInMainCollection: false
+preservation:
+  sourceAndSiteIDs: unchanged
+  groupsAndMemberOrder: unchanged
+  existingNetworkAndCoverFixes: retained
+  historicalValidationRecords: unchanged
+  installedDependencyNames: read-time mapping to the same current interface
+  installedSourceTextAndStorageKeys: not rewritten
+verification:
+  static:
+    status: passed
+    files: 13
+    packages: 93
+    errors: 0
+    warnings: 0
+    version: 26.0.1
+  authorProjectsRepacked:
+    status: passed
+    publicProjects: 9
+    errors: 0
+    warnings: 0
+  nativeImports:
+    status: passed
+    files:
+    - file: nori-sources.nori.json
+      members: 64
+      sites: 64
+      skipped: 0
+    - file: drafts/nsfw.nori.json
+      members: 18
+      sites: 18
+      skipped: 0
+    - file: dist/k798.nori.json
+      members: 1
+      sites: 1
+      skipped: 0
+    - file: dist/readnovel.nori.json
+      members: 1
+      sites: 1
+      skipped: 0
+    - file: dist/shenma.nori.json
+      members: 1
+      sites: 1
+      skipped: 0
+    - file: dist/tangren.nori.json
+      members: 1
+      sites: 1
+      skipped: 0
+    - file: dist/yueyou.nori.json
+      members: 1
+      sites: 1
+      skipped: 0
+    - file: dist/随阅.nori.json
+      members: 1
+      sites: 23
+      skipped: 0
+  publicPythonTests:
+    status: passed
+    tests: 7
+  appAuthorToolTests:
+    status: passed
+    tests: 36
+    skipped: 1
+    skipReason: external fixture not configured
+  appNoriAndParserUpdateTests:
+    status: passed
+    tests: 51
+  parserPackageTests:
+    status: passed
+    tests: 3
+  sharedHostAndSchemaContracts: matched; schema title only differs
+  repositoryChecks: passed
+  offlineInitPackValidate: passed
+  diffCheck: passed
+  liveWebsiteAndReadingRetest: not-run
+  realLoginAndAccountPersistence: not-run
+  appGUIAndPhysicalDevice: not-run
+delivery:
+  publication: user-authorized
+  repository: qyuja/NoriReader-Sources
+  branch: main
+  appBuildDistribution: not-run
+  update: 使用支持当前能力名称和接口版本的 App，对已有源执行从文件更新或从URL更新。

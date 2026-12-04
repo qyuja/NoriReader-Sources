@@ -1,0 +1,99 @@
+# yaml-language-server: $schema=../../../docs/nori-source/authoring.schema.json
+description: // 26.7.18制作
+format: nori-source
+id: org.norireader.ziyong123.6b237ae500c422fecc80
+modules:
+  client.js:
+    file: client.js
+  programs.js:
+    file: programs.js
+  source.js:
+    file: source.js
+name: ⚡📂唐人小说网
+provenance:
+  format: legado-v3
+  identities:
+    legado-6b237ae500c422fe:
+      legacySiteID: legado-6b237ae500c422fe
+      sourceIndex: 0
+      sourceKey: https://www.trxsw.com
+  sha256: 214b3fedeaff2a46872070e304c3e0f5ab48668c456127465547831fd7bd1eb7
+  tool: legado-to-nori-v2
+  toolVersion: 0.3.0
+requires:
+- core
+schemaVersion: 2
+sites:
+- id: legado-6b237ae500c422fe
+  kinds:
+  - novel
+  name: ⚡📂唐人小说网
+  network:
+    endpoints:
+      api:
+        allowedHosts:
+        - www.trxsw.com
+        baseURL: https://www.trxsw.com/
+        headers:
+          User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36
+            (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+      images:
+        baseURL: https://img.trxsw.com/
+        allowedHosts:
+        - img.trxsw.com
+        headers:
+          User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36
+            (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+          Referer: https://www.trxsw.com/
+  operations:
+    catalog:
+      script:
+        export: catalog
+        module: source.js
+    chapters:
+      script:
+        export: chapters
+        module: source.js
+    content:
+      script:
+        export: content
+        module: source.js
+    detail:
+      script:
+        export: detail
+        module: source.js
+    filters:
+      script:
+        export: filters
+        module: source.js
+    resolveResource:
+      script:
+        export: resolveResource
+        module: source.js
+    search:
+      script:
+        export: search
+        module: source.js
+  presentation:
+    group: 小说
+  requires:
+  - script
+  - http
+  - http-extended
+  - html
+  - css
+  - xpath
+  - json
+  - jsonpath
+  - codec
+  - binary
+  - crypto
+  - crypto-des
+  - auth-request
+  - state
+  - cache
+  - url
+  - content
+  - tls-insecure
+  settings: []
+version: 26.0.1

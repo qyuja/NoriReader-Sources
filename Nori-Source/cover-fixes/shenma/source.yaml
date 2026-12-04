@@ -1,0 +1,97 @@
+# yaml-language-server: $schema=../../../docs/nori-source/authoring.schema.json
+description: ''
+format: nori-source
+id: org.norireader.ziyong123.ac801be47fa01cdc3b57
+modules:
+  client.js:
+    file: client.js
+  programs.js:
+    file: programs.js
+  source.js:
+    file: source.js
+name: 📂神马小说
+provenance:
+  format: legado-v3
+  identities:
+    legado-ac801be47fa01cdc:
+      legacySiteID: legado-ac801be47fa01cdc
+      sourceIndex: 0
+      sourceKey: https://sma.yueyouxs.com/
+  sha256: e3e265691a83bfcd322b3401d3f5f9193f7763c50a8ed37b5caa0c1a220f1da9
+  tool: legado-to-nori-v2
+  toolVersion: 0.3.0
+requires:
+- core
+schemaVersion: 2
+sites:
+- id: legado-ac801be47fa01cdc
+  kinds:
+  - novel
+  name: 📂神马小说
+  network:
+    endpoints:
+      api:
+        allowedHosts:
+        - sma.yueyouxs.com
+        baseURL: https://sma.yueyouxs.com/
+        headers: {}
+      images:
+        baseURL: https://cdn.p.yueyouxs.com/
+        allowedHosts:
+        - cdn.p.yueyouxs.com
+        - p.yueyouxs.com
+        headers:
+          Referer: https://sma.yueyouxs.com/
+  operations:
+    catalog:
+      script:
+        export: catalog
+        module: source.js
+    chapters:
+      script:
+        export: chapters
+        module: source.js
+    content:
+      script:
+        export: content
+        module: source.js
+    detail:
+      script:
+        export: detail
+        module: source.js
+    filters:
+      script:
+        export: filters
+        module: source.js
+    resolveResource:
+      script:
+        export: resolveResource
+        module: source.js
+    search:
+      script:
+        export: search
+        module: source.js
+  presentation:
+    group: 小说
+  requires:
+  - script
+  - http
+  - http-extended
+  - html
+  - css
+  - xpath
+  - json
+  - jsonpath
+  - codec
+  - binary
+  - crypto
+  - crypto-des
+  - auth-request
+  - state
+  - cache
+  - url
+  - content
+  - http-insecure
+  - tls-insecure
+  settings: []
+version: 26.0.1

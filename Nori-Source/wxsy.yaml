@@ -6,14 +6,14 @@ format: nori-source
 schemaVersion: 2
 id: org.norireader.source.sonovel.wxsy
 name: 顶点小说
-version: 1.0.1
+version: 26.0.1
 author: so-novel 规则迁移
 description:
   公开访问源；无需账号登录。2026-11-27 实测：www/裸域首页、原 POST 搜索、上游实页导航中的分类、详情、目录和首章 curl 请求均遇到
   TLS/连接错误；NoriSourceTool 对应操作均为 NSURLError，尚未取得这些请求的网页内容，不推断需要账号或整站关闭。已移除伪会话。上游历史目录样本表明详情页为第 1–100
   章，chapter_1.html 已是第 101–200 章，保留从详情页开始、隐藏目录剔除和逐段 Base64；历史样本不是本轮实读证明。App 界面未验。
 requires:
-  - core-v2
+  - core
 modules:
   wxsy.js:
     file: wxsy.js
@@ -28,15 +28,15 @@ sites:
       - novel
     homepage: https://www.wxsy.net/
     requires:
-      - script-v2
-      - http-v1
-      - html-v1
-      - css-v1
-      - url-v1
-      - content-v1
-      - state-v1
-      - task-v1
-      - codec-v1
+      - script
+      - http
+      - html
+      - css
+      - url
+      - content
+      - state
+      - task
+      - codec
     network:
       endpoints:
         web:

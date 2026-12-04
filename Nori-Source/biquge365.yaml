@@ -6,11 +6,11 @@ format: nori-source
 schemaVersion: 2
 id: org.norireader.source.sonovel.biquge365
 name: 笔趣阁365
-version: 1.0.1
+version: 26.0.1
 author: so-novel 规则迁移
 description: 公开访问源；无需账号登录。2026-11-27 原生有/无结果搜索、首页、真实分类连续两页、详情、4227 项目录和首/中/末正文样本通过。搜索保持15秒间隔，不需要登录；App 界面未验证。
 requires:
-  - core-v2
+  - core
 modules:
   biquge365.js:
     file: biquge365.js
@@ -23,15 +23,15 @@ sites:
       - novel
     homepage: https://www.biquge365.net/
     requires:
-      - script-v2
-      - http-v1
-      - html-v1
-      - css-v1
-      - url-v1
-      - content-v1
-      - state-v1
-      - task-v1
-      - codec-v1
+      - script
+      - http
+      - html
+      - css
+      - url
+      - content
+      - state
+      - task
+      - codec
     network:
       endpoints:
         web:

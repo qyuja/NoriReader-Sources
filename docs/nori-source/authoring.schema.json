@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://norireader.org/schemas/nori-source-v2-authoring.json",
+  "$id": "https://norireader.org/schemas/nori-source-authoring.json",
   "title": "Nori JSON 源 authoring project",
   "description": "Independent source package contract. Structural validation does not imply host support or website behavior.",
   "type": "object",
@@ -116,7 +116,7 @@
       "type": "array",
       "items": {
         "type": "string",
-        "pattern": "^[a-z][a-z0-9.-]*-v[1-9][0-9]*$"
+        "pattern": "^[a-z][a-z0-9.-]*$"
       },
       "uniqueItems": true
     },
@@ -977,8 +977,7 @@
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "baseURL",
-        "allowedHosts"
+        "baseURL"
       ],
       "properties": {
         "baseURL": {
@@ -989,7 +988,6 @@
           "items": {
             "$ref": "#/$defs/Host"
           },
-          "minItems": 1,
           "uniqueItems": true
         },
         "headers": {

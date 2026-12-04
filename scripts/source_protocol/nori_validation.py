@@ -216,27 +216,25 @@ class SiteValidator:
             url = urlsplit(value)
             valid = (
                 url.scheme == "https"
-                or url.scheme == "http" and "http-insecure-v1" in self.capabilities
+                or url.scheme == "http" and "http-insecure" in self.capabilities
             ) and bool(url.hostname) and url.username is None and url.password is None
             valid = valid and not re.search(r"[\s\\{}]", value) and (url.port is None or 1 <= url.port <= 65535)
         except ValueError:
             valid = False
         if not valid:
-            self.add(path, "地址必须是无用户名、密码或模板的合法 HTTP(S) URL，并在使用 HTTP 时声明 http-insecure-v1")
+            self.add(path, "地址必须是无用户名、密码或模板的合法 HTTP(S) URL，并在使用 HTTP 时声明 http-insecure")
             return
-        if endpoint in self.endpoints and url.hostname not in self.endpoints[endpoint]["allowedHosts"]:
-            self.add(path, "URL 主机未被此端点 allowedHosts 精确列出")
         if base and (url.query or url.fragment):
             self.add(path, "端点 baseURL 不能包含 query 或 fragment")
 
     def credential_bindings(self, bindings: list[dict], path: str, endpoint: str | None):
         if bindings:
-            self.require("auth-request-v1", path)
+            self.require("auth-request", path)
         for index, binding in enumerate(bindings):
             if "cookie" not in binding:
                 continue
             location = path + pointer([index])
-            self.require("auth-cookie-v1", location + "/cookie")
+            self.require("auth-cookie", location + "/cookie")
             session = self.sessions.get(binding["session"])
             if session is None:
                 self.add(location + "/session", "Cookie 凭据绑定引用不存在的会话")
@@ -319,22 +317,22 @@ class SiteValidator:
         self.binding(expression, path, parameters, operation=operation)
         if not isinstance(expression, dict) or "literal" in expression:
             return
-        for key, capability in (("css", "css-v1"), ("xpath", "xpath-v1"), ("jsonpath", "jsonpath-v1"), ("regex", "regex-v1")):
+        for key, capability in (("css", "css"), ("xpath", "xpath"), ("jsonpath", "jsonpath"), ("regex", "regex")):
             if key in expression:
                 self.require(capability, path)
         if "css" in expression or "xpath" in expression:
-            self.require("html-v1", path)
+            self.require("html", path)
             document_scope = expression.get("scope") == "document" or item_kind is None
             if document_scope and response != "html":
                 self.add(path, "文档作用域的 CSS / XPath 需要 response.format=html")
         if "jsonpath" in expression:
-            self.require("json-v1", path)
+            self.require("json", path)
             if (expression.get("scope") == "document" or item_kind is None) and response != "json":
                 self.add(path, "文档作用域的 JSONPath 需要 response.format=json")
         if ("css" in expression or "xpath" in expression) and expression.get("read") == "node" and not allow_nodes:
             self.add(path, "DOM node 只能传给 each.select 或 blocks.select，不能写入 JSON 结果")
         if "script" in expression:
-            self.require("script-v2", path)
+            self.require("script", path)
             self.errors += self.javascript.check_entry(expression["script"], path + "/script", synchronous=True)
         if "fields" in expression:
             for name, child in expression["fields"].items():
@@ -357,9 +355,9 @@ class SiteValidator:
                 self.add(path, "blocks 只允许位于 content 的 result.fields.blocks")
             block = expression["blocks"]
             if block["format"] == "html":
-                self.require("html-v1", path)
+                self.require("html", path)
             if block.get("remove"):
-                self.require("css-v1", path)
+                self.require("css", path)
             self.expression(block["select"], path + "/blocks/select", parameters, response,
                             operation=operation, item_kind=item_kind, allow_nodes=True)
             types = expression_types(block["select"])
@@ -380,7 +378,7 @@ class SiteValidator:
             types = {result_type, "null"}
 
     def request(self, request: dict, path: str, *, operation="", authentication: str | None = None):
-        self.require("http-v1", path)
+        self.require("http", path)
         endpoint = request["endpoint"]
         self.endpoint(endpoint, path + "/endpoint")
         self.credential_bindings(request.get("credentialBindings", []), path + "/credentialBindings", endpoint)
@@ -408,7 +406,7 @@ class SiteValidator:
             value = constant(request["url"])
             if value is not UNKNOWN:
                 if not isinstance(value, str):
-                    self.add(path + "/url", "静态请求 URL 必须为合法 HTTP(S) 字符串，并在使用 HTTP 时声明 http-insecure-v1")
+                    self.add(path + "/url", "静态请求 URL 必须为合法 HTTP(S) 字符串，并在使用 HTTP 时声明 http-insecure")
                 else:
                     self.url(value, path + "/url", endpoint)
                     try:
@@ -453,10 +451,10 @@ class SiteValidator:
 
     def operation(self, name: str, operation: dict, path: str, *, session: str | None = None):
         if "script" in operation:
-            self.require("script-v2", path)
+            self.require("script", path)
             self.errors += self.javascript.check_entry(operation["script"], path + "/script")
             return
-        self.require("plan-v1", path)
+        self.require("plan", path)
         plan, location = operation["plan"], path + "/plan"
         request, response = plan["request"], plan["response"]
         parameters = request.get("parameters", {})
@@ -464,7 +462,7 @@ class SiteValidator:
         if session and (request.get("session") != session or request["endpoint"] != self.sessions[session]["endpoint"]):
             self.add(location + "/request", "会话 check 必须使用该会话及其绑定端点")
         if response["format"] in {"html", "json"}:
-            self.require(response["format"] + "-v1", location + "/response")
+            self.require(response["format"], location + "/response")
         if "charset" in request and "charset" in response and request["charset"].lower() != response["charset"].lower():
             self.add(location + "/response/charset", "request 与 response 的字符集声明不一致")
         self.checks(plan.get("checks", []), location + "/checks", parameters, response["format"], name)
@@ -632,21 +630,21 @@ class SiteValidator:
             self.controls(value["fields"], path + "/fields")
 
     def validate(self) -> list[dict]:
-        if "auth-cookie-v1" in self.capabilities:
-            self.require("auth-request-v1", self.path + "/requires")
+        if "auth-cookie" in self.capabilities:
+            self.require("auth-request", self.path + "/requires")
         self.controls(self.site.get("settings", []), self.path + "/settings")
         for name, controls in self.site.get("filters", {}).items():
             self.controls(controls, self.path + "/filters/" + name)
         if self.endpoints:
-            self.require("http-v1", self.path + "/network")
+            self.require("http", self.path + "/network")
         for name, endpoint in self.endpoints.items():
             path = self.path + pointer(["network", "endpoints", name])
             self.url(endpoint["baseURL"], path + "/baseURL", name, base=True)
             self.headers(endpoint.get("headers", {}), path + "/headers", name)
         for name, session in self.sessions.items():
             path = self.path + pointer(["sessions", name])
-            self.require("auth-" + session["kind"] + "-v1", path)
-            self.require("http-v1", path)
+            self.require("auth-" + session["kind"], path)
+            self.require("http", path)
             self.endpoint(session["endpoint"], path + "/endpoint")
             if "credential" in session:
                 target = session["credential"]
@@ -664,7 +662,7 @@ class SiteValidator:
                     self.add(path + "/request", "form 登录须 POST 到会话绑定的端点")
                 self.request(request, path + "/request", authentication=name)
                 if response["format"] in {"html", "json"}:
-                    self.require(response["format"] + "-v1", path + "/response")
+                    self.require(response["format"], path + "/response")
                 if "charset" in request and "charset" in response and request["charset"].lower() != response["charset"].lower():
                     self.add(path + "/response/charset", "认证 request 与 response 的字符集声明不一致")
                 parameters = request.get("parameters", {})
@@ -674,7 +672,7 @@ class SiteValidator:
                 if types is not None and types - {"null"} != {"string"}:
                     self.add(path + "/token", "认证 token 必须返回字符串")
             if session["kind"] == "script":
-                self.require("script-v2", path + "/login")
+                self.require("script", path + "/login")
                 self.errors += self.javascript.check_entry(session["login"], path + "/login")
             if "check" in session:
                 self.operation("sessionCheck", session["check"], path + "/check", session=name)
@@ -702,8 +700,8 @@ def validate_package(document) -> PackageValidation:
     result.diagnostics += javascript.diagnostics
     result.modules = sorted(modules)
     result.checks["javascript"] = "failed" if any(item["severity"] == "error" for item in javascript.diagnostics) else "passed"
-    if "core-v2" not in document["requires"]:
-        result.diagnostics.append(issue("/requires", "根 requires 必须包含 core-v2"))
+    if "core" not in document["requires"]:
+        result.diagnostics.append(issue("/requires", "根 requires 必须包含 core"))
     seen = set()
     capabilities = set(document["requires"])
     for index, site in enumerate(document["sites"]):

@@ -3,9 +3,9 @@ format: nori-source
 schemaVersion: 2
 id: org.norireader.source.weread
 name: 微信读书
-version: 1.1.2
+version: 26.0.1
 description: 官网公开搜索、分类和完整公开章节；可选微信扫码登录，按个人已购与会员授权阅读。登录不代表拥有所有书籍阅读权，截断试读仍受限。
-requires: [core-v2]
+requires: [core]
 modules:
   weread.js: {file: weread.js}
   weread-content.js: {file: weread-content.js}
@@ -14,7 +14,7 @@ sites:
     name: 微信读书
     homepage: https://weread.qq.com/
     kinds: [novel]
-    requires: [script-v2, http-v1, url-v1, json-v1, content-v1, codec-v1, html-v1, auth-web-v1]
+    requires: [script, http, url, json, content, codec, html, auth-web]
     network:
       endpoints:
         web:

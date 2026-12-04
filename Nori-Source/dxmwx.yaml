@@ -6,7 +6,7 @@ format: nori-source
 schemaVersion: 2
 id: org.norireader.source.sonovel.dxmwx
 name: 大熊猫文学
-version: 1.0.1
+version: 26.0.1
 author: so-novel 规则迁移
 description:
   '公开访问源；无需账号登录。2026-11-27 使用完整 Chrome UA、中文 Accept-Language 重新请求：www/裸域首页及原 GET
@@ -14,7 +14,7 @@ description:
   source_error（NSURLError）。保留上游明确支持的 /list/topall_<关键词>.html 和 ListContents 选择器，不把连接失败当搜索关闭。目录仍为
   /chapter/<书号>.html、正文 #Lab_Contents；真实分类链接、搜索结果、详情、目录与正文未验证。'
 requires:
-  - core-v2
+  - core
 modules:
   dxmwx.js:
     file: dxmwx.js
@@ -27,15 +27,15 @@ sites:
       - novel
     homepage: https://www.dxmwx.org/
     requires:
-      - script-v2
-      - http-v1
-      - html-v1
-      - css-v1
-      - url-v1
-      - content-v1
-      - state-v1
-      - task-v1
-      - codec-v1
+      - script
+      - http
+      - html
+      - css
+      - url
+      - content
+      - state
+      - task
+      - codec
     network:
       endpoints:
         web:

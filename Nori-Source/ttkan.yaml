@@ -6,7 +6,7 @@ format: nori-source
 schemaVersion: 2
 id: org.norireader.source.sonovel.ttkan
 name: 天天看小说
-version: 1.0.1
+version: 26.0.1
 author: so-novel 规则迁移
 description:
   公开访问源；无需账号登录。2026-11-27 完整 Chrome UA 的 curl 首页返回403 challenge_required，NoriSourceTool
@@ -14,7 +14,7 @@ description:
   封面。实际 GET /novel/search?q= 表单分别提交万相之王和不存在词，两次仍返回首页推荐，不能当作有效搜索，保留详情网址查书。首页按真实 hot_cell
   列表保留作者等字段；目录只读第一组，避免第二组 www 链接重复。网页验证不是账号登录，已移除伪会话；原生 catalog 本次失败，原生详情/目录/正文和封面解码尚未执行。
 requires:
-  - core-v2
+  - core
 modules:
   ttkan.js:
     file: ttkan.js
@@ -27,15 +27,15 @@ sites:
       - novel
     homepage: https://cn.ttkan.co/
     requires:
-      - script-v2
-      - http-v1
-      - html-v1
-      - css-v1
-      - url-v1
-      - content-v1
-      - state-v1
-      - task-v1
-      - codec-v1
+      - script
+      - http
+      - html
+      - css
+      - url
+      - content
+      - state
+      - task
+      - codec
     network:
       endpoints:
         web:

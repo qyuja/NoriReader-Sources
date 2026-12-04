@@ -6,25 +6,25 @@
 
 | 能力 | 用途 |
 | --- | --- |
-| core-v2 | 包、身份、统一结果、错误和生命周期 |
-| plan-v1 / script-v2 | 声明计划 / ES 模块操作 |
-| http-v1 | 统一请求、端点、取消和预算 |
-| http-insecure-v1 | 按站点开放 HTTP；请求、重定向、资源仍限于精确主机 |
-| tls-insecure-v1 | 按站点跳过 HTTPS 证书校验；请求、重定向、资源仍限于精确主机 |
-| html-v1 / json-v1 | 响应解析及 DOM / JSON 表示 |
-| css-v1 / xpath-v1 / jsonpath-v1 / regex-v1 | CSS 子集、XPath 1.0、RFC 9535 JSONPath、ECMAScript 正则 |
-| auth-web-v1 / auth-form-v1 / auth-script-v1 | 命名原生认证会话 |
-| state-v1 | 显式、非敏感的跨调用状态 |
-| codec-v1 | 明确算法的编解码与摘要 SDK |
-| http-extended-v1 / binary-v1 | 扩展 HTTP 方法、原始请求体和 Uint8Array |
-| crypto-v1 | 摘要、HMAC、AES、签名与随机字节 |
-| crypto-des-v1 | DES-CBC / DES-ECB / PKCS#7；另需 crypto-v1 与 binary-v1 |
-| auth-request-v1 | 命名会话的 HTTP 字段 / 资源查询凭据注入 |
-| cache-v1 | 隔离、带 TTL、成功后提交的非敏感缓存 |
-| zip-v1 / url-v1 / content-v1 | 内存 ZIP、URL 处理、正文块构造 |
-| task-v1 / diagnostics-v1 | 可取消等待与结构化数值指标 |
+| core | 包、身份、统一结果、错误和生命周期 |
+| plan / script | 声明计划 / ES 模块操作 |
+| http | 统一请求、端点、取消和预算 |
+| http-insecure | 按站点开放 HTTP；请求、重定向、资源继续遵循 HTTP / TLS 与会话规则 |
+| tls-insecure | 按站点跳过 HTTPS 证书校验；请求、重定向、资源继续遵循 HTTP / TLS 与会话规则 |
+| html / json | 响应解析及 DOM / JSON 表示 |
+| css / xpath / jsonpath / regex | CSS 子集、XPath 1.0、RFC 9535 JSONPath、ECMAScript 正则 |
+| auth-web / auth-form / auth-script | 命名原生认证会话 |
+| state | 显式、非敏感的跨调用状态 |
+| codec | 明确算法的编解码与摘要 SDK |
+| http-extended / binary | 扩展 HTTP 方法、原始请求体和 Uint8Array |
+| crypto | 摘要、HMAC、AES、签名与随机字节 |
+| crypto-des | DES-CBC / DES-ECB / PKCS#7；另需 crypto 与 binary |
+| auth-request | 命名会话的 HTTP 字段 / 资源查询凭据注入 |
+| cache | 隔离、带 TTL、成功后提交的非敏感缓存 |
+| zip / url / content | 内存 ZIP、URL 处理、正文块构造 |
+| task / diagnostics | 可取消等待与结构化数值指标 |
 
-CSS 支持元素名、class、id、属性存在及 `=`、`!=`、`^=`、`$=`、`*=`、`~=` 匹配，后代、子代、相邻 / 通用兄弟、逗号组合，以及结构伪类和 `:not`、`:has`、`:contains`、`:containsOwn`、`:containsData`、`:matches`、`:matchesOwn`、`:eq`、`:lt`、`:gt`。这些选择器由 SwiftSoup 执行；未知伪类和伪元素仍须报 unsupported_feature，不回退成空结果。xpath-v1 固定 XPath 1.0，jsonpath-v1 固定 RFC 9535，regex-v1 固定 ECMAScript 的 i / m / s / u 标记；不得用另一语言的语法近似替代。
+CSS 支持元素名、class、id、属性存在及 `=`、`!=`、`^=`、`$=`、`*=`、`~=` 匹配，后代、子代、相邻 / 通用兄弟、逗号组合，以及结构伪类和 `:not`、`:has`、`:contains`、`:containsOwn`、`:containsData`、`:matches`、`:matchesOwn`、`:eq`、`:lt`、`:gt`。这些选择器由 SwiftSoup 执行；未知伪类和伪元素仍须报 unsupported_feature，不回退成空结果。xpath 固定 XPath 1.0，jsonpath 固定 RFC 9535，regex 固定 ECMAScript 的 i / m / s / u 标记；不得用另一语言的语法近似替代。
 
 能力不表示任意同名库完全兼容。宿主发布能力清单及对应行为样本后才能声明支持。必需能力缺失在请求前报告；共享模块可通过 nori.capabilities.has 查询当前站点已声明且宿主支持的能力。源请求缺少声明的 SDK 能力时同样失败，不能自动申请更宽权限。
 
@@ -43,12 +43,12 @@ CSS 支持元素名、class、id、属性存在及 `=`、`!=`、`^=`、`$=`、`*
 
 request.endpoint 必须引用本站 network.endpoints。path 是相对该 baseURL 的根路径，可使用 `{name}` 路径参数；parameters 明确提供每个 name。参数作为一个路径段编码一次，不能插入主机、斜杠层次、query 或 fragment。需要完整路径逻辑时使用 url 或脚本。
 
-url 是完整 HTTP(S) 地址或求得该地址的 Binding；不能同时声明 path。使用 HTTP 时本站必须声明 `http-insecure-v1`。最终地址必须属于所选端点 allowedHosts；每次跳转、资源地址和续页地址都重新检查。allowedHosts 只表示精确主机，不隐式包含子域。baseURL 的主机也必须明确列入，端点别名不改变身份。HTTPS 默认使用系统证书校验；仅显式声明 `tls-insecure-v1` 的站点跳过证书校验，认证挑战的实际主机也必须属于所选端点的 allowedHosts。
+url 是完整 HTTP(S) 地址或求得该地址的 Binding；不能同时声明 path。使用 HTTP 时本站必须声明 `http-insecure`。`allowedHosts` 可省略，仅参与匹配端点默认配置，不是访问白名单。未列出的请求、资源和续页地址仍可使用指定或默认端点；baseURL 主机也参与匹配。HTTPS 默认使用系统证书校验；仅显式声明 `tls-insecure` 的站点跳过证书校验。HTTP / TLS 能力与命名会话规则分别执行，端点别名不改变账号身份。
 
-`tls-insecure-v1` 同时应用于 plan / script 请求、命名会话的登录与检查、原生封面 / 正文图片、文件下载以及原生网页登录。声明放入 `sites[i].requires`；根 `requires` 中的声明会被所有站点继承。它不开放 HTTP、不降低 TLS 协议版本，也不能修复服务端拒绝连接、403 或 405。对需要该能力的站点，在既有 requires 中追加即可：
+`tls-insecure` 同时应用于 plan / script 请求、命名会话的登录与检查、原生封面 / 正文图片、文件下载以及原生网页登录。声明放入 `sites[i].requires`；根 `requires` 中的声明会被所有站点继承。它不开放 HTTP、不降低 TLS 协议版本，也不能修复服务端拒绝连接、403 或 405。对需要该能力的站点，在既有 requires 中追加即可：
 
 ```yaml
-requires: [script-v2, http-v1, tls-insecure-v1]
+requires: [script, http, tls-insecure]
 network:
   endpoints:
     main:
@@ -76,7 +76,7 @@ HTTP 非 2xx 在 plan.result 前失败；401 / 403 / 429 分别映射 auth_requi
 
 all=false 默认取第一项，零匹配 null；all=true 返回有序数组，零匹配 []。JSONPath 返回匹配节点的原 JSON 值，XPath 的字符串 / 数字 / 布尔标量保留自身类型，all 只控制节点集合。each.select 必须产生数组，fields 为每项构造对象；顺序不变。对象构造 fields 省略求值为 null 的键；literal 对象直接保留，不遍历其内部的 null。最终必填字段缺失仍报 value_invalid。裸字符串是常量，不能隐式变成选择器或模板。
 
-steps 依次处理选择器、对象 / 列表构造、文档块、脚本和方言表达式的结果。null 在 steps 中保持 null；其余类型不符报错。toInteger 接受安全范围整数或完整十进制整数字符串，拒绝单位后缀和截断小数。resolveURL 根据最终响应 URL 解析，不因站点 baseURL 省略页面路径；请求阶段按端点基址解析。结果仍检查允许域。
+steps 依次处理选择器、对象 / 列表构造、文档块、脚本和方言表达式的结果。null 在 steps 中保持 null；其余类型不符报错。toInteger 接受安全范围整数或完整十进制整数字符串，拒绝单位后缀和截断小数。resolveURL 根据最终响应 URL 解析，不因站点 baseURL 省略页面路径；请求阶段按端点基址解析。结果继续检查 URL 合法性及 HTTP / TLS 能力。
 
 blocks 只用于 Document 结果根 fields.blocks。format=text 按显式换行段落形成文字块；format=html 优先遍历传入 node，保留块顺序及可支持的强调语义，生成图片 Asset；独立 HTML 字符串才创建对应解析表示。宿主将生成的资源统一注入同一结果的 assets；此时 result 不能另行构造 assets，复杂合并使用 script。remove 仅过滤本次内容遍历，不原地删除共享树节点，避免其他字段的结果依赖求值顺序。清理不执行页面代码，不把整段广告猜测或自动文字替换当成通用行为。
 
@@ -84,7 +84,7 @@ checks 使用严格标量相等；条件表达式得到对象 / 数组是 value_
 
 ## 分页与完整性
 
-plan 的 catalog / search / chapters 必须声明 pagination，其余操作禁止声明。none 生成 next=null；nextURL 求得 HTTP(S) 字符串或 null，使用 HTTP 时仍须声明 `http-insecure-v1`；token 求得非 null JSON 续页值或 null；page.hasMore 必须是真正布尔值。空字符串 token 无效，不能猜测它是结束。
+plan 的 catalog / search / chapters 必须声明 pagination，其余操作禁止声明。none 生成 next=null；nextURL 求得 HTTP(S) 字符串或 null，使用 HTTP 时仍须声明 `http-insecure`；token 求得非 null JSON 续页值或 null；page.hasMore 必须是真正布尔值。空字符串 token 无效，不能猜测它是结束。
 
 nextURL 只用于 GET，完整续页 URL 替代首屏地址和 query；请求方法、端点、会话及固定头不变。token 给下一次 Input.cursor；page 模式只推进宿主维护的 Input.page。脚本返回相同三种 Continuation；内部游标与 UI opaque 游标分别管理，不重复包装到源自己的 JSON 数据中。
 
@@ -100,7 +100,7 @@ web 会话用原生网页登录，再调用声明的 check 取得 authenticated�
 
 script 会话在 AuthenticationContext 内运行 login。ctx.credentials 仅在本次认证存活；ctx.authentication.storeCredential 只写当前会话声明的目标，不提供任意账号库访问。login 完成后仍由 check 确认状态。账号展示名可返回，令牌、密码、Cookie 不写 source result。认证失败保留真实状态，不继续沿用已失效的 authenticated=true。
 
-ctx.state 是 state-v1 的非敏感状态空间，以源站、账号和源版本隔离。操作开始读取快照，成功时提交本次修改，失败 / 取消丢弃。需要读写此空间的同站同账号调用由宿主串行；这是显式状态能力的调度成本，不影响其他站并发。普通操作使用局部变量，源配置使用 settings，阅读记录使用 App 自己的存储。
+ctx.state 是 state 的非敏感状态空间，以源站、账号和源版本隔离。操作开始读取快照，成功时提交本次修改，失败 / 取消丢弃。需要读写此空间的同站同账号调用由宿主串行；这是显式状态能力的调度成本，不影响其他站并发。普通操作使用局部变量，源配置使用 settings，阅读记录使用 App 自己的存储。
 
 actions 只描述原生用户可触发动作，read 表示不改变远端账户数据，write 表示有远端副作用。action 操作只从对应用户入口调用；脚本不能获取一个绕过确认的 ctx.performAction。宿主不预取、自动重试或在状态恢复时重放 write 动作。
 
@@ -108,7 +108,7 @@ actions 只描述原生用户可触发动作，read 表示不改变远端账户�
 
 源包与编译缓存绑定代码内容、包版本和引擎版本。数据缓存至少区分源站、内容身份、操作输入、影响结果的 settings / filters 及账号范围；不得按同名书跨站复用。共享公开缓存必须有明确公开语义，不能因登录态丢失就把私有响应放到公共命名空间。
 
-SDK 不隐式缓存 HTTP 响应；需要复用的数据通过显式 cache-v1 管理。取消、解析失败、部分响应和业务失败不写成功缓存。临时解析结果不落盘，完整阅读文档和书籍模型按现有磁盘缓存目标管理，源包不携带缓存目录或缓存内容。
+SDK 不隐式缓存 HTTP 响应；需要复用的数据通过显式 cache 管理。取消、解析失败、部分响应和业务失败不写成功缓存。临时解析结果不落盘，完整阅读文档和书籍模型按现有磁盘缓存目标管理，源包不携带缓存目录或缓存内容。
 
 源可请求 policy，宿主对并发 / 时长 / 次数 / 字节上限取更小的值，对 minIntervalMs 取更大的值。当前单站与请求桥串行执行，maxConcurrency 是允许的上限，不承诺最低并发。默认 maxConcurrency=2、timeoutMs=30000、maxRequests=12、maxResponseBytes=4194304、scriptTimeMs=10000、maxMemoryBytes=33554432；minIntervalMs 缺省 0，宿主仍可更严格。timeoutMs 是整个操作墙钟截止时间；单次请求也不能超过剩余时间。scriptTimeMs 是不含宿主等待的脚本执行时间预算，不等于 CPU 或功耗测量。所有预算必须能在取消时中止对应后台任务。
 

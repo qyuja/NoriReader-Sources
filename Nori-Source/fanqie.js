@@ -17,7 +17,7 @@ export const site = {
     'p3-reading-sign.fqnovelpic.com',
     'p9-reading-sign.fqnovelpic.com', 'p6-novel.byteimg.com'
   ],
-  requires: ['json-v1', 'binary-v1', 'http-extended-v1', 'http-insecure-v1', 'auth-web-v1', 'state-v1', 'crypto-v1', 'zip-v1'],
+  requires: ['json', 'binary', 'http-extended', 'http-insecure', 'auth-web', 'state', 'crypto', 'zip'],
   extraModules: ['fanqie-fonts.js', 'fanqie-auth.js', 'fanqie-search.js', 'fanqie-app.js', 'fanqie-app-crypto.js', 'fanqie-app-compression.js', 'fanqie-app-metadata.js'],
   notes: '关键词搜索使用番茄官方移动搜索，按服务端offset/has_more翻页；结果可能含推荐，排序由接口决定。免费网文正文使用App匿名设备、动态请求签名及本地解密，不需要网页SVIP；网页试读锁与付费章分别判断，付费或试读响应仍拒绝。可选官网账号会话与App匿名设备分开，不作为App购买凭据。未使用第三方接口或他人设备身份。App界面、真实账号及付费阅读未验证。'
 };

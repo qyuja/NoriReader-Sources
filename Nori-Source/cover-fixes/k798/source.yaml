@@ -1,0 +1,95 @@
+# yaml-language-server: $schema=../../../docs/nori-source/authoring.schema.json
+description: 20240603By_zhbyjm7783
+format: nori-source
+id: org.norireader.ziyong123.82946f19d2b24b31c93f
+modules:
+  client.js:
+    file: client.js
+  programs.js:
+    file: programs.js
+  source.js:
+    file: source.js
+name: 📂免费言情小说网
+provenance:
+  format: legado-v3
+  identities:
+    legado-82946f19d2b24b31:
+      legacySiteID: legado-82946f19d2b24b31
+      sourceIndex: 0
+      sourceKey: https://wap.k798.org
+  sha256: c1332edc5c591ed2fd311d1a9fefda01e9135a4c04e36f84f40b6a949c59d5a0
+  tool: legado-to-nori-v2
+  toolVersion: 0.3.0
+requires:
+- core
+schemaVersion: 2
+sites:
+- id: legado-82946f19d2b24b31
+  kinds:
+  - novel
+  name: 📂免费言情小说网
+  network:
+    endpoints:
+      api:
+        allowedHosts:
+        - wap.k798.org
+        baseURL: https://wap.k798.org/
+        headers: {}
+      images:
+        baseURL: https://www.k798.org/
+        allowedHosts:
+        - www.k798.org
+        headers:
+          Referer: https://wap.k798.org/
+  operations:
+    catalog:
+      script:
+        export: catalog
+        module: source.js
+    chapters:
+      script:
+        export: chapters
+        module: source.js
+    content:
+      script:
+        export: content
+        module: source.js
+    detail:
+      script:
+        export: detail
+        module: source.js
+    filters:
+      script:
+        export: filters
+        module: source.js
+    resolveResource:
+      script:
+        export: resolveResource
+        module: source.js
+    search:
+      script:
+        export: search
+        module: source.js
+  presentation:
+    group: 小说
+  requires:
+  - script
+  - http
+  - http-extended
+  - html
+  - css
+  - xpath
+  - json
+  - jsonpath
+  - codec
+  - binary
+  - crypto
+  - crypto-des
+  - auth-request
+  - state
+  - cache
+  - url
+  - content
+  - tls-insecure
+  settings: []
+version: 26.0.1

@@ -3,9 +3,9 @@ format: nori-source
 schemaVersion: 2
 id: org.norireader.source.zhuishushenqi
 name: 追书神器
-version: 1.1.0
-description: 追书神器官网分类、搜索、目录与公开章节，支持可选官网手机号验证码登录及原生账号检查。需要支持auth-cookie-v1的App。目录从电脑阅读页HTML分段读取，电脑页可能落后于手机接口；付费及锁定章节仍不可读。
-requires: [ core-v2 ]
+version: 26.0.1
+description: 追书神器官网分类、搜索、目录与公开章节，支持可选官网手机号验证码登录及原生账号检查。需要支持auth-cookie的App。目录从电脑阅读页HTML分段读取，电脑页可能落后于手机接口；付费及锁定章节仍不可读。
+requires: [ core ]
 modules:
   zhuishushenqi.js: { file: zhuishushenqi.js }
   zhuishushenqi-auth.js: { file: zhuishushenqi-auth.js }
@@ -18,19 +18,19 @@ sites:
     kinds:
       - novel
     requires:
-      - script-v2
-      - http-v1
-      - html-v1
-      - css-v1
-      - json-v1
-      - url-v1
-      - content-v1
-      - http-extended-v1
-      - binary-v1
-      - codec-v1
-      - auth-web-v1
-      - auth-request-v1
-      - auth-cookie-v1
+      - script
+      - http
+      - html
+      - css
+      - json
+      - url
+      - content
+      - http-extended
+      - binary
+      - codec
+      - auth-web
+      - auth-request
+      - auth-cookie
     network:
       endpoints:
         web:

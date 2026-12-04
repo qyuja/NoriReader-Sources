@@ -2,16 +2,16 @@ format: nori-source
 schemaVersion: 2
 id: org.norireader.example.offline
 name: Nori JSON 离线示例
-version: 1.0.0
+version: 26.0.1
 description: 用于确认导入、搜索、目录续页、阅读版本和原生阅读器的示例，不访问网络。
-requires: [core-v2]
+requires: [core]
 modules:
   offline.js: {file: offline.js}
 sites:
   - id: notes
     name: 山海札记
     kinds: [novel]
-    requires: [script-v2, state-v1]
+    requires: [script, state]
     settings:
       - id: quote
         title: 显示章末摘句

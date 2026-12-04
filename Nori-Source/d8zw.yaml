@@ -6,11 +6,11 @@ format: nori-source
 schemaVersion: 2
 id: org.norireader.source.sonovel.d8zw
 name: 第八中文网
-version: 1.0.1
+version: 26.0.1
 author: so-novel 规则迁移
 description: 公开访问源；无需账号登录。目录每页100章；正文“下一章”也用于同章_2、_3续页，按实际页码收齐。2026-11-27原生首页18本、11个导航选项、阳性搜索20本、真实/list1/分类两页各20本、详情及两页目录105章通过。curl同地址存在超时/502；首章及中间章原生网络失败，末章正文占位失败，未通过完整阅读。修正最新章节误取作者链接及推荐行元数据。App界面与设备未验证。
 requires:
-  - core-v2
+  - core
 modules:
   d8zw.js:
     file: d8zw.js
@@ -23,15 +23,15 @@ sites:
       - novel
     homepage: https://www.d8zw.com/
     requires:
-      - script-v2
-      - http-v1
-      - html-v1
-      - css-v1
-      - url-v1
-      - content-v1
-      - state-v1
-      - task-v1
-      - codec-v1
+      - script
+      - http
+      - html
+      - css
+      - url
+      - content
+      - state
+      - task
+      - codec
     network:
       endpoints:
         web:

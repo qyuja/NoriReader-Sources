@@ -6,11 +6,11 @@ format: nori-source
 schemaVersion: 2
 id: org.norireader.source.sonovel.xbiqugeinfo
 name: 新笔趣阁小说网
-version: 1.0.1
+version: 26.0.1
 author: so-novel 规则迁移
 description: 公开访问源；无需账号登录。目录取实际current+1链接，不跟跳页箭头；正文同章_N.html续读。2026-11-27原生首页18本、11个导航选项、阳性搜索、真实/list1/分类两页各20本、详情及目录续页通过。夜无疆首章和第451章各3页正文与独立curl逐字核对一致。目录末页第880章的curl原文和原生正文都混入无关小说段落，不能判为可读；未凭解析成功宣称全书通过。修正最新章节误取作者链接及推荐行元数据。App界面与设备未验证。
 requires:
-  - core-v2
+  - core
 modules:
   xbiqugeinfo.js:
     file: xbiqugeinfo.js
@@ -23,15 +23,15 @@ sites:
       - novel
     homepage: https://www.xbiquge.info/
     requires:
-      - script-v2
-      - http-v1
-      - html-v1
-      - css-v1
-      - url-v1
-      - content-v1
-      - state-v1
-      - task-v1
-      - codec-v1
+      - script
+      - http
+      - html
+      - css
+      - url
+      - content
+      - state
+      - task
+      - codec
     network:
       endpoints:
         web:

@@ -1,6 +1,6 @@
 # Nori JSON 源作者资料
 
-第一次制作源，请从 [完整制作指南](../nori-source-authoring.md) 开始。当前资料描述 Nori JSON 源；具体 App 是否支持某项能力，以实际安装的 App 和 [host.json](host.json) 为准。
+第一次制作源，请从 [完整制作指南](../nori-source-authoring.md) 开始。当前资料描述唯一的 Nori JSON 源接口 `v26.0.1`，版本采用“年.大版本.小版本”，能力依赖不附加版本后缀。具体 App 是否支持某项能力，以实际安装的 App 和 [host.json](host.json) 为准。
 
 使用 Agent 时，参阅 [AI Agent 制作指南](../nori-source-agent-guide.md)及其中可直接复制的任务提示词。
 

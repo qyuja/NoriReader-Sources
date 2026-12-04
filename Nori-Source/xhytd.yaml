@@ -6,14 +6,14 @@ format: nori-source
 schemaVersion: 2
 id: org.norireader.source.sonovel.xhytd
 name: 黄易天地
-version: 1.0.1
+version: 26.0.1
 author: so-novel 规则迁移
 description:
   公开访问源；无需账号登录。2026-11-27 对照上游 cloudflare.json 与 Java GET
   /search.html?name=，原生首页、筛选和关键词搜索请求均 network 失败；curl HTTP 空响应、HTTPS
   握手失败。仅说明本次请求受阻，未推断网站停用或要求账号。其他操作未验证，保留原规则。
 requires:
-  - core-v2
+  - core
 modules:
   xhytd.js:
     file: xhytd.js
@@ -26,16 +26,16 @@ sites:
       - novel
     homepage: http://www.xhytd.com/
     requires:
-      - script-v2
-      - http-v1
-      - html-v1
-      - css-v1
-      - url-v1
-      - content-v1
-      - state-v1
-      - task-v1
-      - codec-v1
-      - http-insecure-v1
+      - script
+      - http
+      - html
+      - css
+      - url
+      - content
+      - state
+      - task
+      - codec
+      - http-insecure
     network:
       endpoints:
         web:

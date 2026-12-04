@@ -6,14 +6,14 @@ format: nori-source
 schemaVersion: 2
 id: org.norireader.source.sonovel.shuhaige
 name: 书海阁小说网
-version: 1.0.1
+version: 26.0.1
 author: so-novel 规则迁移
 description:
   公开访问源；无需账号登录。2026-11-27 原生首页、书库三类筛选、分类连续两页、详情、目录与首/中/末正文样本通过。搜索需先 GET 首页再 POST
   searchkey/searchtype，依赖游客Cookie而非账号；已修复随阅 NoriV2Host
   匿名临时Cookie支持后，“神秘复苏”20本、无结果0本通过。需要使用包含本次宿主修复的新 App，单独更新 JSON 不会升级宿主。
 requires:
-  - core-v2
+  - core
 modules:
   shuhaige.js:
     file: shuhaige.js
@@ -26,15 +26,15 @@ sites:
       - novel
     homepage: https://www.shuhaige.net/
     requires:
-      - script-v2
-      - http-v1
-      - html-v1
-      - css-v1
-      - url-v1
-      - content-v1
-      - state-v1
-      - task-v1
-      - codec-v1
+      - script
+      - http
+      - html
+      - css
+      - url
+      - content
+      - state
+      - task
+      - codec
     network:
       endpoints:
         web:

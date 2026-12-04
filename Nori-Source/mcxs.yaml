@@ -6,13 +6,13 @@ format: nori-source
 schemaVersion: 2
 id: org.norireader.source.sonovel.mcxs
 name: 梦书中文
-version: 1.0.1
+version: 26.0.1
 author: so-novel 规则迁移
 description:
   公开访问源；无需账号登录。2026-11-27 原生首页、真实分类、详情、1165 项目录和首/中/最新正文样本通过；关键词搜索重复超时，curl 返回
   502，未标为可用。末尾通知页“阳了！”返回源站占位内容而非正文。原请求 POST /search.html 的 name 字段保持与 Java 一致；没有账号登录要求。
 requires:
-  - core-v2
+  - core
 modules:
   mcxs.js:
     file: mcxs.js
@@ -25,16 +25,16 @@ sites:
       - novel
     homepage: http://www.mcxs.la/
     requires:
-      - script-v2
-      - http-v1
-      - html-v1
-      - css-v1
-      - url-v1
-      - content-v1
-      - state-v1
-      - task-v1
-      - codec-v1
-      - http-insecure-v1
+      - script
+      - http
+      - html
+      - css
+      - url
+      - content
+      - state
+      - task
+      - codec
+      - http-insecure
     network:
       endpoints:
         web:

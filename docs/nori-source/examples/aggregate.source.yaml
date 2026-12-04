@@ -4,8 +4,8 @@ format: nori-source
 schemaVersion: 2
 id: org.example.nori.aggregate
 name: 脚本聚合源示例
-version: 1.0.0
-requires: [core-v2]
+version: 26.0.1
+requires: [core]
 description: 合成示例，不包含书山、魔丸或光遇代码，也不连接真实服务。
 
 modules:
@@ -17,13 +17,13 @@ sites:
     name: 示例小说与漫画聚合
     kinds: [novel, comic]
     requires:
-      - script-v2
-      - plan-v1
-      - http-v1
-      - json-v1
-      - jsonpath-v1
-      - codec-v1
-      - auth-form-v1
+      - script
+      - plan
+      - http
+      - json
+      - jsonpath
+      - codec
+      - auth-form
 
     network:
       endpoints:

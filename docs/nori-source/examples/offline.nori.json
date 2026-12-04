@@ -7,7 +7,7 @@
   },
   "name": "Nori JSON 离线示例",
   "requires": [
-    "core-v2"
+    "core"
   ],
   "schemaVersion": 2,
   "sites": [
@@ -63,8 +63,8 @@
         }
       },
       "requires": [
-        "script-v2",
-        "state-v1"
+        "script",
+        "state"
       ],
       "settings": [
         {
@@ -76,5 +76,5 @@
       ]
     }
   ],
-  "version": "1.0.0"
+  "version": "26.0.1"
 }

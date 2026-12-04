@@ -6,13 +6,13 @@ format: nori-source
 schemaVersion: 2
 id: org.norireader.source.sonovel.bqginfo
 name: 笔趣阁info
-version: 1.0.1
+version: 26.0.1
 author: so-novel 规则迁移
 description: 公开访问源；无需账号登录。上游规则为GET
   /search/?searchkey=，搜索无作者；详情og:novel元数据及dl#newlist目录，正文#booktxt、同章_N.html续页。声明“本章未完”却缺少同章链接时拒绝返回半章。2026-11-27完整浏览器UA的HTTPS
   www/裸域首页及正确搜索请求均在15秒内无响应；原生首页、筛选及搜索为NSURLError。未取得实时作品样本，分类、详情、目录及正文未执行；这不证明全站停用或需要登录。App未验证。
 requires:
-  - core-v2
+  - core
 modules:
   bqginfo.js:
     file: bqginfo.js
@@ -25,15 +25,15 @@ sites:
       - novel
     homepage: https://www.bqg.info/
     requires:
-      - script-v2
-      - http-v1
-      - html-v1
-      - css-v1
-      - url-v1
-      - content-v1
-      - state-v1
-      - task-v1
-      - codec-v1
+      - script
+      - http
+      - html
+      - css
+      - url
+      - content
+      - state
+      - task
+      - codec
     network:
       endpoints:
         web:

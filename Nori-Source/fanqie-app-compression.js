@@ -40,7 +40,7 @@ export function gzipStored(bytes) {
 }
 
 // A single gzip member and ZIP method 8 share the same raw DEFLATE representation.
-// Requires zip-v1 + binary-v1; the temporary archive never touches the filesystem.
+// Requires zip + binary; the temporary archive never touches the filesystem.
 export function gunzip(bytes, nori) {
   if (bytes.length < 20 || bytes[0] !== 0x1f || bytes[1] !== 0x8b || bytes[2] !== 8 || (bytes[3] & 0xe0))
     invalid('invalid header');

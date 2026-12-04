@@ -6,11 +6,11 @@ format: nori-source
 schemaVersion: 2
 id: org.norireader.source.sonovel.fsshu
 name: 笔趣屋
-version: 1.0.1
+version: 26.0.1
 author: so-novel 规则迁移
 description: 公开访问源；无需账号登录。当前作品路径/biquge/数字_数字/，章节c数字.html；目录及正文均可分页。2026-11-27原生首页18本、11个导航选项、阳性搜索20本、真实/list1/分类两页各20本、详情及两页目录126章通过。样本中间章原生正文2173字；首章原生ScriptError且curl502，末章原生与curl均混入无关小说段落，未通过完整阅读。修正最新章节误取作者链接及推荐行元数据。App界面与设备未验证。
 requires:
-  - core-v2
+  - core
 modules:
   fsshu.js:
     file: fsshu.js
@@ -23,15 +23,15 @@ sites:
       - novel
     homepage: https://www.fsshu.com/
     requires:
-      - script-v2
-      - http-v1
-      - html-v1
-      - css-v1
-      - url-v1
-      - content-v1
-      - state-v1
-      - task-v1
-      - codec-v1
+      - script
+      - http
+      - html
+      - css
+      - url
+      - content
+      - state
+      - task
+      - codec
     network:
       endpoints:
         web:

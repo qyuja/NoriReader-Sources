@@ -6,7 +6,7 @@ format: nori-source
 schemaVersion: 2
 id: org.norireader.source.sonovel.xiaoshuohu
 name: 小说虎
-version: 1.0.1
+version: 26.0.1
 author: so-novel 规则迁移
 description:
   公开访问源；无需账号登录。2026-11-27 完整 Chrome UA、中文 Accept-Language 下，www/裸域首页及已有别名 www.xsh999.com
@@ -14,7 +14,7 @@ description:
   catalog 报
   verification_required。该表单不是账号登录，已移除伪会话。真实搜索表单、分类链接、详情、目录和正文仍受阻，保留网址查书；作品ID为路径第二段数字，未更换身份或凭空恢复关键词搜索。
 requires:
-  - core-v2
+  - core
 modules:
   xiaoshuohu.js:
     file: xiaoshuohu.js
@@ -27,15 +27,15 @@ sites:
       - novel
     homepage: https://www.xiaoshuohu.com/
     requires:
-      - script-v2
-      - http-v1
-      - html-v1
-      - css-v1
-      - url-v1
-      - content-v1
-      - state-v1
-      - task-v1
-      - codec-v1
+      - script
+      - http
+      - html
+      - css
+      - url
+      - content
+      - state
+      - task
+      - codec
     network:
       endpoints:
         web:

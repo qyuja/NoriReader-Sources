@@ -3,9 +3,9 @@ format: nori-source
 schemaVersion: 2
 id: org.norireader.source.qimao
 name: 七猫小说
-version: 1.0.2
+version: 26.0.1
 description: 七猫官网公开书库与试读章节。VIP 章节保留官网锁定状态，不提供账号登录。
-requires: [core-v2]
+requires: [core]
 modules:
   qimao.js: {file: qimao.js}
 sites:
@@ -13,7 +13,7 @@ sites:
     name: 七猫小说
     kinds: [novel]
     homepage: https://www.qimao.com/
-    requires: [script-v2, http-v1, html-v1, css-v1, url-v1, json-v1]
+    requires: [script, http, html, css, url, json]
     network:
       endpoints:
         web:

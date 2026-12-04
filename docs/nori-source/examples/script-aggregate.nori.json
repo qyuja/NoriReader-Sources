@@ -7,7 +7,7 @@
   },
   "name": "脚本聚合源示例",
   "requires": [
-    "core-v2"
+    "core"
   ],
   "schemaVersion": 2,
   "sites": [
@@ -74,13 +74,13 @@
         "group": "聚合"
       },
       "requires": [
-        "script-v2",
-        "plan-v1",
-        "http-v1",
-        "json-v1",
-        "jsonpath-v1",
-        "codec-v1",
-        "auth-form-v1"
+        "script",
+        "plan",
+        "http",
+        "json",
+        "jsonpath",
+        "codec",
+        "auth-form"
       ],
       "sessions": {
         "member": {
@@ -170,5 +170,5 @@
       ]
     }
   ],
-  "version": "1.0.0"
+  "version": "26.0.1"
 }

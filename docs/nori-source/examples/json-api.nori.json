@@ -3,9 +3,9 @@
   "schemaVersion": 2,
   "id": "org.example.nori.json",
   "name": "JSON API 声明计划示例",
-  "version": "1.0.0",
+  "version": "26.0.1",
   "requires": [
-    "core-v2"
+    "core"
   ],
   "sites": [
     {
@@ -15,10 +15,10 @@
         "novel"
       ],
       "requires": [
-        "plan-v1",
-        "http-v1",
-        "json-v1",
-        "jsonpath-v1"
+        "plan",
+        "http",
+        "json",
+        "jsonpath"
       ],
       "network": {
         "endpoints": {

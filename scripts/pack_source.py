@@ -25,7 +25,7 @@ except ModuleNotFoundError as error:
     raise SystemExit(2)
 
 
-TOOL_VERSION = "0.2.0"
+TOOL_VERSION = HOST_DESCRIPTION["sdkVersion"]
 
 
 def parser() -> argparse.ArgumentParser:

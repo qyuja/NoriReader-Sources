@@ -3,10 +3,10 @@
   "schemaVersion": 2,
   "id": "org.example.nori.html",
   "name": "HTML 声明计划示例",
-  "version": "1.0.0",
+  "version": "26.0.1",
   "author": "随阅协议示例",
   "requires": [
-    "core-v2"
+    "core"
   ],
   "sites": [
     {
@@ -16,10 +16,10 @@
         "novel"
       ],
       "requires": [
-        "plan-v1",
-        "http-v1",
-        "html-v1",
-        "css-v1"
+        "plan",
+        "http",
+        "html",
+        "css"
       ],
       "network": {
         "endpoints": {
